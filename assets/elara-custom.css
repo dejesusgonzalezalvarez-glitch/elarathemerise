@@ -530,8 +530,8 @@ main,
   width: 100%;
   scroll-snap-align: center;
   background: #FFFFFF;
-  border: 1px solid var(--elara-border);
-  border-radius: var(--elara-radius);
+  border: none;
+  border-radius: 0;
   overflow: hidden;
   aspect-ratio: 1 / 1;
 }
@@ -606,25 +606,25 @@ main,
 }
 
 .elara-pdp-thumb {
-  padding: 2px;
-  border: 1px solid var(--elara-border);
-  border-radius: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
   overflow: hidden;
   background: #FFFFFF;
   cursor: pointer;
-  opacity: 0.68;
+  opacity: 0.55;
   flex: 0 0 68px;
   width: 68px;
   height: 68px;
   aspect-ratio: 1 / 1;
   display: block;
-  transition: opacity 0.15s ease, border-color 0.15s ease;
+  transition: opacity 0.15s ease, box-shadow 0.15s ease;
 }
 
 .elara-pdp-thumb.is-active,
 .elara-pdp-thumb:hover {
   opacity: 1;
-  border-color: var(--elara-ink);
+  box-shadow: inset 0 -2px 0 var(--elara-ink);
 }
 
 .elara-pdp-thumb img {
@@ -1197,7 +1197,7 @@ main,
     flex: 0 0 60px;
     width: 60px;
     height: 60px;
-    border-color: var(--elara-border);
+    border: none;
   }
 
   .elara-sticky-atc {
