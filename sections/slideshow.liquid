@@ -35,16 +35,87 @@
 -%}
 
 <style>
+  /* Non-overlapping split layout for Elara hero slideshow (desktop: 2 cols, mobile: stacked) */
+  #Slider-{{ section.id }}.elara-hero-slider .slideshow__slide {
+    background: #FFFFFF;
+  }
+
+  #Slider-{{ section.id }}.elara-hero-slider .elara-hero-slide-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px 16px 24px;
+    gap: 16px;
+    box-sizing: border-box;
+  }
+
+  #Slider-{{ section.id }}.elara-hero-slider .slideshow__media {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 300px !important;
+    max-width: 100% !important;
+    background: #FFFFFF !important;
+    overflow: hidden;
+  }
+
+  #Slider-{{ section.id }}.elara-hero-slider .slideshow__media::before,
+  #Slider-{{ section.id }}.elara-hero-slider .slideshow__media::after {
+    display: none !important;
+  }
+
+  #Slider-{{ section.id }}.elara-hero-slider .slideshow__media img {
+    position: static !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    display: block;
+    background: #FFFFFF;
+  }
+
+  #Slider-{{ section.id }}.elara-hero-slider .slideshow__text-wrapper {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    display: block !important;
+  }
+
+  #Slider-{{ section.id }}.elara-hero-slider .slideshow__text {
+    position: static !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    margin: 0 auto !important;
+    padding: 8px 0 !important;
+    background: transparent !important;
+    text-align: left !important;
+    box-shadow: none !important;
+  }
+
   @media screen and (min-width: 750px) {
-    .elara-product-media--split {
-      background: #FFFFFF;
+    #Slider-{{ section.id }}.elara-hero-slider .elara-hero-slide-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 40px;
+      padding: 36px 24px 28px;
+      min-height: 460px;
     }
-    .elara-product-media--split img {
-      width: 52% !important;
-      left: 2% !important;
-      right: auto !important;
-      object-fit: contain !important;
-      object-position: center center !important;
+
+    #Slider-{{ section.id }}.elara-hero-slider .slideshow__media {
+      height: 420px !important;
+    }
+
+    #Slider-{{ section.id }}.elara-hero-slider .slideshow__text {
+      margin: 0 !important;
+      padding: 0 !important;
     }
   }
 </style>
@@ -122,7 +193,7 @@
   {%- endif -%}
 
   <div
-    class="slideshow banner banner--{{ section.settings.slide_height }} grid grid--1-col slider slider--everywhere{% if section.settings.show_text_below %} banner--mobile-bottom{% endif %}{% if section.blocks.first.settings.image == blank %} slideshow--placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+    class="slideshow banner banner--{{ section.settings.slide_height }} grid grid--1-col slider slider--everywhere{% if section.id contains 'hero-slideshow' %} elara-hero-slider{% endif %}{% if section.settings.show_text_below %} banner--mobile-bottom{% endif %}{% if section.blocks.first.settings.image == blank %} slideshow--placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
     id="Slider-{{ section.id }}"
     aria-live="polite"
     aria-atomic="true"
@@ -144,7 +215,8 @@
         aria-label="{{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
         tabindex="-1"
       >
-        <div class="slideshow__media banner__media media{% if block.settings.image == blank and section.id contains 'hero-slideshow' %} elara-product-media{% unless forloop.first %} elara-product-media--split{% endunless %}{% elsif block.settings.image == blank %} placeholder{% endif %}{% if section.settings.image_behavior != 'none' %} animate--{{ section.settings.image_behavior }}{% endif %}">
+        {%- if section.id contains 'hero-slideshow' -%}<div class="elara-hero-slide-inner">{%- endif -%}
+        <div class="slideshow__media banner__media media{% if block.settings.image == blank and section.id contains 'hero-slideshow' %} elara-product-media{% elsif block.settings.image == blank %} placeholder{% endif %}{% if section.settings.image_behavior != 'none' %} animate--{{ section.settings.image_behavior }}{% endif %}">
           {%- if block.settings.image -%}
             {%- liquid
               assign height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio | round
@@ -174,9 +246,9 @@
               }}
             {%- endif -%}
           {%- elsif section.id contains 'hero-slideshow' -%}
-            {%- assign elara_photos = 'elara-es1081-hero.jpg,elara-es1081-2.jpg,elara-es1081-4.jpg' | split: ',' -%}
+            {%- assign elara_photos = 'elara-es1081-1.jpg,elara-es1081-2.jpg,elara-es1081-4.jpg' | split: ',' -%}
             {%- assign elara_alts = 'Masajeador facial Elara ES-1081,Vista lateral y trasera con luz LED,Uso en cuello y rostro' | split: ',' -%}
-            {%- assign elara_widths = '1920,1080,1080' | split: ',' -%}
+            {%- assign elara_widths = '1080,1080,1080' | split: ',' -%}
             {%- assign elara_heights = '1080,1080,1080' | split: ',' -%}
             <img src="{{ elara_photos[forloop.index0] | asset_url }}"
               alt="{{ elara_alts[forloop.index0] }}"
@@ -220,6 +292,7 @@
             {%- endif -%}
           </div>
         </div>
+        {%- if section.id contains 'hero-slideshow' -%}</div>{%- endif -%}
       </div>
     {%- endfor -%}
   </div>
