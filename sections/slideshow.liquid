@@ -152,8 +152,8 @@
           {%- elsif section.id contains 'hero-slideshow' -%}
             {%- assign elara_photos = 'elara-es1081-hero.jpg,elara-es1081-2.jpg,elara-es1081-4.jpg' | split: ',' -%}
             {%- assign elara_alts = 'Masajeador facial Elara ES-1081,Vista lateral y trasera con luz LED,Uso en cuello y rostro' | split: ',' -%}
-            {%- assign elara_widths = '1600,1000,1000' | split: ',' -%}
-            {%- assign elara_heights = '900,1000,1000' | split: ',' -%}
+            {%- assign elara_widths = '1920,1080,1080' | split: ',' -%}
+            {%- assign elara_heights = '1080,1080,1080' | split: ',' -%}
             <img src="{{ elara_photos[forloop.index0] | asset_url }}"
               alt="{{ elara_alts[forloop.index0] }}"
               width="{{ elara_widths[forloop.index0] }}" height="{{ elara_heights[forloop.index0] }}"
