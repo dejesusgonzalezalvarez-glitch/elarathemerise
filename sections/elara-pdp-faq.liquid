@@ -1,29 +1,47 @@
 <section class="elara-section elara-section--surface" id="elara-dudas-avatar">
   <div class="page-width">
-    <div class="elara-showcase-grid" style="margin-bottom:4.8rem;">
-      <div>
-        <p class="elara-eyebrow">{{ section.settings.eyebrow }}</p>
-        <h2 class="elara-section__title" style="text-align:left;">{{ section.settings.heading }}</h2>
-        <p class="elara-section__subtitle" style="text-align:left;margin-bottom:1.6rem;">
-          {{ section.settings.lead }}
-        </p>
-        <p class="elara-editorial-text">
-          {{ section.settings.body }}
-        </p>
+    <div class="elara-avatar-mini">
+      <div class="elara-avatar-mini__top">
+        <div>
+          <p class="elara-eyebrow">{{ section.settings.eyebrow }}</p>
+          <h2 class="elara-section__title" style="text-align:left;">{{ section.settings.heading }}</h2>
+          <p class="elara-section__subtitle" style="text-align:left;">
+            {{ section.settings.lead }}
+          </p>
+        </div>
+        <div class="elara-avatar-mini__media">
+          <img
+            src="{{ 'elara-es1081-4.jpg' | asset_url }}"
+            alt="Uso diario del masajeador facial Elara ES-1081"
+            loading="lazy"
+            width="1000"
+            height="1000"
+          >
+        </div>
       </div>
 
-      <div class="elara-showcase-media">
-        <img
-          src="{{ 'elara-es1081-4.jpg' | asset_url }}"
-          alt="Uso diario del masajeador facial Elara ES-1081 en rostro y cuello"
-          loading="lazy"
-          width="1000"
-          height="1000"
-        >
+      <div class="elara-three-col elara-avatar-mini__cards">
+        <article class="elara-editorial-item">
+          <span class="elara-editorial-num">01 · EL PROBLEMA</span>
+          <h3 class="elara-editorial-title">Poco tiempo para cuidarte</h3>
+          <p class="elara-editorial-text">Entre trabajo, casa y pantallas, las rutinas extensas y las citas frecuentes en estética terminan abandonándose.</p>
+        </article>
+
+        <article class="elara-editorial-item">
+          <span class="elara-editorial-num">02 · LA SOLUCIÓN</span>
+          <h3 class="elara-editorial-title">Cinco minutos con tu crema</h3>
+          <p class="elara-editorial-text">El cabezal curvo del ES-1081 acompaña tu sérum o hidratante habitual en cuello y rostro sin pasos complejos.</p>
+        </article>
+
+        <article class="elara-editorial-item">
+          <span class="elara-editorial-num">03 · CONSTANCIA REAL</span>
+          <h3 class="elara-editorial-title">Fácil desde el primer día</h3>
+          <p class="elara-editorial-text">Un botón para elegir entre sus cuatro modos, intensidad regulable y batería recargable por USB para usarlo cada día.</p>
+        </article>
       </div>
     </div>
 
-    <div class="elara-faq-wrap">
+    <div class="elara-faq-wrap" id="elara-pdp-faq">
       <h3 class="elara-faq-title">{{ section.settings.faq_heading }}</h3>
       <div class="elara-faq-list">
         <details class="elara-faq-item" open>
@@ -38,7 +56,7 @@
 
         <details class="elara-faq-item">
           <summary>Si tengo poco tiempo al día, ¿es fácil mantener la constancia?</summary>
-          <p>Sí. En lugar de depender de citas fuera de casa o rutinas largas que terminan abandonándose, se integra en los mismos cinco minutos que ya le dedicas a tu piel en la mañana o en la noche.</p>
+          <p>Sí. En lugar de depender de citas fuera de casa o rutinas largas, se integra en los mismos cinco minutos que ya dedicas a tu piel en la mañana o en la noche.</p>
         </details>
 
         <details class="elara-faq-item">
@@ -57,7 +75,7 @@
 
 {% schema %}
 {
-  "name": "Elara PDP · Solución y Dudas",
+  "name": "Elara PDP · Avatar y Dudas",
   "settings": [
     {
       "type": "text",
@@ -74,25 +92,19 @@
     {
       "type": "textarea",
       "id": "lead",
-      "label": "Párrafo principal",
-      "default": "Muchas personas dejan de cuidar su rostro y cuello con constancia porque las rutinas extensas quitan demasiado tiempo y las visitas frecuentes a cabina resultan difíciles de mantener."
-    },
-    {
-      "type": "textarea",
-      "id": "body",
-      "label": "Párrafo complementario",
-      "default": "El masajeador portátil Elara ES-1081 simplifica ese momento en casa: funciona junto a tu crema o sérum de siempre para que cuidarte sea práctico, cómodo y constante desde el primer día."
+      "label": "Descripción breve",
+      "default": "Si te cuesta mantener una rutina facial constante por falta de tiempo, Elara simplifica ese momento en casa con un dispositivo práctico, ligero y fácil de usar."
     },
     {
       "type": "text",
       "id": "faq_heading",
-      "label": "Título de dudas frecuentes",
-      "default": "Dudas frecuentes antes de elegir tu pack"
+      "label": "Título de preguntas frecuentes",
+      "default": "Preguntas frecuentes sobre el producto"
     }
   ],
   "presets": [
     {
-      "name": "Elara PDP · Solución y Dudas"
+      "name": "Elara PDP · Avatar y Dudas"
     }
   ]
 }
