@@ -9,6 +9,10 @@
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- else -%}
+      <link rel="icon" type="image/svg+xml" href="{{ 'elara-favicon.svg' | asset_url }}">
+      <link rel="icon" type="image/png" sizes="64x64" href="{{ 'elara-favicon.png' | asset_url }}">
+      <link rel="apple-touch-icon" href="{{ 'elara-favicon.png' | asset_url }}">
     {%- endif -%}
 
     {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
@@ -17,8 +21,8 @@
 
     <title>
       {{ page_title }}
-      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- if current_tags %} &ndash; etiqueta "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Página {{ current_page }}{% endif -%}
       {%- unless page_title contains 'Elara' %} &ndash; Elara · Tecnología y Belleza{% endunless -%}
     </title>
 
