@@ -25,13 +25,37 @@
   {%- endstyle -%}
 {%- endif -%}
 
+{%- liquid
+  assign elara_auto_rotate = section.settings.auto_rotate
+  assign elara_speed = section.settings.change_slides_speed | default: 4
+  if section.id contains 'hero-slideshow'
+    assign elara_auto_rotate = true
+    assign elara_speed = 4
+  endif
+-%}
+
+<style>
+  @media screen and (min-width: 750px) {
+    .elara-product-media--split {
+      background: #FFFFFF;
+    }
+    .elara-product-media--split img {
+      width: 52% !important;
+      left: 2% !important;
+      right: auto !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+    }
+  }
+</style>
+
 <slideshow-component
   class="slider-mobile-gutter{% if section.settings.layout == 'grid' %} page-width{% endif %}{% if section.settings.show_text_below %} mobile-text-below{% endif %}"
   role="region"
   aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
   aria-label="{{ section.settings.accessibility_info | escape }}"
 >
-  {%- if section.settings.auto_rotate and section.blocks.size > 1 -%}
+  {%- if section.settings.auto_rotate and section.blocks.size > 1 and elara_auto_rotate == false -%}
     <div class="slideshow__controls slideshow__controls--top slider-buttons{% if section.settings.show_text_below %} slideshow__controls--border-radius-mobile{% endif %}">
       <button
         type="button"
@@ -80,10 +104,10 @@
         </span>
       </button>
 
-      {%- if section.settings.auto_rotate -%}
+      {%- if elara_auto_rotate -%}
         <button
           type="button"
-          class="slideshow__autoplay slider-button{% if section.settings.auto_rotate == false %} slideshow__autoplay--paused{% endif %}"
+          class="slideshow__autoplay slider-button"
           aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
         >
           <span class="svg-wrapper">
@@ -102,8 +126,8 @@
     id="Slider-{{ section.id }}"
     aria-live="polite"
     aria-atomic="true"
-    data-autoplay="{{ section.settings.auto_rotate }}"
-    data-speed="{{ section.settings.change_slides_speed }}"
+    data-autoplay="{{ elara_auto_rotate }}"
+    data-speed="{{ elara_speed }}"
   >
     {%- for block in section.blocks -%}
       <style>
@@ -120,7 +144,7 @@
         aria-label="{{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
         tabindex="-1"
       >
-        <div class="slideshow__media banner__media media{% if block.settings.image == blank and section.id contains 'hero-slideshow' %} elara-product-media{% elsif block.settings.image == blank %} placeholder{% endif %}{% if section.settings.image_behavior != 'none' %} animate--{{ section.settings.image_behavior }}{% endif %}">
+        <div class="slideshow__media banner__media media{% if block.settings.image == blank and section.id contains 'hero-slideshow' %} elara-product-media{% unless forloop.first %} elara-product-media--split{% endunless %}{% elsif block.settings.image == blank %} placeholder{% endif %}{% if section.settings.image_behavior != 'none' %} animate--{{ section.settings.image_behavior }}{% endif %}">
           {%- if block.settings.image -%}
             {%- liquid
               assign height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio | round
@@ -200,7 +224,7 @@
     {%- endfor -%}
   </div>
 
-  {%- if section.blocks.size > 1 and section.settings.auto_rotate == false -%}
+  {%- if section.blocks.size > 1 -%}
     <div class="slideshow__controls slider-buttons{% if section.settings.show_text_below %} slideshow__controls--border-radius-mobile{% endif %}">
       <button
         type="button"
@@ -249,10 +273,10 @@
         </span>
       </button>
 
-      {%- if section.settings.auto_rotate -%}
+      {%- if elara_auto_rotate -%}
         <button
           type="button"
-          class="slideshow__autoplay slider-button{% if section.settings.auto_rotate == false %} slideshow__autoplay--paused{% endif %}"
+          class="slideshow__autoplay slider-button"
           aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
         >
           <span class="svg-wrapper">
