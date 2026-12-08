@@ -9,37 +9,48 @@
 
 <div class="elara-pdp-gallery" data-elara-pdp-gallery>
   <div class="elara-pdp-gallery__stage">
-    <img
-      src="{{ img_1 }}"
-      alt="{{ product.title | escape }}"
-      class="elara-pdp-gallery__main"
-      data-elara-pdp-main
-      loading="eager"
-      fetchpriority="high"
-      width="1000"
-      height="1000"
-    >
+    <div class="elara-pdp-carousel" data-elara-pdp-track>
+      <div class="elara-pdp-carousel__slide" data-slide-index="0">
+        <img src="{{ img_1 }}" alt="{{ product.title | escape }} — Vista principal" loading="eager" fetchpriority="high" width="1000" height="1000">
+      </div>
+      <div class="elara-pdp-carousel__slide" data-slide-index="1">
+        <img src="{{ img_2 }}" alt="{{ product.title | escape }} — Ángulo lateral y luz LED" loading="lazy" width="1000" height="1000">
+      </div>
+      <div class="elara-pdp-carousel__slide" data-slide-index="2">
+        <img src="{{ img_3 }}" alt="{{ product.title | escape }} — Uso en cuello y rostro" loading="lazy" width="1000" height="1000">
+      </div>
+      <div class="elara-pdp-carousel__slide" data-slide-index="3">
+        <img src="{{ img_4 }}" alt="{{ product.title | escape }} — Detalle del cabezal curvo" loading="lazy" width="1000" height="1000">
+      </div>
+      <div class="elara-pdp-carousel__slide" data-slide-index="4">
+        <img src="{{ img_5 }}" alt="{{ product.title | escape }} — Presentación en caja" loading="lazy" width="1000" height="1000">
+      </div>
+      <div class="elara-pdp-carousel__slide" data-slide-index="5">
+        <img src="{{ img_6 }}" alt="{{ product.title | escape }} — Pack 2 unidades" loading="lazy" width="1000" height="1000">
+      </div>
+    </div>
+
     <button type="button" class="elara-pdp-gallery__nav elara-pdp-gallery__nav--prev" data-elara-pdp-prev aria-label="Imagen anterior">‹</button>
     <button type="button" class="elara-pdp-gallery__nav elara-pdp-gallery__nav--next" data-elara-pdp-next aria-label="Imagen siguiente">›</button>
   </div>
 
-  <div class="elara-pdp-gallery__thumbs" role="group" aria-label="Galería del producto">
-    <button type="button" class="elara-pdp-thumb is-active" data-elara-pdp-thumb data-src="{{ img_1 }}">
-      <img src="{{ img_1 }}" alt="Vista principal ES-1081" loading="eager" width="140" height="140">
+  <div class="elara-pdp-gallery__thumbs" role="group" aria-label="Miniaturas del producto">
+    <button type="button" class="elara-pdp-thumb is-active" data-elara-pdp-thumb="0">
+      <img src="{{ img_1 }}" alt="Vista principal" loading="eager" width="140" height="140">
     </button>
-    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb data-src="{{ img_2 }}">
-      <img src="{{ img_2 }}" alt="Ángulo lateral y luz LED" loading="lazy" width="140" height="140">
+    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb="1">
+      <img src="{{ img_2 }}" alt="Ángulo lateral" loading="lazy" width="140" height="140">
     </button>
-    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb data-src="{{ img_3 }}">
+    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb="2">
       <img src="{{ img_3 }}" alt="Uso en cuello y rostro" loading="lazy" width="140" height="140">
     </button>
-    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb data-src="{{ img_4 }}">
-      <img src="{{ img_4 }}" alt="Detalle del cabezal curvo" loading="lazy" width="140" height="140">
+    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb="3">
+      <img src="{{ img_4 }}" alt="Detalle del cabezal" loading="lazy" width="140" height="140">
     </button>
-    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb data-src="{{ img_5 }}">
-      <img src="{{ img_5 }}" alt="Caja oficial ES-1081" loading="lazy" width="140" height="140">
+    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb="4">
+      <img src="{{ img_5 }}" alt="Presentación en caja" loading="lazy" width="140" height="140">
     </button>
-    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb data-src="{{ img_6 }}">
+    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb="5">
       <img src="{{ img_6 }}" alt="Pack 2 unidades" loading="lazy" width="140" height="140">
     </button>
   </div>

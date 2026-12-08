@@ -132,30 +132,57 @@
 
   function initGalleries() {
     document.querySelectorAll('[data-elara-pdp-gallery]').forEach(function (gallery) {
-      var mainImg = gallery.querySelector('[data-elara-pdp-main]');
+      var track = gallery.querySelector('[data-elara-pdp-track]');
+      var slides = gallery.querySelectorAll('.elara-pdp-carousel__slide');
       var thumbs = gallery.querySelectorAll('[data-elara-pdp-thumb]');
       var prev = gallery.querySelector('[data-elara-pdp-prev]');
       var next = gallery.querySelector('[data-elara-pdp-next]');
-      if (!mainImg || !thumbs.length) return;
+      if (!track || !slides.length) return;
 
       var idx = 0;
 
-      function show(n) {
-        idx = (n + thumbs.length) % thumbs.length;
-        var src = thumbs[idx].getAttribute('data-src');
-        if (src) mainImg.setAttribute('src', src);
+      function setActiveThumb(n) {
+        idx = n;
         thumbs.forEach(function (t, i) {
           t.classList.toggle('is-active', i === idx);
         });
       }
 
+      function scrollToSlide(n) {
+        var target = (n + slides.length) % slides.length;
+        var slide = slides[target];
+        if (slide) {
+          track.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
+        }
+        setActiveThumb(target);
+      }
+
       thumbs.forEach(function (t, i) {
         t.addEventListener('click', function () {
-          show(i);
+          scrollToSlide(i);
         });
       });
-      if (prev) prev.addEventListener('click', function () { show(idx - 1); });
-      if (next) next.addEventListener('click', function () { show(idx + 1); });
+
+      if (prev) prev.addEventListener('click', function () { scrollToSlide(idx - 1); });
+      if (next) next.addEventListener('click', function () { scrollToSlide(idx + 1); });
+
+      var scrollTimer = null;
+      track.addEventListener('scroll', function () {
+        if (scrollTimer) clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(function () {
+          var scrollLeft = track.scrollLeft;
+          var closest = 0;
+          var minDist = Infinity;
+          slides.forEach(function (s, i) {
+            var d = Math.abs(s.offsetLeft - scrollLeft);
+            if (d < minDist) {
+              minDist = d;
+              closest = i;
+            }
+          });
+          setActiveThumb(closest);
+        }, 80);
+      }, { passive: true });
     });
   }
 

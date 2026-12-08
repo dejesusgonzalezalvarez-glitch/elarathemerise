@@ -370,7 +370,7 @@ main,
   display: block;
 }
 
-/* PDP Gallery (Minimal) */
+/* PDP Gallery — Swipeable Carousel with Next-Image Peek (Desktop & Mobile) */
 .elara-pdp-gallery {
   position: sticky;
   top: 2.4rem;
@@ -379,15 +379,58 @@ main,
 .elara-pdp-gallery__stage {
   position: relative;
   background: #FFFFFF;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
 }
 
-.elara-pdp-gallery__main {
+.elara-pdp-carousel {
+  display: flex;
+  gap: 1.2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-right: 16%;
+}
+
+.elara-pdp-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.elara-pdp-carousel__slide {
+  flex: 0 0 84%;
+  scroll-snap-align: start;
+  background: #FFFFFF;
+  border: 1px solid var(--elara-border);
+  border-radius: var(--elara-radius);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+
+.elara-pdp-carousel__slide img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
+}
+
+/* PDP Price & Title Hierarchy (Large Bold Black Price — Larger than Title on Mobile) */
+.product__info-container .product__title h1,
+.product__info-container .product__title {
+  font-size: 2.4rem;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #1A1A1A;
+  margin-bottom: 0.6rem;
+}
+
+.product__info-container .price .price-item--regular,
+.product__info-container .price .price-item--sale {
+  font-size: 3.4rem !important;
+  font-weight: 700 !important;
+  color: #000000 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 .elara-pdp-gallery__nav {
@@ -541,8 +584,36 @@ main,
     gap: 1.4rem;
   }
 
+  .elara-pdp-carousel {
+    gap: 1rem;
+    padding-right: 18%;
+  }
+
+  .elara-pdp-carousel__slide {
+    flex: 0 0 82%;
+  }
+
+  .elara-pdp-gallery__nav {
+    display: none;
+  }
+
+  .product__info-container .product__title h1,
+  .product__info-container .product__title {
+    font-size: 2rem !important;
+    line-height: 1.25;
+    font-weight: 500;
+  }
+
+  .product__info-container .price .price-item--regular,
+  .product__info-container .price .price-item--sale {
+    font-size: 2.9rem !important;
+    font-weight: 700 !important;
+    color: #000000 !important;
+  }
+
   .elara-pdp-gallery__thumbs {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
   }
 
   .elara-sticky-atc {
