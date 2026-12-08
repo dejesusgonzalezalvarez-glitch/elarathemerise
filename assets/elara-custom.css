@@ -356,15 +356,16 @@ html {
   width: 100%;
   border-radius: var(--elara-radius);
   display: block;
-  object-fit: cover;
-  object-position: center 25%;
-  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #FFFFFF;
+  border: 1px solid var(--elara-border);
+  aspect-ratio: 1 / 1;
 }
 
 .elara-bundle-thumbs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.8rem;
   margin-top: 1.2rem;
 }
 
@@ -387,9 +388,9 @@ html {
 
 .elara-thumb img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center;
   display: block;
 }
 
@@ -566,9 +567,9 @@ html {
 
 .elara-story-card__img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center;
   display: block;
 }
 
@@ -871,6 +872,10 @@ html {
   .elara-trust__grid,
   .elara-moments {
     grid-template-columns: 1fr;
+  }
+
+  .elara-bundle-thumbs {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .elara-wa-float span {
