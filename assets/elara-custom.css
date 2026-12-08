@@ -38,6 +38,12 @@ main,
   color: #1A1A1A;
 }
 
+/* Minimalist Header: keep strictly ELARA, navigation, and Cart */
+.header__search,
+.header__icon--account {
+  display: none !important;
+}
+
 .scroll-trigger:not(.scroll-trigger--offscreen),
 .scroll-trigger.animate--fade-in,
 .scroll-trigger.animate--slide-in {
