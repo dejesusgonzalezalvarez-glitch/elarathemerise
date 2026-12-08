@@ -569,16 +569,24 @@ main,
   transform: translateY(-50%);
   width: 36px;
   height: 36px;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
   border-radius: 50%;
   border: 1px solid var(--elara-border);
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   color: var(--elara-ink);
-  font-size: 2rem;
-  line-height: 1;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.elara-pdp-gallery__nav svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
 .elara-pdp-gallery__nav--prev { left: 10px; }
