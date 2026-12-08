@@ -3,40 +3,25 @@
     <div class="elara-section__header">
       <p class="elara-eyebrow">{{ section.settings.eyebrow }}</p>
       <h2 class="elara-section__title">{{ section.settings.heading }}</h2>
-      <p class="elara-section__subtitle">{{ section.settings.subheading }}</p>
     </div>
 
-    <div class="elara-benefits-grid">
-      <article class="elara-benefit-card">
-        <span class="elara-benefit-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 14c3-5 13-5 16 0"/><path d="M7 17c2-2.5 8-2.5 10 0"/></svg>
-        </span>
-        <h3 class="elara-benefit-card__title">Cabezal curvo ergonómico</h3>
-        <p class="elara-benefit-card__text">Se adapta con naturalidad a la curva del cuello, la mandíbula y los pómulos para un deslizamiento cómodo y uniforme.</p>
+    <div class="elara-three-col">
+      <article class="elara-editorial-item">
+        <span class="elara-editorial-num">01</span>
+        <h3 class="elara-editorial-title">Se adapta al contorno</h3>
+        <p class="elara-editorial-text">Su cabezal curvo metálico acompaña cuello, mandíbula y pómulos con un deslizamiento uniforme.</p>
       </article>
 
-      <article class="elara-benefit-card">
-        <span class="elara-benefit-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        </span>
-        <h3 class="elara-benefit-card__title">Solo 5 minutos al día</h3>
-        <p class="elara-benefit-card__text">Pensado para agendas ocupadas: lo integras al aplicar tu crema o sérum de mañana o noche sin pasos complicados.</p>
+      <article class="elara-editorial-item">
+        <span class="elara-editorial-num">02</span>
+        <h3 class="elara-editorial-title">Cinco minutos al día</h3>
+        <p class="elara-editorial-text">Se integra directamente con tu sérum o crema hidratante habitual, en la mañana o en la noche.</p>
       </article>
 
-      <article class="elara-benefit-card">
-        <span class="elara-benefit-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
-        </span>
-        <h3 class="elara-benefit-card__title">Sensación relajante y fresca</h3>
-        <p class="elara-benefit-card__text">El masaje ascendente ayuda a relajar la tensión acumulada en rostro y cuello y a mejorar la aplicación de tus cosméticos.</p>
-      </article>
-
-      <article class="elara-benefit-card">
-        <span class="elara-benefit-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M11 8h2m-1 6v2"/></svg>
-        </span>
-        <h3 class="elara-benefit-card__title">Portátil y recargable USB</h3>
-        <p class="elara-benefit-card__text">Ligero, inalámbrico y sin pilas desechables. Lo recargas con su cable USB incluido y lo llevas contigo a cualquier lugar.</p>
+      <article class="elara-editorial-item">
+        <span class="elara-editorial-num">03</span>
+        <h3 class="elara-editorial-title">Portátil y recargable</h3>
+        <p class="elara-editorial-text">Inalámbrico, liviano y con carga por cable USB para usarlo cómodamente en casa o de viaje.</p>
       </article>
     </div>
   </div>
@@ -44,30 +29,24 @@
 
 {% schema %}
 {
-  "name": "Elara · Beneficios Principales",
+  "name": "Elara · Beneficios (3)",
   "settings": [
     {
       "type": "text",
       "id": "eyebrow",
       "label": "Etiqueta superior",
-      "default": "BENEFICIOS VERIFICABLES"
+      "default": "DISEÑADO PARA USARSE TODOS LOS DÍAS"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Título",
-      "default": "Cuidado facial práctico pensado para tu ritmo real"
-    },
-    {
-      "type": "textarea",
-      "id": "subheading",
-      "label": "Subtítulo",
-      "default": "Tecnología cosmética cotidiana para acompañarte en casa sin depender de rutinas extensas."
+      "default": "Simple, cómodo y práctico."
     }
   ],
   "presets": [
     {
-      "name": "Elara · Beneficios Principales"
+      "name": "Elara · Beneficios (3)"
     }
   ]
 }

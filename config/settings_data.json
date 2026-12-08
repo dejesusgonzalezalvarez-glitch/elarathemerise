@@ -177,13 +177,13 @@
     "elara_whatsapp_phone": "",
     "elara_whatsapp_float": true,
     "elara_whatsapp_default_msg": "Hola Elara, quiero consultar disponibilidad y envío a mi ciudad.",
-    "elara_bcv_enabled": true,
+    "elara_bcv_enabled": false,
     "elara_bcv_fallback_rate": "",
-    "elara_bcv_show_usd_ref": true,
+    "elara_bcv_show_usd_ref": false,
     "elara_contact_email": "hola@elaravzla.com",
-    "elara_support_hours": "Lunes a sábado · 8:00 a.m. a 7:00 p.m. (hora Venezuela)",
-    "elara_pago_movil_bank": "Banco Mercantil / Banesco (se confirma al hacer el pedido)",
-    "elara_cookie_banner_enabled": true,
+    "elara_support_hours": "Lunes a sábado · 8:00 a.m. a 7:00 p.m.",
+    "elara_pago_movil_bank": "",
+    "elara_cookie_banner_enabled": false,
     "sections": {
       "main-password-header": {
         "type": "main-password-header",

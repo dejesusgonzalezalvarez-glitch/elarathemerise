@@ -1,8 +1,6 @@
 {%- liquid
   assign hero_product = collections.all.products.first
   assign product_url = hero_product.url | default: '/collections/all'
-  assign wa_phone = settings.elara_whatsapp_phone | strip
-  assign wa_msg = 'Hola Elara, quiero información sobre el Masajeador Facial ES-1081 y el envío a mi ciudad.' | url_encode
 -%}
 
 <section class="elara-hero" id="elara-hero-{{ section.id }}">
@@ -14,7 +12,7 @@
         {%- else -%}
           <img
             src="{{ 'elara-es1081-1.jpg' | asset_url }}"
-            alt="Masajeador Facial y de Cuello Elara ES-1081"
+            alt="Masajeador facial portátil Elara ES-1081"
             loading="eager"
             fetchpriority="high"
             width="1000"
@@ -24,36 +22,11 @@
       </div>
 
       <div>
-        <p class="elara-eyebrow">{{ section.settings.eyebrow }}</p>
         <h1 class="elara-hero__title">{{ section.settings.heading }}</h1>
         <p class="elara-hero__subtitle">{{ section.settings.subheading }}</p>
-
-        <ul class="elara-hero__bullets">
-          <li><span class="elara-dot-bullet" aria-hidden="true"></span> {{ section.settings.bullet_1 }}</li>
-          <li><span class="elara-dot-bullet" aria-hidden="true"></span> {{ section.settings.bullet_2 }}</li>
-          <li><span class="elara-dot-bullet" aria-hidden="true"></span> {{ section.settings.bullet_3 }}</li>
-        </ul>
-
-        <div class="elara-actions">
-          <a href="{{ product_url }}" class="elara-btn elara-btn--primary">
-            {{ section.settings.primary_label }}
-          </a>
-          <a href="#elara-packs" class="elara-btn elara-btn--outline">
-            {{ section.settings.secondary_label }}
-          </a>
-          {%- if wa_phone != blank -%}
-            <a href="https://wa.me/{{ wa_phone }}?text={{ wa_msg }}" class="elara-btn elara-btn--wa" target="_blank" rel="noopener noreferrer">
-              Consultar por WhatsApp
-            </a>
-          {%- endif -%}
-        </div>
-
-        <div style="margin-top: 2rem;">
-          <span class="elara-bcv-pill">
-            <span class="elara-bcv-dot"></span>
-            <span data-elara-bcv-display>Precios en USD y Bolívares a tasa oficial BCV</span>
-          </span>
-        </div>
+        <a href="{{ product_url }}" class="elara-btn elara-btn--primary">
+          {{ section.settings.primary_label }}
+        </a>
       </div>
     </div>
   </div>
@@ -61,65 +34,35 @@
 
 {% schema %}
 {
-  "name": "Elara · Hero Principal",
+  "name": "Elara · Hero Minimalista",
   "settings": [
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Imagen principal (opcional, usa foto real ES-1081 por defecto)"
-    },
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Etiqueta superior",
-      "default": "ELARA · TECNOLOGÍA Y BELLEZA"
+      "label": "Fotografía protagonista del producto"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Titular principal",
-      "default": "Tu rutina facial de 5 minutos para un rostro más descansado"
+      "label": "Titular",
+      "default": "Tu rutina facial en cinco minutos."
     },
     {
       "type": "textarea",
       "id": "subheading",
-      "label": "Subtítulo",
-      "default": "El masajeador facial portátil Elara ES-1081 combina cabezal curvo ergonómico, luz LED y 4 modos (CLEAN, EMS, HOT y EYE) para acompañar tu crema o sérum diario desde casa."
-    },
-    {
-      "type": "text",
-      "id": "bullet_1",
-      "label": "Punto 1",
-      "default": "4 modos integrados + terapia de luz LED, recargable por USB"
-    },
-    {
-      "type": "text",
-      "id": "bullet_2",
-      "label": "Punto 2",
-      "default": "Precios claros en dólares y bolívares a tasa oficial BCV"
-    },
-    {
-      "type": "text",
-      "id": "bullet_3",
-      "label": "Punto 3",
-      "default": "Envíos nacionales por MRW y Zoom con 30 días de garantía"
+      "label": "Descripción breve (1 a 2 líneas)",
+      "default": "Masajeador portátil con cabezal curvo, luz LED y cuatro modos para acompañar tu cuidado diario en rostro y cuello."
     },
     {
       "type": "text",
       "id": "primary_label",
-      "label": "Botón principal",
-      "default": "DESCUBRIR EL DISPOSITIVO"
-    },
-    {
-      "type": "text",
-      "id": "secondary_label",
-      "label": "Botón secundario",
-      "default": "VER PACKS"
+      "label": "Texto del botón",
+      "default": "Ver el producto"
     }
   ],
   "presets": [
     {
-      "name": "Elara · Hero Principal"
+      "name": "Elara · Hero Minimalista"
     }
   ]
 }

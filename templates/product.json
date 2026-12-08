@@ -7,16 +7,16 @@
           "type": "title",
           "settings": {}
         },
-        "product-intro": {
-          "type": "text",
-          "settings": {
-            "text": "Dispositivo portátil modelo ES-1081 con cabezal curvo ergonómico, luz LED y 4 modos (CLEAN, EMS, HOT, EYE) para tu rutina facial diaria de 5 minutos desde casa.",
-            "text_style": "body"
-          }
-        },
         "price": {
           "type": "price",
           "settings": {}
+        },
+        "product-intro": {
+          "type": "text",
+          "settings": {
+            "text": "Masajeador portátil modelo ES-1081 con cabezal curvo, luz LED y cuatro modos (CLEAN, EMS, HOT y EYE) para rostro y cuello.",
+            "text_style": "body"
+          }
         },
         "variant-picker": {
           "type": "variant_picker",
@@ -40,60 +40,63 @@
             "show_gift_card_recipient": false
           }
         },
-        "description": {
-          "type": "description",
-          "settings": {}
+        "shipping-note": {
+          "type": "text",
+          "settings": {
+            "text": "Envíos nacionales por MRW y Zoom (24 a 72 horas hábiles) · Garantía de 30 días.",
+            "text_style": "subtitle"
+          }
         },
-        "collapsible-specs": {
+        "collapsible-features": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Especificaciones técnicas y contenido de la caja",
-            "icon": "lightning_bolt",
-            "content": "<p><strong>Modelo:</strong> ES-1081 con cabezal curvo metálico ergonómico para rostro y cuello.<br><strong>Modos integrados:</strong> CLEAN (limpieza), EMS (masaje de contorno), HOT (calor suave) y EYE (cuidado de precisión), con niveles regulables y luz LED.<br><strong>Alimentación:</strong> batería interna recargable por USB.<br><strong>Contenido de la caja:</strong> 1 masajeador facial ES-1081, 1 cable de carga USB y manual de uso.</p>",
+            "heading": "Características",
+            "icon": "none",
+            "content": "<p>Modelo ES-1081 con cabezal curvo metálico ergonómico, cuatro modos seleccionables (CLEAN, EMS, HOT y EYE), niveles regulables de intensidad, terapia de luz LED integrada y batería recargable por USB.</p>",
             "page": ""
           }
         },
-        "collapsible-envio": {
+        "collapsible-usage": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Envíos a toda Venezuela (MRW / Zoom)",
-            "icon": "truck",
-            "content": "<p>Despachamos de lunes a viernes por MRW y Zoom con tiempo estimado de 24 a 72 horas hábiles y número de guía. En packs de 2 o 3 unidades el envío nacional está incluido.</p>",
+            "heading": "Modo de uso",
+            "icon": "none",
+            "content": "<p>Aplica tu crema o sérum habitual sobre rostro y cuello limpios, selecciona el modo deseado y desliza suavemente hacia arriba durante cinco minutos. Al finalizar, limpia el cabezal con un paño seco.</p>",
             "page": ""
           }
         },
-        "collapsible-pago": {
+        "collapsible-box": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Pago Móvil a tasa oficial BCV",
-            "icon": "price_tag",
-            "content": "<p>Aceptamos Pago Móvil y transferencia bancaria en bolívares a la tasa oficial vigente del BCV. El abono se verifica antes del despacho.</p>",
+            "heading": "Contenido de la caja",
+            "icon": "none",
+            "content": "<p>1 masajeador facial y de cuello modelo ES-1081, 1 cable de carga USB y 1 manual de uso.</p>",
             "page": ""
           }
         },
-        "collapsible-garantia": {
+        "collapsible-shipping": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Garantía de 30 días",
-            "icon": "check_mark",
-            "content": "<p>Todos los pedidos cuentan con 30 días de garantía por defectos de fabricación o daños durante el traslado, conforme a nuestra política de devoluciones.</p>",
+            "heading": "Envíos y devoluciones",
+            "icon": "none",
+            "content": "<p>Despachamos de lunes a viernes por MRW y Zoom a toda Venezuela en 24 a 72 horas hábiles tras verificar el pago (Pago Móvil o transferencia bancaria). Incluye 30 días de garantía por defectos de fabricación o daños de traslado.</p>",
             "page": ""
           }
         }
       },
       "block_order": [
         "title",
-        "product-intro",
         "price",
+        "product-intro",
         "variant-picker",
         "elara-offer",
         "quantity-selector",
         "buy_buttons",
-        "description",
-        "collapsible-specs",
-        "collapsible-envio",
-        "collapsible-pago",
-        "collapsible-garantia"
+        "shipping-note",
+        "collapsible-features",
+        "collapsible-usage",
+        "collapsible-box",
+        "collapsible-shipping"
       ],
       "settings": {
         "enable_sticky_info": true,
@@ -107,108 +110,12 @@
         "mobile_thumbnails": "show",
         "hide_variants": false,
         "enable_video_looping": false,
-        "padding_top": 32,
-        "padding_bottom": 32
-      }
-    },
-    "elara-pdp-tofu": {
-      "type": "elara-pdp-tofu",
-      "settings": {}
-    },
-    "elara-how-to": {
-      "type": "elara-how-to",
-      "settings": {
-        "eyebrow": "MODO DE USO",
-        "heading": "Cómo usarlo en 4 pasos sencillos",
-        "subheading": "Compatible con el sérum o crema hidratante que ya usas cada día."
-      }
-    },
-    "elara-pdp-mofu": {
-      "type": "elara-pdp-mofu",
-      "settings": {}
-    },
-    "elara-pdp-bofu": {
-      "type": "elara-pdp-bofu",
-      "settings": {}
-    },
-    "collapsible-content": {
-      "type": "collapsible-content",
-      "blocks": {
-        "collapsible-row-0": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "¿Cómo se usa y sirve para todo tipo de piel?",
-            "icon": "none",
-            "row_content": "<p>Es apto para uso cosmético en todo tipo de piel. Aplica tu sérum o crema hidratante habitual y desliza el cabezal curvo con movimientos suaves ascendentes por cuello, mandíbula y pómulos durante 5 minutos.</p>",
-            "page": ""
-          }
-        },
-        "collapsible-row-1": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "¿Qué incluye la caja del modelo ES-1081?",
-            "icon": "none",
-            "row_content": "<p>Incluye 1 masajeador facial y de cuello modelo ES-1081, 1 cable de carga USB y manual de uso.</p>",
-            "page": ""
-          }
-        },
-        "collapsible-row-2": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "¿Cómo funciona el Pago Móvil y la tasa BCV?",
-            "icon": "none",
-            "row_content": "<p>Los precios se presentan en dólares con su equivalente en bolívares a la tasa oficial vigente del BCV. Puedes pagar por Pago Móvil o transferencia bancaria.</p>",
-            "page": ""
-          }
-        },
-        "collapsible-row-3": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "¿Cuánto tarda el envío y por qué agencias envían?",
-            "icon": "none",
-            "row_content": "<p>Enviamos a toda Venezuela por MRW y Zoom con tiempo estimado de 24 a 72 horas hábiles tras confirmar el pago. En packs de 2 o 3 unidades el envío nacional está incluido.</p>",
-            "page": ""
-          }
-        },
-        "collapsible-row-4": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "¿Qué garantía tengo si llega con una falla?",
-            "icon": "none",
-            "row_content": "<p>Tienes 30 días de garantía por defectos de fabricación o daños de traslado. Escríbenos desde la página de Contacto con tu número de pedido y te respondemos en menos de 24 horas hábiles.</p>",
-            "page": ""
-          }
-        }
-      },
-      "block_order": [
-        "collapsible-row-0",
-        "collapsible-row-1",
-        "collapsible-row-2",
-        "collapsible-row-3",
-        "collapsible-row-4"
-      ],
-      "settings": {
-        "caption": "PREGUNTAS FRECUENTES",
-        "heading_size": "h2",
-        "heading_alignment": "center",
-        "layout": "section",
-        "color_scheme": "scheme-1",
-        "container_color_scheme": "scheme-2",
-        "open_first_collapsible_row": true,
-        "image_ratio": "adapt",
-        "desktop_layout": "image_second",
-        "padding_top": 36,
-        "padding_bottom": 48,
-        "heading": "Resolvemos tus dudas antes de comprar"
+        "padding_top": 40,
+        "padding_bottom": 56
       }
     }
   },
   "order": [
-    "main",
-    "elara-pdp-tofu",
-    "elara-how-to",
-    "elara-pdp-mofu",
-    "elara-pdp-bofu",
-    "collapsible-content"
+    "main"
   ]
 }

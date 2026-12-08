@@ -1,7 +1,5 @@
 /* ==========================================================================
-   ELARA VENEZUELA — Editorial Beauty-Tech CRO Design System (Mobile-First)
-   Palette: Clean White (#FFFFFF), Soft Gray (#F7F7F6), Soft Black (#1A1A1A),
-            Subtle Sand (#EFECE7), Discreet Metallic Bronze (#8C7A6B)
+   ELARA — Minimalist Editorial Beauty-Tech Stylesheet (Mobile-First)
    ========================================================================== */
 
 html {
@@ -11,20 +9,18 @@ html {
 
 body {
   overflow-x: hidden;
+  background-color: #FFFFFF;
+  color: #1A1A1A;
 }
 
 :root {
   --elara-bg: #FFFFFF;
   --elara-surface: #F7F7F6;
-  --elara-sand: #EFECE7;
   --elara-ink: #1A1A1A;
-  --elara-muted: #57534E;
+  --elara-muted: #66635E;
   --elara-accent: #8C7A6B;
-  --elara-accent-soft: #F3EFEA;
-  --elara-border: rgba(26, 26, 26, 0.11);
-  --elara-wa: #1E7E45;
-  --elara-wa-hover: #176537;
-  --elara-radius: 10px;
+  --elara-border: rgba(26, 26, 26, 0.1);
+  --elara-radius: 6px;
 }
 
 body,
@@ -36,7 +32,6 @@ main,
   background-color: #FFFFFF;
 }
 
-/* Guarantee crisp dark text on light schemes and eliminate invisible scroll-reveal delay */
 .color-scheme-1,
 .color-scheme-2 {
   --color-foreground: 26, 26, 26;
@@ -50,50 +45,9 @@ main,
   transform: none !important;
 }
 
-/* Announcement Bar — Clean Sans-Serif */
-.announcement-bar__message,
-.announcement-bar__message span {
-  font-family: var(--font-body-family) !important;
-  font-size: 1.2rem !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.09em !important;
-  text-transform: uppercase !important;
-}
-
-/* BCV Live Rate Pill */
-.elara-bcv-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 1.2rem;
-  color: var(--elara-muted);
-  background: var(--elara-surface);
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--elara-border);
-}
-
-.elara-bcv-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--elara-wa);
-  flex-shrink: 0;
-}
-
-/* Typography helpers */
-.elara-eyebrow {
-  font-family: var(--font-body-family);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--elara-accent);
-  margin: 0 0 1rem;
-}
-
+/* Editorial Spacing & Typography */
 .elara-section {
-  padding: 5.6rem 0;
+  padding: 7.2rem 0;
   background: var(--elara-bg);
 }
 
@@ -102,50 +56,53 @@ main,
 }
 
 .elara-section__header {
-  max-width: 700px;
-  margin: 0 auto 3.6rem;
+  max-width: 580px;
+  margin: 0 auto 4.4rem;
   text-align: center;
+}
+
+.elara-eyebrow {
+  font-family: var(--font-body-family);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--elara-accent);
+  margin: 0 0 1.2rem;
 }
 
 .elara-section__title {
   font-family: var(--font-heading-family);
-  font-size: clamp(2.4rem, 3.2vw, 3.6rem);
+  font-size: clamp(2.6rem, 3.2vw, 3.6rem);
   line-height: 1.16;
-  margin: 0 0 1rem;
+  margin: 0 0 1.2rem;
   color: var(--elara-ink);
   font-weight: 400;
 }
 
 .elara-section__subtitle {
   font-size: 1.55rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--elara-muted);
   margin: 0;
 }
 
-/* Buttons */
-.elara-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.1rem;
-  align-items: center;
-}
-
+/* Minimal Buttons */
 .elara-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.8rem;
-  padding: 1.35rem 2.4rem;
-  border-radius: 6px;
+  padding: 1.45rem 3rem;
+  border-radius: var(--elara-radius);
   font-family: var(--font-body-family);
-  font-size: 1.4rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  border: 1px solid transparent;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  border: 1px solid var(--elara-ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .elara-btn--primary {
@@ -158,58 +115,25 @@ main,
   color: #FFFFFF;
 }
 
-.elara-btn--outline {
-  background: transparent;
-  color: var(--elara-ink);
-  border-color: var(--elara-ink);
-}
-
-.elara-btn--outline:hover {
-  background: var(--elara-surface);
-  color: var(--elara-ink);
-}
-
-.elara-btn--wa {
-  background: var(--elara-wa);
-  color: #FFFFFF;
-}
-
-.elara-btn--wa:hover {
-  background: var(--elara-wa-hover);
-  color: #FFFFFF;
-}
-
 .elara-btn--full {
   width: 100%;
 }
 
-.elara-dot-bullet {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--elara-accent);
-  flex-shrink: 0;
-  display: inline-block;
-}
-
-/* Section 3: Hero */
+/* 1. Hero — Visual-First */
 .elara-hero {
   background: #FFFFFF;
-  border-bottom: 1px solid var(--elara-border);
 }
 
 .elara-hero__grid {
   display: grid;
-  grid-template-columns: 1fr 1.05fr;
-  gap: 3.6rem;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 5.6rem;
   align-items: center;
-  padding: 4.4rem 0 5rem;
+  padding: 5.6rem 0 7.2rem;
 }
 
 .elara-hero__media {
   background: #FFFFFF;
-  border-radius: var(--elara-radius);
-  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -217,56 +141,40 @@ main,
 
 .elara-hero__media img {
   width: 100%;
-  max-height: 500px;
+  max-height: 540px;
   object-fit: contain;
   display: block;
 }
 
 .elara-hero__title {
   font-family: var(--font-heading-family);
-  font-size: clamp(2.8rem, 4vw, 4.4rem);
-  line-height: 1.12;
-  margin: 0 0 1.6rem;
+  font-size: clamp(3.2rem, 4.4vw, 4.8rem);
+  line-height: 1.1;
+  margin: 0 0 1.8rem;
   color: var(--elara-ink);
   font-weight: 400;
 }
 
 .elara-hero__subtitle {
-  font-size: 1.6rem;
-  line-height: 1.62;
+  font-size: 1.65rem;
+  line-height: 1.65;
   color: var(--elara-muted);
-  margin: 0 0 2.2rem;
+  margin: 0 0 3.2rem;
+  max-width: 460px;
 }
 
-.elara-hero__bullets {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 2.6rem;
-  display: grid;
-  gap: 0.8rem;
-}
-
-.elara-hero__bullets li {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  font-size: 1.45rem;
-  color: var(--elara-ink);
-}
-
-/* Section 4: Product Showcase */
+/* 2. Product Showcase — Clean Two-Column */
 .elara-showcase-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 4.4rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
   align-items: center;
 }
 
 .elara-showcase-media {
   background: #FFFFFF;
-  border: 1px solid var(--elara-border);
   border-radius: var(--elara-radius);
-  padding: 1.6rem;
+  padding: 2rem;
 }
 
 .elara-showcase-media img {
@@ -276,179 +184,86 @@ main,
   display: block;
 }
 
-.elara-mode-list {
+.elara-mode-strip {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.2rem;
-  margin: 2.2rem 0 2.6rem;
+  gap: 1.8rem 2.4rem;
+  margin: 3rem 0 3.4rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--elara-border);
 }
 
-.elara-mode-item {
-  background: #FFFFFF;
-  border: 1px solid var(--elara-border);
-  border-radius: 8px;
-  padding: 1.4rem;
-}
-
-.elara-mode-item__code {
-  display: inline-block;
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--elara-accent);
-  text-transform: uppercase;
-  margin-bottom: 0.35rem;
-}
-
-.elara-mode-item__title {
-  margin: 0 0 0.3rem;
-  font-size: 1.45rem;
-  font-weight: 700;
-  color: var(--elara-ink);
-}
-
-.elara-mode-item__desc {
-  margin: 0;
-  font-size: 1.3rem;
-  line-height: 1.45;
-  color: var(--elara-muted);
-}
-
-/* Section 5: Benefits with minimalist SVG icons */
-.elara-benefits-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
-}
-
-.elara-benefit-card {
-  background: #FFFFFF;
-  border: 1px solid var(--elara-border);
-  border-radius: var(--elara-radius);
-  padding: 2.4rem 2rem;
-}
-
-.elara-benefit-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--elara-accent-soft);
-  color: var(--elara-accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.4rem;
-}
-
-.elara-benefit-card__title {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--elara-ink);
-  margin: 0 0 0.6rem;
-}
-
-.elara-benefit-card__text {
-  font-size: 1.4rem;
-  line-height: 1.55;
-  color: var(--elara-muted);
-  margin: 0;
-}
-
-/* Section 6: How to use (4 steps) */
-.elara-steps-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
-}
-
-.elara-step-card {
-  background: #FFFFFF;
-  border: 1px solid var(--elara-border);
-  border-radius: var(--elara-radius);
-  padding: 2.2rem 2rem;
-}
-
-.elara-step-num {
-  display: inline-block;
-  font-size: 1.2rem;
-  font-weight: 700;
+.elara-mode-strip__code {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 600;
   letter-spacing: 0.12em;
-  color: var(--elara-accent);
-  margin-bottom: 0.8rem;
-}
-
-.elara-step-card__title {
-  font-size: 1.6rem;
-  font-weight: 700;
   color: var(--elara-ink);
-  margin: 0 0 0.6rem;
+  margin-bottom: 0.3rem;
 }
 
-.elara-step-card__text {
+.elara-mode-strip__desc {
+  margin: 0;
   font-size: 1.4rem;
-  line-height: 1.55;
+  line-height: 1.5;
+  color: var(--elara-muted);
+}
+
+/* 3. Benefits (Max 3) & 4. How-to (3 steps) — Editorial Grid without Boxes */
+.elara-three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4.4rem;
+}
+
+.elara-editorial-item {
+  padding-top: 2rem;
+  border-top: 1px solid var(--elara-border);
+}
+
+.elara-editorial-num {
+  display: block;
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  color: var(--elara-accent);
+  margin-bottom: 1.1rem;
+}
+
+.elara-editorial-title {
+  font-family: var(--font-heading-family);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--elara-ink);
+  margin: 0 0 0.8rem;
+}
+
+.elara-editorial-text {
+  font-size: 1.48rem;
+  line-height: 1.65;
   color: var(--elara-muted);
   margin: 0;
 }
 
-/* Section 7: Bundles / Packs */
+/* 5. Compact Packs (Home & PDP) */
 .elara-bundle-layout {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
-  gap: 4rem;
-  align-items: start;
+  gap: 5.2rem;
+  align-items: center;
 }
 
-.elara-bundle-media {
-  position: sticky;
-  top: 2.4rem;
-}
-
-.elara-bundle-media img.elara-bundle-main-img {
-  width: 100%;
-  border-radius: var(--elara-radius);
-  display: block;
-  object-fit: contain;
-  background: #FFFFFF;
-  border: 1px solid var(--elara-border);
-  aspect-ratio: 1 / 1;
-}
-
-.elara-bundle-thumbs {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 0.7rem;
-  margin-top: 1rem;
-}
-
-.elara-thumb {
-  padding: 2px;
-  border: 1.5px solid var(--elara-border);
-  border-radius: 6px;
-  overflow: hidden;
-  cursor: pointer;
-  background: #FFFFFF;
-  opacity: 0.75;
-  transition: opacity 0.15s ease, border-color 0.15s ease;
-}
-
-.elara-thumb.is-active,
-.elara-thumb:hover {
-  opacity: 1;
-  border-color: var(--elara-ink);
-}
-
-.elara-thumb img {
+.elara-bundle-media img {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: contain;
+  background: #FFFFFF;
   display: block;
 }
 
 .elara-bundle-cards {
   display: grid;
-  gap: 1.2rem;
-  margin-bottom: 1.6rem;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
 }
 
 .elara-bundle-card {
@@ -457,8 +272,8 @@ main,
   justify-content: space-between;
   align-items: center;
   gap: 1.2rem;
-  padding: 1.5rem 1.8rem;
-  border: 1.5px solid var(--elara-border);
+  padding: 1.45rem 1.8rem;
+  border: 1px solid var(--elara-border);
   border-radius: var(--elara-radius);
   background: #FFFFFF;
   cursor: pointer;
@@ -470,32 +285,27 @@ main,
   background: var(--elara-surface);
 }
 
-.elara-bundle-badge {
-  position: absolute;
-  top: -10px;
-  right: 16px;
-  background: var(--elara-ink);
-  color: #FFFFFF;
+.elara-bundle-tag {
+  display: inline-block;
+  margin-left: 0.7rem;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 3px 10px;
-  border-radius: 999px;
+  color: var(--elara-accent);
 }
 
 .elara-bundle-card__left {
   display: flex;
-  align-items: flex-start;
-  gap: 1.1rem;
+  align-items: center;
+  gap: 1.2rem;
 }
 
 .elara-radio {
-  width: 19px;
-  height: 19px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
-  border: 2px solid var(--elara-muted);
-  margin-top: 2px;
+  border: 1.5px solid var(--elara-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -508,35 +318,23 @@ main,
 
 .elara-bundle-card.is-selected .elara-radio::after {
   content: "";
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--elara-ink);
 }
 
 .elara-bundle-card__name {
-  font-size: 1.55rem;
-  font-weight: 700;
+  font-size: 1.5rem;
+  font-weight: 600;
   color: var(--elara-ink);
-  margin: 0 0 0.25rem;
-}
-
-.elara-bundle-card__perks {
-  font-size: 1.28rem;
-  color: var(--elara-muted);
   margin: 0;
-  line-height: 1.4;
 }
 
 .elara-bundle-card__save {
-  display: inline-block;
-  margin-top: 0.45rem;
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--elara-accent);
-  background: var(--elara-accent-soft);
-  padding: 2px 8px;
-  border-radius: 4px;
+  font-size: 1.25rem;
+  color: var(--elara-muted);
+  margin: 0.2rem 0 0;
 }
 
 .elara-bundle-card__prices {
@@ -546,85 +344,19 @@ main,
 
 .elara-bundle-card__now {
   font-size: 1.6rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--elara-ink);
   display: block;
 }
 
 .elara-bundle-card__compare {
-  font-size: 1.2rem;
+  font-size: 1.22rem;
   color: var(--elara-muted);
   text-decoration: line-through;
   display: block;
 }
 
-.elara-bundle-card__unit {
-  font-size: 1.15rem;
-  color: var(--elara-accent);
-  font-weight: 600;
-  display: block;
-  margin-top: 2px;
-}
-
-.elara-shipping-callout {
-  background: var(--elara-sand);
-  border: 1px solid var(--elara-border);
-  color: var(--elara-ink);
-  border-radius: 8px;
-  padding: 1.1rem 1.4rem;
-  font-size: 1.32rem;
-  font-weight: 500;
-  margin: 1rem 0 1.4rem;
-}
-
-/* Section 8: Trust Bar */
-.elara-trust {
-  background: var(--elara-surface);
-  border-top: 1px solid var(--elara-border);
-  border-bottom: 1px solid var(--elara-border);
-  padding: 4.4rem 0;
-}
-
-.elara-trust__grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2.2rem;
-}
-
-.elara-trust__item {
-  background: #FFFFFF;
-  border: 1px solid var(--elara-border);
-  border-radius: var(--elara-radius);
-  padding: 2rem;
-}
-
-.elara-trust__icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--elara-accent-soft);
-  color: var(--elara-accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1rem;
-}
-
-.elara-trust__title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--elara-ink);
-  margin: 0 0 0.45rem;
-}
-
-.elara-trust__desc {
-  font-size: 1.35rem;
-  color: var(--elara-muted);
-  margin: 0;
-  line-height: 1.5;
-}
-
-/* PDP Gallery (6 Real ES-1081 Photos) */
+/* PDP Gallery (Minimal) */
 .elara-pdp-gallery {
   position: sticky;
   top: 2.4rem;
@@ -633,10 +365,8 @@ main,
 .elara-pdp-gallery__stage {
   position: relative;
   background: #FFFFFF;
-  border: 1px solid var(--elara-border);
-  border-radius: var(--elara-radius);
-  overflow: hidden;
   aspect-ratio: 1 / 1;
+  overflow: hidden;
 }
 
 .elara-pdp-gallery__main {
@@ -650,13 +380,13 @@ main,
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 1px solid var(--elara-border);
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--elara-ink);
-  font-size: 2.1rem;
+  font-size: 2rem;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;
@@ -664,42 +394,24 @@ main,
   justify-content: center;
 }
 
-.elara-pdp-gallery__nav--prev { left: 12px; }
-.elara-pdp-gallery__nav--next { right: 12px; }
-
-.elara-pdp-gallery__counter {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  background: rgba(26, 26, 26, 0.8);
-  color: #FFFFFF;
-  font-size: 1.15rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-
-.elara-pdp-gallery__caption {
-  font-size: 1.3rem;
-  color: var(--elara-muted);
-  margin: 0.9rem 0 1.1rem;
-  line-height: 1.45;
-}
+.elara-pdp-gallery__nav--prev { left: 10px; }
+.elara-pdp-gallery__nav--next { right: 10px; }
 
 .elara-pdp-gallery__thumbs {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 0.7rem;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
 }
 
 .elara-pdp-thumb {
   padding: 2px;
-  border: 1.5px solid var(--elara-border);
-  border-radius: 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
   overflow: hidden;
   background: #FFFFFF;
   cursor: pointer;
-  opacity: 0.72;
+  opacity: 0.65;
   transition: opacity 0.15s ease, border-color 0.15s ease;
 }
 
@@ -716,216 +428,14 @@ main,
   display: block;
 }
 
-/* PDP Meta Payment/Shipping Box */
-.elara-pdp-meta {
-  display: grid;
-  gap: 0.65rem;
-  padding: 1.2rem 1.4rem;
-  background: var(--elara-surface);
-  border: 1px solid var(--elara-border);
-  border-radius: 8px;
-  margin: 1.2rem 0;
+/* PDP Essential Shipping & Warranty Note */
+.elara-pdp-note {
   font-size: 1.32rem;
-  color: var(--elara-ink);
-}
-
-/* PDP Funnel Sections */
-.elara-funnel-split {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 4.4rem;
-  align-items: center;
-}
-
-.elara-funnel-img {
-  width: 100%;
-  border-radius: var(--elara-radius);
-  border: 1px solid var(--elara-border);
-  background: #FFFFFF;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  display: block;
-}
-
-.elara-body-lead {
-  font-size: 1.6rem;
-  line-height: 1.65;
-  color: var(--elara-ink);
-  margin: 0 0 1.2rem;
-}
-
-.elara-body-copy {
-  font-size: 1.48rem;
-  line-height: 1.7;
-  color: var(--elara-muted);
-  margin: 0 0 2rem;
-}
-
-.elara-belief-box {
-  display: grid;
-  gap: 1.1rem;
-}
-
-.elara-belief-row {
-  background: #FFFFFF;
-  border: 1px solid var(--elara-border);
-  border-radius: 8px;
-  padding: 1.4rem 1.6rem;
-}
-
-.elara-belief-row p {
-  margin: 0.45rem 0 0;
-  font-size: 1.42rem;
-  line-height: 1.55;
-  color: var(--elara-ink);
-}
-
-.elara-belief-tag {
-  display: inline-block;
-  font-size: 1.05rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 3px 9px;
-  border-radius: 4px;
-}
-
-.elara-belief-tag--old {
-  background: var(--elara-sand);
-  color: var(--elara-muted);
-}
-
-.elara-belief-tag--new {
-  background: var(--elara-ink);
-  color: #FFFFFF;
-}
-
-.elara-tech-grid,
-.elara-bofu-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.2rem;
-}
-
-.elara-story-card {
-  background: #FFFFFF;
-  border: 1px solid var(--elara-border);
-  border-radius: var(--elara-radius);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.elara-story-card__img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--elara-border);
-  display: block;
-}
-
-.elara-story-card__body {
-  padding: 2rem;
-}
-
-.elara-story-card__tag {
-  font-size: 1.1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--elara-accent);
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  display: block;
-}
-
-.elara-story-card__title {
-  font-size: 1.75rem;
-  margin: 0 0 0.8rem;
-  color: var(--elara-ink);
-}
-
-.elara-story-card__text {
-  font-size: 1.42rem;
   line-height: 1.6;
   color: var(--elara-muted);
-  margin: 0;
-}
-
-.elara-compare-wrap {
-  margin-top: 4rem;
-  background: #FFFFFF;
-  border: 1px solid var(--elara-border);
-  border-radius: var(--elara-radius);
-  padding: 2.6rem;
-}
-
-.elara-compare-title {
-  margin: 0 0 1.6rem;
-  font-size: 2rem;
-  color: var(--elara-ink);
-  text-align: center;
-}
-
-.elara-compare-table-scroll {
-  overflow-x: auto;
-}
-
-.elara-compare-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 1.4rem;
-}
-
-.elara-compare-table th,
-.elara-compare-table td {
-  padding: 1.25rem 1.4rem;
-  text-align: left;
-  border-bottom: 1px solid var(--elara-border);
-  color: var(--elara-muted);
-}
-
-.elara-compare-table th {
-  color: var(--elara-ink);
-  font-weight: 700;
-}
-
-.elara-compare-table .is-highlight {
-  background: var(--elara-surface);
-  color: var(--elara-ink);
-  font-weight: 600;
-}
-
-.elara-bofu-card {
-  background: #FFFFFF;
-  border: 1px solid var(--elara-border);
-  border-radius: var(--elara-radius);
-  padding: 2.2rem;
-}
-
-.elara-bofu-card__title {
-  font-size: 1.75rem;
-  margin: 0 0 0.8rem;
-  color: var(--elara-ink);
-}
-
-.elara-bofu-card__text {
-  font-size: 1.42rem;
-  line-height: 1.6;
-  color: var(--elara-muted);
-  margin: 0;
-}
-
-.elara-bofu-cta {
-  margin-top: 3.4rem;
-  background: #1A1A1A;
-  border-radius: var(--elara-radius);
-  padding: 2.8rem 3rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 2.2rem;
-  flex-wrap: wrap;
+  margin: 1.6rem 0 0.8rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--elara-border);
 }
 
 /* Mobile Sticky Add-to-Cart Bar (PDP only) */
@@ -933,7 +443,7 @@ main,
   display: none;
 }
 
-/* Floating WhatsApp */
+/* Floating WhatsApp (renders only when phone is configured) */
 .elara-wa-float {
   position: fixed;
   right: 18px;
@@ -941,95 +451,39 @@ main,
   z-index: 95;
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  background: var(--elara-wa);
+  gap: 0.6rem;
+  background: var(--elara-ink);
   color: #FFFFFF;
-  padding: 1rem 1.6rem;
+  padding: 1rem 1.5rem;
   border-radius: 999px;
   text-decoration: none;
-  font-size: 1.35rem;
-  font-weight: 600;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  font-size: 1.3rem;
+  font-weight: 500;
 }
 
 .elara-wa-float:hover {
-  background: var(--elara-wa-hover);
+  background: #333333;
   color: #FFFFFF;
-}
-
-/* Clean Non-Intrusive Cookie Banner */
-.elara-cookie-banner {
-  position: fixed;
-  left: 18px;
-  bottom: 18px;
-  z-index: 94;
-  max-width: 380px;
-  background: #FFFFFF;
-  color: var(--elara-ink);
-  border: 1px solid var(--elara-border);
-  border-radius: var(--elara-radius);
-  padding: 1.6rem 1.8rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-}
-
-.elara-cookie-banner[hidden] {
-  display: none !important;
-}
-
-.elara-cookie-banner__title {
-  font-size: 1.4rem;
-  font-weight: 700;
-  margin: 0 0 0.45rem;
-}
-
-.elara-cookie-banner__text {
-  font-size: 1.25rem;
-  line-height: 1.5;
-  color: var(--elara-muted);
-  margin: 0 0 1.2rem;
-}
-
-.elara-cookie-banner__actions {
-  display: flex;
-  gap: 0.7rem;
-  flex-wrap: wrap;
-}
-
-.elara-cookie-btn {
-  padding: 0.7rem 1.2rem;
-  border-radius: 6px;
-  font-size: 1.22rem;
-  font-weight: 600;
-  cursor: pointer;
-  border: 1px solid var(--elara-ink);
-}
-
-.elara-cookie-btn--accept {
-  background: var(--elara-ink);
-  color: #FFFFFF;
-}
-
-.elara-cookie-btn--essential {
-  background: transparent;
-  color: var(--elara-ink);
 }
 
 /* Legal Page */
 .elara-legal {
-  max-width: 800px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 4.8rem 2rem 6.4rem;
+  padding: 5.6rem 2rem 7.2rem;
 }
 
 .elara-legal h1 {
-  font-size: clamp(2.4rem, 3.2vw, 3.4rem);
-  margin-bottom: 1rem;
+  font-size: clamp(2.6rem, 3.2vw, 3.4rem);
+  font-weight: 400;
+  margin-bottom: 1.4rem;
 }
 
 .elara-legal h2 {
-  font-size: 1.9rem;
-  margin-top: 2.6rem;
-  margin-bottom: 0.7rem;
+  font-size: 1.85rem;
+  font-weight: 500;
+  margin-top: 2.8rem;
+  margin-bottom: 0.8rem;
 }
 
 .elara-legal p,
@@ -1039,28 +493,16 @@ main,
   color: var(--elara-muted);
 }
 
-/* Responsive (Tablet & Mobile-First Refinements) */
+/* Responsive */
 @media screen and (max-width: 989px) {
   .elara-hero__grid,
   .elara-showcase-grid,
   .elara-bundle-layout,
-  .elara-funnel-split {
+  .elara-three-col {
     grid-template-columns: 1fr;
-    gap: 2.6rem;
+    gap: 3rem;
   }
 
-  .elara-benefits-grid,
-  .elara-steps-grid,
-  .elara-trust__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .elara-tech-grid,
-  .elara-bofu-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .elara-bundle-media,
   .elara-pdp-gallery {
     position: static;
   }
@@ -1068,27 +510,25 @@ main,
 
 @media screen and (max-width: 749px) {
   .elara-section {
-    padding: 4rem 0;
+    padding: 4.8rem 0;
   }
 
   .elara-hero__grid {
-    padding: 2.4rem 0 3.2rem;
+    padding: 2.4rem 0 4.4rem;
+    gap: 2.4rem;
   }
 
-  .elara-benefits-grid,
-  .elara-steps-grid,
-  .elara-trust__grid,
-  .elara-mode-list {
+  .elara-hero__media img {
+    max-height: 360px;
+  }
+
+  .elara-mode-strip {
     grid-template-columns: 1fr;
+    gap: 1.4rem;
   }
 
-  .elara-bundle-thumbs,
   .elara-pdp-gallery__thumbs {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  .elara-bundle-card {
-    padding: 1.3rem 1.4rem;
   }
 
   .elara-sticky-atc {
@@ -1104,7 +544,6 @@ main,
     align-items: center;
     justify-content: space-between;
     gap: 1.2rem;
-    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
   }
 
   .elara-sticky-atc__info {
@@ -1116,32 +555,31 @@ main,
   .elara-sticky-atc__pack {
     font-size: 1.2rem;
     color: var(--elara-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .elara-sticky-atc__price {
-    font-size: 1.38rem;
-    font-weight: 700;
+    font-size: 1.5rem;
+    font-weight: 600;
     color: var(--elara-ink);
     white-space: nowrap;
   }
 
   .elara-sticky-atc__btn {
-    padding: 1.05rem 1.8rem;
+    padding: 1.1rem 1.8rem;
     background: var(--elara-ink);
     color: #FFFFFF;
     border: none;
-    border-radius: 6px;
-    font-size: 1.3rem;
+    border-radius: var(--elara-radius);
+    font-size: 1.25rem;
     font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     cursor: pointer;
     flex-shrink: 0;
   }
 
   body.elara-has-sticky-atc {
-    padding-bottom: 72px;
+    padding-bottom: 70px;
   }
 
   body.elara-has-sticky-atc .elara-wa-float {
@@ -1153,13 +591,6 @@ main,
   }
 
   .elara-wa-float {
-    padding: 1.15rem;
-  }
-
-  .elara-cookie-banner {
-    left: 12px;
-    right: 12px;
-    bottom: 78px;
-    max-width: none;
+    padding: 1.1rem;
   }
 }

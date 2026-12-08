@@ -1,61 +1,51 @@
-{%- liquid
-  assign wa_phone = settings.elara_whatsapp_phone | strip
-  assign wa_msg = 'Hola Elara, tengo una consulta sobre mi pedido.' | url_encode
--%}
-<footer class="elara-footer" style="background:#1A1A1A;color:#FFFFFF;padding:4.4rem 0 2.6rem;border-top:1px solid rgba(255,255,255,0.08);">
+{%- assign wa_phone = settings.elara_whatsapp_phone | strip -%}
+<footer class="elara-footer" style="background:#1A1A1A;color:#FFFFFF;padding:4.8rem 0 2.8rem;">
   <div class="page-width">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2.8rem;margin-bottom:3rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:3.2rem;margin-bottom:3.6rem;">
       <div>
-        <h3 style="color:#FFFFFF;font-size:1.85rem;margin:0 0 1rem;letter-spacing:0.16em;font-weight:500;">ELARA</h3>
-        <p style="color:rgba(255,255,255,0.78);font-size:1.35rem;line-height:1.6;margin:0;">
-          Tecnología aplicada a la belleza y el cuidado facial diario en Venezuela. Precios claros en dólares y bolívares a tasa oficial BCV.
+        <h3 style="color:#FFFFFF;font-size:1.75rem;margin:0 0 1rem;letter-spacing:0.18em;font-weight:500;">ELARA</h3>
+        <p style="color:rgba(255,255,255,0.72);font-size:1.35rem;line-height:1.6;margin:0;">
+          Tecnología minimalista para el cuidado facial diario en Venezuela.
         </p>
       </div>
 
       <div>
-        <h4 style="color:#FFFFFF;font-size:1.22rem;margin:0 0 1rem;text-transform:uppercase;letter-spacing:0.1em;">Navegación</h4>
-        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.65rem;font-size:1.35rem;">
-          <li><a href="{{ routes.root_url }}" style="color:rgba(255,255,255,0.82);text-decoration:none;">Inicio</a></li>
-          <li><a href="{{ routes.all_products_collection_url }}" style="color:rgba(255,255,255,0.82);text-decoration:none;">Catálogo</a></li>
-          <li><a href="{{ routes.root_url }}#elara-packs" style="color:rgba(255,255,255,0.82);text-decoration:none;">Packs y ofertas</a></li>
-          <li><a href="/pages/sobre-nosotros" style="color:rgba(255,255,255,0.82);text-decoration:none;">Sobre Elara</a></li>
-          <li><a href="/pages/contact" style="color:rgba(255,255,255,0.82);text-decoration:none;">Contacto</a></li>
+        <h4 style="color:#FFFFFF;font-size:1.15rem;margin:0 0 1.1rem;text-transform:uppercase;letter-spacing:0.12em;">Tienda</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.7rem;font-size:1.35rem;">
+          <li><a href="{{ routes.root_url }}" style="color:rgba(255,255,255,0.78);text-decoration:none;">Inicio</a></li>
+          <li><a href="{{ collections.all.products.first.url | default: routes.all_products_collection_url }}" style="color:rgba(255,255,255,0.78);text-decoration:none;">Producto</a></li>
+          <li><a href="{{ routes.root_url }}#elara-packs" style="color:rgba(255,255,255,0.78);text-decoration:none;">Packs</a></li>
+          <li><a href="/pages/contact" style="color:rgba(255,255,255,0.78);text-decoration:none;">Contacto</a></li>
         </ul>
       </div>
 
       <div>
-        <h4 style="color:#FFFFFF;font-size:1.22rem;margin:0 0 1rem;text-transform:uppercase;letter-spacing:0.1em;">Políticas</h4>
-        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.65rem;font-size:1.35rem;">
-          <li><a href="/pages/politica-de-envios" style="color:rgba(255,255,255,0.82);text-decoration:none;">Política de Envíos</a></li>
-          <li><a href="/pages/garantia-y-devoluciones" style="color:rgba(255,255,255,0.82);text-decoration:none;">Política de Devoluciones y Garantía</a></li>
-          <li><a href="/pages/politica-de-privacidad" style="color:rgba(255,255,255,0.82);text-decoration:none;">Política de Privacidad</a></li>
-          <li><a href="/pages/terminos-y-condiciones" style="color:rgba(255,255,255,0.82);text-decoration:none;">Términos y Condiciones</a></li>
+        <h4 style="color:#FFFFFF;font-size:1.15rem;margin:0 0 1.1rem;text-transform:uppercase;letter-spacing:0.12em;">Políticas</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.7rem;font-size:1.35rem;">
+          <li><a href="/pages/politica-de-envios" style="color:rgba(255,255,255,0.78);text-decoration:none;">Política de envíos</a></li>
+          <li><a href="/pages/garantia-y-devoluciones" style="color:rgba(255,255,255,0.78);text-decoration:none;">Devoluciones y garantía</a></li>
+          <li><a href="/pages/politica-de-privacidad" style="color:rgba(255,255,255,0.78);text-decoration:none;">Política de privacidad</a></li>
+          <li><a href="/pages/terminos-y-condiciones" style="color:rgba(255,255,255,0.78);text-decoration:none;">Términos y condiciones</a></li>
         </ul>
       </div>
 
       <div>
-        <h4 style="color:#FFFFFF;font-size:1.22rem;margin:0 0 1rem;text-transform:uppercase;letter-spacing:0.1em;">Atención y pagos</h4>
-        <ul style="list-style:none;padding:0;margin:0 0 1.2rem;display:grid;gap:0.65rem;font-size:1.32rem;color:rgba(255,255,255,0.82);">
+        <h4 style="color:#FFFFFF;font-size:1.15rem;margin:0 0 1.1rem;text-transform:uppercase;letter-spacing:0.12em;">Contacto</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.7rem;font-size:1.32rem;color:rgba(255,255,255,0.78);">
           {%- if settings.elara_contact_email != blank -%}
-            <li>Correo: <a href="mailto:{{ settings.elara_contact_email }}" style="color:#FFFFFF;">{{ settings.elara_contact_email }}</a></li>
+            <li><a href="mailto:{{ settings.elara_contact_email }}" style="color:#FFFFFF;text-decoration:none;">{{ settings.elara_contact_email }}</a></li>
           {%- endif -%}
           {%- if wa_phone != blank -%}
-            <li>WhatsApp: <a href="https://wa.me/{{ wa_phone }}?text={{ wa_msg }}" target="_blank" rel="noopener noreferrer" style="color:#9BE5B7;">Escribir ahora</a></li>
+            <li><a href="https://wa.me/{{ wa_phone }}" target="_blank" rel="noopener noreferrer" style="color:#FFFFFF;text-decoration:underline;">WhatsApp</a></li>
           {%- endif -%}
-          <li>{{ settings.elara_support_hours | default: 'Lunes a sábado · 8:00 a.m. a 7:00 p.m. (hora Venezuela)' }}</li>
-          <li>Pagos: Pago Móvil (BCV) y transferencia bancaria</li>
-          <li>Envíos: MRW y Zoom a toda Venezuela</li>
+          <li>Envíos nacionales por MRW y Zoom</li>
+          <li>Pagos: Pago Móvil y transferencia bancaria</li>
         </ul>
-        <span class="elara-bcv-pill" style="background:rgba(255,255,255,0.08);color:#FFFFFF;border-color:rgba(255,255,255,0.16);">
-          <span class="elara-bcv-dot"></span>
-          <span data-elara-bcv-display>Tasa oficial BCV</span>
-        </span>
       </div>
     </div>
 
-    <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:1.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:1.25rem;color:rgba(255,255,255,0.65);">
-      <span>© {{ 'now' | date: '%Y' }} Elara · Tecnología y Belleza. Todos los derechos reservados.</span>
-      <span>Envíos nacionales MRW y Zoom · Venezuela</span>
+    <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:1.8rem;font-size:1.22rem;color:rgba(255,255,255,0.58);">
+      © {{ 'now' | date: '%Y' }} Elara. Todos los derechos reservados.
     </div>
   </div>
 </footer>

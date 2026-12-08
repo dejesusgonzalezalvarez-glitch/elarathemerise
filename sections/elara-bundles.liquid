@@ -16,16 +16,13 @@
   assign p2_compare = base_usd | times: 2.0
   assign p2_total = p2_compare | times: 0.85
   assign p2_save = p2_compare | minus: p2_total
-  assign p2_unit = p2_total | divided_by: 2.0
 
   assign p3_compare = base_usd | times: 3.0
   assign p3_total = p3_compare | times: 0.75
   assign p3_save = p3_compare | minus: p3_total
-  assign p3_unit = p3_total | divided_by: 3.0
 
   assign prod_title = hero_product.title | default: 'Masajeador Facial Rejuvenecedor Portátil'
   assign variant_id = hero_product.selected_or_first_available_variant.id | default: ''
-  assign wa_phone = settings.elara_whatsapp_phone | strip
 -%}
 
 <section class="elara-section" id="elara-packs">
@@ -33,7 +30,6 @@
     <div class="elara-section__header">
       <p class="elara-eyebrow">{{ section.settings.eyebrow }}</p>
       <h2 class="elara-section__title">{{ section.settings.heading }}</h2>
-      <p class="elara-section__subtitle">{{ section.settings.subheading }}</p>
     </div>
 
     <div
@@ -44,38 +40,12 @@
     >
       <div class="elara-bundle-media">
         <img
-          src="{{ 'elara-es1081-1.jpg' | asset_url }}"
+          src="{{ 'elara-es1081-duo.jpg' | asset_url }}"
           alt="{{ prod_title | escape }}"
-          class="elara-bundle-main-img"
-          data-elara-gallery-main
           loading="lazy"
           width="1000"
           height="1000"
         >
-        <div class="elara-bundle-thumbs" role="group" aria-label="Vistas del dispositivo">
-          <button type="button" class="elara-thumb is-active" data-elara-thumb="{{ 'elara-es1081-1.jpg' | asset_url }}">
-            <img src="{{ 'elara-es1081-1.jpg' | asset_url }}" alt="Vista principal ES-1081" loading="lazy" width="140" height="140">
-          </button>
-          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-es1081-2.jpg' | asset_url }}">
-            <img src="{{ 'elara-es1081-2.jpg' | asset_url }}" alt="Luz LED y vista trasera" loading="lazy" width="140" height="140">
-          </button>
-          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-es1081-4.jpg' | asset_url }}">
-            <img src="{{ 'elara-es1081-4.jpg' | asset_url }}" alt="Aplicación en cuello" loading="lazy" width="140" height="140">
-          </button>
-          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-es1081-head.jpg' | asset_url }}">
-            <img src="{{ 'elara-es1081-head.jpg' | asset_url }}" alt="Primer plano cabezal curvo" loading="lazy" width="140" height="140">
-          </button>
-          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-es1081-5.jpg' | asset_url }}">
-            <img src="{{ 'elara-es1081-5.jpg' | asset_url }}" alt="Caja oficial ES-1081" loading="lazy" width="140" height="140">
-          </button>
-          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-es1081-duo.jpg' | asset_url }}">
-            <img src="{{ 'elara-es1081-duo.jpg' | asset_url }}" alt="Pack 2 unidades" loading="lazy" width="140" height="140">
-          </button>
-        </div>
-        <div style="margin-top:1.4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;">
-          <span class="elara-bcv-pill"><span class="elara-bcv-dot"></span><span data-elara-bcv-display>Tasa oficial BCV</span></span>
-          <span style="font-size:1.25rem;color:var(--elara-muted);">Modelo ES-1081 · 4 modos + Luz LED</span>
-        </div>
       </div>
 
       <div>
@@ -88,17 +58,15 @@
             data-qty="1"
             data-pack-name="1 Unidad"
             data-total-usd="{{ p1_total | round: 2 }}"
-            data-free-shipping="false"
           >
             <div class="elara-bundle-card__left">
               <span class="elara-radio" aria-hidden="true"></span>
               <div>
                 <p class="elara-bundle-card__name">1 Unidad</p>
-                <p class="elara-bundle-card__perks">Precio estándar · Envío nacional cobro en destino</p>
               </div>
             </div>
             <div class="elara-bundle-card__prices">
-              <span class="elara-bundle-card__now" data-elara-usd="{{ p1_total | round: 2 }}">${{ p1_total | round }}</span>
+              <span class="elara-bundle-card__now">${{ p1_total | round }} USD</span>
             </div>
           </div>
 
@@ -108,23 +76,21 @@
             tabindex="0"
             data-elara-bundle-option
             data-qty="2"
-            data-pack-name="Pack 2 Unidades (15% de descuento)"
+            data-pack-name="Pack 2 Unidades"
             data-total-usd="{{ p2_total | round: 2 }}"
-            data-free-shipping="true"
           >
-            <span class="elara-bundle-badge">Más conveniente</span>
             <div class="elara-bundle-card__left">
               <span class="elara-radio" aria-hidden="true"></span>
               <div>
-                <p class="elara-bundle-card__name">Pack 2 Unidades</p>
-                <p class="elara-bundle-card__perks">15% de descuento automático · Envío nacional incluido</p>
-                <span class="elara-bundle-card__save" data-elara-usd="{{ p2_save | round: 2 }}" data-elara-prefix="Ahorras ">Ahorras ${{ p2_save | round }}</span>
+                <p class="elara-bundle-card__name">
+                  2 Unidades <span class="elara-bundle-tag">Más conveniente</span>
+                </p>
+                <p class="elara-bundle-card__save">15% de descuento · Ahorras ${{ p2_save | round }} USD</p>
               </div>
             </div>
             <div class="elara-bundle-card__prices">
-              <span class="elara-bundle-card__now" data-elara-usd="{{ p2_total | round: 2 }}">${{ p2_total | round }}</span>
-              <span class="elara-bundle-card__compare" data-elara-usd="{{ p2_compare | round: 2 }}">${{ p2_compare | round }}</span>
-              <span class="elara-bundle-card__unit" data-elara-usd="{{ p2_unit | round: 2 }}" data-elara-suffix=" c/u">${{ p2_unit | round }} c/u</span>
+              <span class="elara-bundle-card__now">${{ p2_total | round }} USD</span>
+              <span class="elara-bundle-card__compare">${{ p2_compare | round }} USD</span>
             </div>
           </div>
 
@@ -134,50 +100,29 @@
             tabindex="0"
             data-elara-bundle-option
             data-qty="3"
-            data-pack-name="Pack 3 Unidades (25% de descuento)"
+            data-pack-name="Pack 3 Unidades"
             data-total-usd="{{ p3_total | round: 2 }}"
-            data-free-shipping="true"
           >
-            <span class="elara-bundle-badge">Mayor ahorro</span>
             <div class="elara-bundle-card__left">
               <span class="elara-radio" aria-hidden="true"></span>
               <div>
-                <p class="elara-bundle-card__name">Pack 3 Unidades</p>
-                <p class="elara-bundle-card__perks">25% de descuento automático · Envío nacional incluido</p>
-                <span class="elara-bundle-card__save" data-elara-usd="{{ p3_save | round: 2 }}" data-elara-prefix="Ahorras ">Ahorras ${{ p3_save | round }}</span>
+                <p class="elara-bundle-card__name">3 Unidades</p>
+                <p class="elara-bundle-card__save">25% de descuento · Ahorras ${{ p3_save | round }} USD</p>
               </div>
             </div>
             <div class="elara-bundle-card__prices">
-              <span class="elara-bundle-card__now" data-elara-usd="{{ p3_total | round: 2 }}">${{ p3_total | round }}</span>
-              <span class="elara-bundle-card__compare" data-elara-usd="{{ p3_compare | round: 2 }}">${{ p3_compare | round }}</span>
-              <span class="elara-bundle-card__unit" data-elara-usd="{{ p3_unit | round: 2 }}" data-elara-suffix=" c/u">${{ p3_unit | round }} c/u</span>
+              <span class="elara-bundle-card__now">${{ p3_total | round }} USD</span>
+              <span class="elara-bundle-card__compare">${{ p3_compare | round }} USD</span>
             </div>
           </div>
         </div>
 
-        <div class="elara-shipping-callout" data-elara-shipping-callout>
-          Envío nacional incluido por MRW o Zoom al elegir este pack.
-        </div>
+        <button type="button" class="elara-btn elara-btn--primary elara-btn--full" data-elara-bundle-add>
+          Añadir al carrito
+        </button>
 
-        <div class="elara-actions" style="flex-direction:column;">
-          <button type="button" class="elara-btn elara-btn--primary elara-btn--full" data-elara-bundle-add>
-            AÑADIR AL CARRITO
-          </button>
-          {%- if wa_phone != blank -%}
-            <a
-              href="#"
-              class="elara-btn elara-btn--wa elara-btn--full"
-              data-elara-bundle-wa
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              PEDIR POR WHATSAPP (PAGO MÓVIL)
-            </a>
-          {%- endif -%}
-        </div>
-
-        <p style="font-size:1.25rem;color:var(--elara-muted);text-align:center;margin-top:1.2rem;">
-          Descuento aplicado automáticamente en el carrito · Pago Móvil a tasa oficial BCV · MRW y Zoom
+        <p style="font-size:1.28rem;color:var(--elara-muted);margin:1.4rem 0 0;text-align:center;">
+          Envíos a toda Venezuela por MRW y Zoom · Garantía de 30 días.
         </p>
       </div>
     </div>
@@ -186,25 +131,19 @@
 
 {% schema %}
 {
-  "name": "Elara · Packs y Ofertas",
+  "name": "Elara · Packs Disponibles",
   "settings": [
     {
       "type": "text",
       "id": "eyebrow",
       "label": "Etiqueta superior",
-      "default": "PACKS Y DESCUENTOS AUTOMATICOS"
+      "default": "PACKS DISPONIBLES"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Título",
-      "default": "Elige la opción que mejor se adapte a ti"
-    },
-    {
-      "type": "textarea",
-      "id": "subheading",
-      "label": "Subtítulo",
-      "default": "Todos los precios se calculan sobre el precio real de tienda con su equivalente en bolívares a tasa oficial BCV."
+      "default": "Elige tu presentación."
     },
     {
       "type": "product",
@@ -214,19 +153,19 @@
     {
       "type": "checkbox",
       "id": "use_product_price",
-      "label": "Tomar precio automáticamente del producto en Shopify",
+      "label": "Tomar precio del producto en Shopify",
       "default": true
     },
     {
       "type": "text",
       "id": "unit_price_usd",
-      "label": "Precio base de respaldo en USD",
+      "label": "Precio base de respaldo (USD)",
       "default": "30"
     }
   ],
   "presets": [
     {
-      "name": "Elara · Packs y Ofertas"
+      "name": "Elara · Packs Disponibles"
     }
   ]
 }

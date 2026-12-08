@@ -3,53 +3,41 @@
     "elara-hero": {
       "type": "elara-hero",
       "settings": {
-        "eyebrow": "ELARA · TECNOLOGÍA Y BELLEZA",
-        "heading": "Tu rutina facial de 5 minutos para un rostro más descansado",
-        "subheading": "El masajeador facial portátil Elara ES-1081 combina cabezal curvo ergonómico, luz LED y 4 modos (CLEAN, EMS, HOT y EYE) para acompañar tu crema o sérum diario desde casa.",
-        "bullet_1": "4 modos integrados + terapia de luz LED, recargable por USB",
-        "bullet_2": "Precios claros en dólares y bolívares a tasa oficial BCV",
-        "bullet_3": "Envíos nacionales por MRW y Zoom con 30 días de garantía",
-        "primary_label": "DESCUBRIR EL DISPOSITIVO",
-        "secondary_label": "VER PACKS"
+        "heading": "Tu rutina facial en cinco minutos.",
+        "subheading": "Masajeador portátil con cabezal curvo, luz LED y cuatro modos para acompañar tu cuidado diario en rostro y cuello.",
+        "primary_label": "Ver el producto"
       }
     },
     "elara-product-showcase": {
       "type": "elara-product-showcase",
       "settings": {
-        "eyebrow": "MODELO ES-1081 · DISEÑO ERGONÓMICO",
-        "heading": "Qué es el masajeador facial Elara y cómo encaja en tu rutina",
-        "description": "Es un dispositivo cosmético portátil con cabezal curvo metálico diseñado para acompañar la línea del cuello, la mandíbula y los pómulos. Funciona junto a tu crema o sérum habitual en sesiones prácticas de 5 minutos desde casa."
+        "eyebrow": "MODELO ES-1081",
+        "heading": "Precisión ergonómica para tu cuidado diario.",
+        "description": "Un dispositivo ligero y recargable por USB cuyo cabezal curvo sigue la forma natural del cuello y el rostro sin esfuerzo."
       }
     },
     "elara-benefits": {
       "type": "elara-benefits",
       "settings": {
-        "eyebrow": "BENEFICIOS VERIFICABLES",
-        "heading": "Cuidado facial práctico pensado para tu ritmo real",
-        "subheading": "Tecnología cosmética cotidiana para acompañarte en casa sin depender de rutinas extensas."
+        "eyebrow": "DISEÑADO PARA USARSE TODOS LOS DÍAS",
+        "heading": "Simple, cómodo y práctico."
       }
     },
     "elara-how-to": {
       "type": "elara-how-to",
       "settings": {
-        "eyebrow": "RUTINA EN 4 PASOS",
-        "heading": "Cómo utilizar tu masajeador Elara en casa",
-        "subheading": "Sencillo desde el primer día y compatible con los productos que ya forman parte de tu rutina."
+        "eyebrow": "MODO DE USO",
+        "heading": "Tres pasos sencillos."
       }
     },
     "elara-bundles": {
       "type": "elara-bundles",
       "settings": {
-        "eyebrow": "PACKS Y DESCUENTOS AUTOMATICOS",
-        "heading": "Elige la opción que mejor se adapte a ti",
-        "subheading": "Todos los precios se calculan sobre el precio real de tienda con su equivalente en bolívares a tasa oficial BCV.",
+        "eyebrow": "PACKS DISPONIBLES",
+        "heading": "Elige tu presentación.",
         "use_product_price": true,
         "unit_price_usd": "30"
       }
-    },
-    "elara-trust-bar": {
-      "type": "elara-trust-bar",
-      "settings": {}
     },
     "preguntas": {
       "type": "collapsible-content",
@@ -57,54 +45,36 @@
         "collapsible-row-0": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Cómo funciona el masajeador facial ES-1081?",
+            "heading": "¿Cómo se utiliza y es apto para todo tipo de piel?",
             "icon": "none",
-            "row_content": "<p>Integra 4 modos seleccionables desde el botón frontal: CLEAN (limpieza), EMS (masaje de contorno), HOT (calor suave) y EYE (cuidado de precisión), junto a luz LED en el cabezal curvo metálico y niveles de intensidad ajustables.</p>",
+            "row_content": "<p>Es apto para uso cosmético en todo tipo de piel. Aplica tu crema o sérum habitual y desliza el cabezal hacia arriba en cuello, mandíbula y pómulos durante cinco minutos.</p>",
             "page": ""
           }
         },
         "collapsible-row-1": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Cómo se usa y sirve para todo tipo de piel?",
+            "heading": "¿Qué incluye la caja?",
             "icon": "none",
-            "row_content": "<p>Es apto para uso cosmético en todo tipo de piel. Limpia tu rostro, aplica tu sérum o crema hidratante habitual y desliza el cabezal con movimientos suaves hacia arriba por cuello, mandíbula y pómulos durante 5 minutos.</p>",
+            "row_content": "<p>Un masajeador facial portátil modelo ES-1081, cable de carga USB y manual de uso.</p>",
             "page": ""
           }
         },
         "collapsible-row-2": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Qué incluye la caja?",
+            "heading": "¿Cómo funcionan los envíos en Venezuela?",
             "icon": "none",
-            "row_content": "<p>Cada unidad incluye: 1 masajeador facial y de cuello modelo ES-1081, 1 cable de carga USB y manual de uso.</p>",
+            "row_content": "<p>Realizamos envíos nacionales por MRW y Zoom con entrega estimada de 24 a 72 horas hábiles y número de guía tras confirmar el pago.</p>",
             "page": ""
           }
         },
         "collapsible-row-3": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Cómo son los envíos en Venezuela y cuánto tardan?",
+            "heading": "¿Qué métodos de pago aceptan y qué garantía incluye?",
             "icon": "none",
-            "row_content": "<p>Realizamos envíos a toda Venezuela por <strong>MRW y Zoom</strong> de lunes a viernes tras verificar el pago. El tiempo estimado de entrega es de 24 a 72 horas hábiles y te enviamos tu número de guía para rastreo. En packs de 2 o 3 unidades el envío nacional está incluido.</p>",
-            "page": ""
-          }
-        },
-        "collapsible-row-4": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "¿Qué métodos de pago aceptan y a qué tasa en bolívares?",
-            "icon": "none",
-            "row_content": "<p>Aceptamos <strong>Pago Móvil</strong> y transferencia bancaria en bolívares calculados a la tasa oficial vigente del Banco Central de Venezuela (BCV), verificada antes del despacho.</p>",
-            "page": ""
-          }
-        },
-        "collapsible-row-5": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "¿Qué garantía tienen los pedidos y cómo contacto soporte?",
-            "icon": "none",
-            "row_content": "<p>Todos los pedidos cuentan con <strong>30 días de garantía</strong> por defectos de fabricación o daños durante el traslado. Puedes escribirnos desde la página de Contacto con tu número de pedido y te respondemos en menos de 24 horas hábiles.</p>",
+            "row_content": "<p>Aceptamos Pago Móvil y transferencia bancaria. Todos los pedidos cuentan con 30 días de garantía por defectos de fabricación o daños de traslado.</p>",
             "page": ""
           }
         }
@@ -113,22 +83,20 @@
         "collapsible-row-0",
         "collapsible-row-1",
         "collapsible-row-2",
-        "collapsible-row-3",
-        "collapsible-row-4",
-        "collapsible-row-5"
+        "collapsible-row-3"
       ],
       "settings": {
-        "caption": "DUDAS FRECUENTES",
+        "caption": "",
         "heading_size": "h2",
         "heading_alignment": "center",
         "layout": "section",
-        "color_scheme": "scheme-1",
-        "container_color_scheme": "scheme-2",
-        "open_first_collapsible_row": true,
+        "color_scheme": "scheme-2",
+        "container_color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
         "image_ratio": "adapt",
         "desktop_layout": "image_second",
-        "padding_top": 48,
-        "padding_bottom": 52,
+        "padding_top": 56,
+        "padding_bottom": 60,
         "heading": "Preguntas frecuentes"
       }
     }
@@ -139,7 +107,6 @@
     "elara-benefits",
     "elara-how-to",
     "elara-bundles",
-    "elara-trust-bar",
     "preguntas"
   ]
 }

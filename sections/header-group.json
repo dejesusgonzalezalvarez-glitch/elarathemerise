@@ -2,30 +2,6 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
-    "announcement-bar": {
-      "type": "announcement-bar",
-      "blocks": {
-        "announcement-bar-0": {
-          "type": "announcement",
-          "settings": {
-            "link": "#elara-packs",
-            "text": "ENVÍOS A TODA VENEZUELA · PAGO MÓVIL A TASA OFICIAL BCV · HASTA 25% DE DESCUENTO EN PACKS"
-          }
-        }
-      },
-      "block_order": [
-        "announcement-bar-0"
-      ],
-      "settings": {
-        "auto_rotate": false,
-        "change_slides_speed": 5,
-        "color_scheme": "scheme-3",
-        "show_line_separator": false,
-        "show_social": false,
-        "enable_country_selector": false,
-        "enable_language_selector": false
-      }
-    },
     "header": {
       "type": "header",
       "settings": {
@@ -40,13 +16,12 @@
         "enable_country_selector": false,
         "enable_language_selector": false,
         "margin_bottom": 0,
-        "padding_top": 14,
-        "padding_bottom": 14
+        "padding_top": 12,
+        "padding_bottom": 12
       }
     }
   },
   "order": [
-    "announcement-bar",
     "header"
   ]
 }
