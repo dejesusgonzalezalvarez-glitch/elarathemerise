@@ -270,10 +270,76 @@
     });
   }
 
+  // Hero Carousel + Bundle Mini-Gallery
+  function initCarouselAndGallery() {
+    document.querySelectorAll('[data-elara-carousel]').forEach(function (root) {
+      var slides = root.querySelectorAll('[data-elara-slide]');
+      var dots = root.querySelectorAll('[data-elara-dot]');
+      var prev = root.querySelector('[data-elara-prev]');
+      var next = root.querySelector('[data-elara-next]');
+      if (slides.length < 2) return;
+
+      var idx = 0;
+      var timer = null;
+
+      function goTo(n) {
+        idx = (n + slides.length) % slides.length;
+        slides.forEach(function (s, i) {
+          s.classList.toggle('is-active', i === idx);
+        });
+        dots.forEach(function (d, i) {
+          d.classList.toggle('is-active', i === idx);
+        });
+      }
+
+      function restartAuto() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(function () {
+          goTo(idx + 1);
+        }, 6500);
+      }
+
+      if (prev) {
+        prev.addEventListener('click', function () {
+          goTo(idx - 1);
+          restartAuto();
+        });
+      }
+      if (next) {
+        next.addEventListener('click', function () {
+          goTo(idx + 1);
+          restartAuto();
+        });
+      }
+      dots.forEach(function (d, i) {
+        d.addEventListener('click', function () {
+          goTo(i);
+          restartAuto();
+        });
+      });
+
+      restartAuto();
+    });
+
+    document.querySelectorAll('[data-elara-thumb]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var wrap = btn.closest('.elara-bundle-media');
+        if (!wrap) return;
+        var mainImg = wrap.querySelector('[data-elara-gallery-main], .elara-bundle-main-img');
+        var src = btn.getAttribute('data-elara-thumb');
+        if (mainImg && src) mainImg.setAttribute('src', src);
+        wrap.querySelectorAll('[data-elara-thumb]').forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     fetchBcvRate();
     initBundles();
     initCookies();
+    initCarouselAndGallery();
 
     // Re-apply Bs. conversion if cart drawer or variant price updates dynamically
     var observer = new MutationObserver(function () {

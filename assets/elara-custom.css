@@ -2,6 +2,10 @@
    ELARA VENEZUELA — Editorial Minimalist Theme Styles
    ========================================================================== */
 
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
   --elara-bg: #FAF8F5;
   --elara-surface: #F1ECE6;
@@ -36,24 +40,97 @@
   display: inline-block;
 }
 
-/* Hero Editorial */
-.elara-hero {
+/* Hero Editorial Carousel */
+.elara-carousel {
   position: relative;
   overflow: hidden;
   background: var(--elara-surface);
 }
 
+.elara-slide {
+  display: none;
+  animation: elaraFade 0.35s ease;
+}
+
+.elara-slide.is-active {
+  display: block;
+}
+
+@keyframes elaraFade {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+.elara-carousel__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--elara-border);
+  background: rgba(250, 248, 245, 0.9);
+  color: var(--elara-ink);
+  font-size: 2.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.elara-carousel__arrow:hover {
+  background: #FFFFFF;
+}
+
+.elara-carousel__arrow--prev { left: 16px; }
+.elara-carousel__arrow--next { right: 16px; }
+
+.elara-carousel__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  gap: 8px;
+  background: rgba(250, 248, 245, 0.85);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.elara-carousel__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(28, 25, 23, 0.25);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.elara-carousel__dot.is-active {
+  width: 24px;
+  border-radius: 999px;
+  background: var(--elara-ink);
+}
+
 .elara-hero__grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.1fr 0.9fr;
   align-items: stretch;
-  min-height: 540px;
+  min-height: 520px;
+  max-height: 600px;
 }
 
 .elara-hero__media {
   position: relative;
   overflow: hidden;
   min-height: 360px;
+  max-height: 600px;
 }
 
 .elara-hero__media img {
@@ -263,12 +340,45 @@
   top: 2.4rem;
 }
 
-.elara-bundle-media img {
+.elara-bundle-media img.elara-bundle-main-img {
   width: 100%;
   border-radius: var(--elara-radius);
   display: block;
   object-fit: cover;
+  object-position: center 25%;
   aspect-ratio: 4 / 3;
+}
+
+.elara-bundle-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.elara-thumb {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: none;
+  opacity: 0.72;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.elara-thumb.is-active,
+.elara-thumb:hover {
+  opacity: 1;
+  border-color: var(--elara-ink);
+}
+
+.elara-thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
 }
 
 .elara-bundle-cards {
@@ -446,6 +556,7 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: center 22%;
   display: block;
 }
 
@@ -533,6 +644,7 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: center 20%;
   display: block;
 }
 
@@ -581,8 +693,10 @@
 .elara-about-grid img {
   width: 100%;
   border-radius: var(--elara-radius);
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
+  max-height: 520px;
   object-fit: cover;
+  object-position: center top;
   display: block;
 }
 
@@ -708,6 +822,15 @@
   .elara-bundle-layout,
   .elara-about-grid {
     grid-template-columns: 1fr;
+    max-height: none;
+  }
+
+  .elara-hero__media {
+    max-height: 360px;
+  }
+
+  .elara-carousel__arrow {
+    top: 170px;
   }
 
   .elara-hero__content {
