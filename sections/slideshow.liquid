@@ -197,7 +197,7 @@
     id="Slider-{{ section.id }}"
     aria-live="polite"
     aria-atomic="true"
-    data-autoplay="{{ elara_auto_rotate }}"
+    data-autoplay="{% if section.id contains 'hero-slideshow' %}false{% else %}{{ section.settings.auto_rotate }}{% endif %}"
     data-speed="{{ elara_speed }}"
   >
     {%- for block in section.blocks -%}
@@ -346,23 +346,56 @@
         </span>
       </button>
 
-      {%- if elara_auto_rotate -%}
-        <button
-          type="button"
-          class="slideshow__autoplay slider-button"
-          aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
-        >
-          <span class="svg-wrapper">
-            {{- 'icon-pause.svg' | inline_asset_content -}}
-          </span>
-          <span class="svg-wrapper">
-            {{- 'icon-play.svg' | inline_asset_content -}}
-          </span>
-        </button>
-      {%- endif -%}
+      {%- unless section.id contains 'hero-slideshow' -%}
+        {%- if section.settings.auto_rotate -%}
+          <button
+            type="button"
+            class="slideshow__autoplay slider-button"
+            aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
+          >
+            <span class="svg-wrapper">
+              {{- 'icon-pause.svg' | inline_asset_content -}}
+            </span>
+            <span class="svg-wrapper">
+              {{- 'icon-play.svg' | inline_asset_content -}}
+            </span>
+          </button>
+        {%- endif -%}
+      {%- endunless -%}
     </div>
   {%- endif -%}
 </slideshow-component>
+
+{%- if section.id contains 'hero-slideshow' and section.blocks.size > 1 -%}
+  <script>
+    (function () {
+      var slider = document.getElementById('Slider-{{ section.id }}');
+      if (!slider || slider.dataset.elaraContinuous === '1') return;
+      slider.dataset.elaraContinuous = '1';
+      var comp = slider.closest('slideshow-component');
+      if (!comp) return;
+      var nextBtn = comp.querySelector('button[name="next"]');
+      var speedMs = {{ elara_speed | times: 1000 }};
+      var timer = null;
+
+      function startLoop() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(function () {
+          if (document.hidden || !nextBtn) return;
+          nextBtn.click();
+        }, speedMs);
+      }
+
+      comp.addEventListener('click', function (e) {
+        if (e.isTrusted && e.target.closest('.slider-button, .slider-counter__link')) {
+          startLoop();
+        }
+      });
+
+      startLoop();
+    })();
+  </script>
+{%- endif -%}
 
 {%- if request.design_mode -%}
   <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
