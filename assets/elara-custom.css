@@ -653,6 +653,67 @@ main,
   color: #FFFFFF;
 }
 
+/* PDP Avatar Solution & FAQ Accordion */
+.elara-faq-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.elara-faq-title {
+  font-family: var(--font-heading-family);
+  font-size: clamp(2rem, 2.4vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--elara-ink);
+  margin: 0 0 2.2rem;
+  text-align: center;
+}
+
+.elara-faq-list {
+  border-top: 1px solid var(--elara-border);
+}
+
+.elara-faq-item {
+  border-bottom: 1px solid var(--elara-border);
+}
+
+.elara-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.8rem 0;
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--elara-ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.elara-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.elara-faq-item summary::after {
+  content: "+";
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--elara-muted);
+  flex-shrink: 0;
+  transition: transform var(--elara-t-fast) var(--elara-ease);
+}
+
+.elara-faq-item[open] summary::after {
+  content: "−";
+}
+
+.elara-faq-item p {
+  margin: 0 0 1.8rem;
+  font-size: 1.48rem;
+  line-height: 1.65;
+  color: var(--elara-muted);
+}
+
 /* Legal Page */
 .elara-legal {
   max-width: 760px;

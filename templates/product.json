@@ -133,9 +133,14 @@
         "padding_top": 40,
         "padding_bottom": 56
       }
+    },
+    "elara-pdp-faq": {
+      "type": "elara-pdp-faq",
+      "settings": {}
     }
   },
   "order": [
-    "main"
+    "main",
+    "elara-pdp-faq"
   ]
 }

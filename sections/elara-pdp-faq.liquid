@@ -1,0 +1,99 @@
+<section class="elara-section elara-section--surface" id="elara-dudas-avatar">
+  <div class="page-width">
+    <div class="elara-showcase-grid" style="margin-bottom:4.8rem;">
+      <div>
+        <p class="elara-eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="elara-section__title" style="text-align:left;">{{ section.settings.heading }}</h2>
+        <p class="elara-section__subtitle" style="text-align:left;margin-bottom:1.6rem;">
+          {{ section.settings.lead }}
+        </p>
+        <p class="elara-editorial-text">
+          {{ section.settings.body }}
+        </p>
+      </div>
+
+      <div class="elara-showcase-media">
+        <img
+          src="{{ 'elara-es1081-4.jpg' | asset_url }}"
+          alt="Uso diario del masajeador facial Elara ES-1081 en rostro y cuello"
+          loading="lazy"
+          width="1000"
+          height="1000"
+        >
+      </div>
+    </div>
+
+    <div class="elara-faq-wrap">
+      <h3 class="elara-faq-title">{{ section.settings.faq_heading }}</h3>
+      <div class="elara-faq-list">
+        <details class="elara-faq-item" open>
+          <summary>¿Necesito experiencia previa o cambiar mis cremas para usarlo?</summary>
+          <p>No. Está pensado tanto si recién empiezas tu rutina como si ya usas sérum o crema hidratante todos los días. Solo aplicas tu producto habitual para facilitar el deslizamiento y usas el dispositivo durante cinco minutos.</p>
+        </details>
+
+        <details class="elara-faq-item">
+          <summary>¿En qué se diferencia de aplicar la crema solo con las manos o un rodillo manual?</summary>
+          <p>Su cabezal curvo metálico acompaña con comodidad el contorno de cuello, mandíbula y pómulos, integrando cuatro modos seleccionables (CLEAN, EMS, HOT y EYE), banda LED e intensidad ajustable en un equipo ligero recargable por USB.</p>
+        </details>
+
+        <details class="elara-faq-item">
+          <summary>Si tengo poco tiempo al día, ¿es fácil mantener la constancia?</summary>
+          <p>Sí. En lugar de depender de citas fuera de casa o rutinas largas que terminan abandonándose, se integra en los mismos cinco minutos que ya le dedicas a tu piel en la mañana o en la noche.</p>
+        </details>
+
+        <details class="elara-faq-item">
+          <summary>¿Es apto para distintos tipos de piel y rutinas?</summary>
+          <p>Es un dispositivo de uso cosmético doméstico apto para todo tipo de piel. Sus niveles regulables permiten adaptar la sensación a tu comodidad diaria, siempre acompañado de tu hidratante habitual.</p>
+        </details>
+
+        <details class="elara-faq-item">
+          <summary>¿Cómo funciona el pago y el envío en Venezuela?</summary>
+          <p>Los precios de la tienda están en dólares (USD). El proceso de pago se coordina primeramente por WhatsApp mediante nuestro sistema automatizado; para pagos en bolívares se aplica la tasa oficial del BCV vigente el día del pago. Tras validar el abono, confirmamos ciudad y transportadora para tu despacho.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Elara PDP · Solución y Dudas",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etiqueta superior",
+      "default": "PENSADO PARA TU RUTINA DIARIA"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Una rutina sencilla que sí puedes sostener todos los días."
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Párrafo principal",
+      "default": "Muchas personas dejan de cuidar su rostro y cuello con constancia porque las rutinas extensas quitan demasiado tiempo y las visitas frecuentes a cabina resultan difíciles de mantener."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Párrafo complementario",
+      "default": "El masajeador portátil Elara ES-1081 simplifica ese momento en casa: funciona junto a tu crema o sérum de siempre para que cuidarte sea práctico, cómodo y constante desde el primer día."
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "Título de dudas frecuentes",
+      "default": "Dudas frecuentes antes de elegir tu pack"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Elara PDP · Solución y Dudas"
+    }
+  ]
+}
+{% endschema %}
