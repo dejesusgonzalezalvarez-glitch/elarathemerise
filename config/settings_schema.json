@@ -1451,5 +1451,89 @@
         "default": "scheme-1"
       }
     ]
+  },
+  {
+    "name": "Elara · Venezuela y WhatsApp",
+    "settings": [
+      {
+        "type": "header",
+        "content": "WhatsApp comercial"
+      },
+      {
+        "type": "text",
+        "id": "elara_whatsapp_phone",
+        "label": "Número de WhatsApp (solo dígitos con código de país)",
+        "info": "Ejemplo Venezuela: 584121234567. Déjalo vacío o actualiza aquí cuando tengas tu línea Business.",
+        "default": "584120000000"
+      },
+      {
+        "type": "checkbox",
+        "id": "elara_whatsapp_float",
+        "label": "Mostrar botón flotante de WhatsApp",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "elara_whatsapp_default_msg",
+        "label": "Mensaje predeterminado del botón flotante",
+        "default": "Hola Elara, quiero consultar disponibilidad y envío a mi ciudad."
+      },
+      {
+        "type": "header",
+        "content": "Precios en Bolívares (Tasa BCV)"
+      },
+      {
+        "type": "checkbox",
+        "id": "elara_bcv_enabled",
+        "label": "Convertir y mostrar precios automáticamente en Bolívares (Bs.) a tasa BCV",
+        "info": "Toma la tasa oficial BCV en vivo (dolarapi.com) y actualiza todos los precios de la tienda.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "elara_bcv_fallback_rate",
+        "label": "Tasa BCV de respaldo (Bs. por 1 USD)",
+        "info": "Se usa solo si el servicio en vivo no responde. Actualízala periódicamente.",
+        "default": "52.00"
+      },
+      {
+        "type": "checkbox",
+        "id": "elara_bcv_show_usd_ref",
+        "label": "Mostrar referencia pequeña en USD junto al monto en Bs.",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Pago Móvil y contacto"
+      },
+      {
+        "type": "text",
+        "id": "elara_contact_email",
+        "label": "Correo de atención al cliente",
+        "default": "hola@elaravzla.com"
+      },
+      {
+        "type": "text",
+        "id": "elara_support_hours",
+        "label": "Horario de atención",
+        "default": "Lunes a sábado · 8:00 a.m. a 7:00 p.m. (hora Venezuela)"
+      },
+      {
+        "type": "text",
+        "id": "elara_pago_movil_bank",
+        "label": "Banco para Pago Móvil",
+        "default": "Banco Mercantil / Banesco (se confirma al hacer el pedido)"
+      },
+      {
+        "type": "header",
+        "content": "Banner de cookies"
+      },
+      {
+        "type": "checkbox",
+        "id": "elara_cookie_banner_enabled",
+        "label": "Mostrar aviso de cookies limpio (no bloquea la navegación)",
+        "default": true
+      }
+    ]
   }
 ]

@@ -1,0 +1,105 @@
+<section class="elara-section" id="elara-resenas">
+  <div class="page-width">
+    <div class="elara-section__header">
+      <p class="elara-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="elara-section__title">{{ section.settings.heading }}</h2>
+      <p class="elara-section__subtitle">{{ section.settings.subheading }}</p>
+    </div>
+
+    <div class="elara-reviews-grid">
+      <article class="elara-review-card">
+        <img
+          src="{{ 'elara-review-1.jpg' | asset_url }}"
+          alt="Reseña de clienta en Caracas"
+          class="elara-review-card__photo"
+          loading="lazy"
+          width="800"
+          height="800"
+        >
+        <div class="elara-review-card__body">
+          <div class="elara-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <p class="elara-review-card__quote">
+            “Yo me levantaba siempre con la cara súper hinchada y sin tiempo para nada. Lo uso 5 minutos con mi sérum antes de maquillarme y se nota demasiado lo descansado que queda el cuello y la mandíbula. Me llegó rapidísimo por MRW.”
+          </p>
+          <div class="elara-review-card__meta">
+            <span><strong>Valentina M.</strong> · Caracas</span>
+            <span class="elara-verified">✓ Compra verificada</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="elara-review-card">
+        <img
+          src="{{ 'elara-review-2.jpg' | asset_url }}"
+          alt="Reseña de clienta en Valencia"
+          class="elara-review-card__photo"
+          loading="lazy"
+          width="800"
+          height="800"
+        >
+        <div class="elara-review-card__body">
+          <div class="elara-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <p class="elara-review-card__quote">
+            “Pedí el pack de 2 con mi hermana para aprovechar el envío gratis. Pagué por Pago Móvil a tasa BCV, me confirmaron por WhatsApp en minutos y al día siguiente ya tenía la guía de Zoom. La calidad es excelente.”
+          </p>
+          <div class="elara-review-card__meta">
+            <span><strong>Andrea R.</strong> · Valencia</span>
+            <span class="elara-verified">✓ Compra verificada</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="elara-review-card">
+        <img
+          src="{{ 'elara-review-3.jpg' | asset_url }}"
+          alt="Reseña de clienta en Maracaibo"
+          class="elara-review-card__photo"
+          loading="lazy"
+          width="800"
+          height="800"
+        >
+        <div class="elara-review-card__body">
+          <div class="elara-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <p class="elara-review-card__quote">
+            “Pensé que lo iba a dejar guardado como otras cosas, pero es tan práctico y recargable por USB que ya es parte fija de mi rutina de noche. Suelta muchísimo la tensión después de trabajar todo el día en la laptop.”
+          </p>
+          <div class="elara-review-card__meta">
+            <span><strong>Gabriela S.</strong> · Maracaibo</span>
+            <span class="elara-verified">✓ Compra verificada</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Elara · Reseñas con Foto",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etiqueta superior",
+      "default": "OPINIONES REALES EN VENEZUELA"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Lo que dicen quienes ya lo sumaron a su rutina"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subtítulo",
+      "default": "Entregas verificadas en Caracas, Valencia, Maracaibo, Barquisimeto, Lechería y todo el país."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Elara · Reseñas con Foto"
+    }
+  ]
+}
+{% endschema %}

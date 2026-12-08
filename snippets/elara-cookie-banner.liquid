@@ -1,0 +1,23 @@
+{%- if settings.elara_cookie_banner_enabled -%}
+  <aside
+    id="ElaraCookieBanner"
+    class="elara-cookie-banner"
+    role="dialog"
+    aria-label="Preferencias de cookies"
+    hidden
+  >
+    <p class="elara-cookie-banner__title">Privacidad y cookies</p>
+    <p class="elara-cookie-banner__text">
+      Usamos cookies esenciales para recordar tu carrito y la tasa BCV del día, y cookies analíticas para mejorar la tienda. Puedes consultar nuestra
+      <a href="/pages/politica-de-privacidad">Política de Privacidad</a>.
+    </p>
+    <div class="elara-cookie-banner__actions">
+      <button type="button" class="elara-cookie-btn elara-cookie-btn--accept" data-cookie-choice="all">
+        Aceptar todas
+      </button>
+      <button type="button" class="elara-cookie-btn elara-cookie-btn--essential" data-cookie-choice="essential">
+        Solo esenciales
+      </button>
+    </div>
+  </aside>
+{%- endif -%}

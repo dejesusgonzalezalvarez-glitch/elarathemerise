@@ -488,6 +488,8 @@
                     block: block,
                     product_form_id: product_form_id
                   %}
+                {%- when 'elara_offer' -%}
+                  {%- render 'elara-pdp-offer', product: product, block: block -%}
                 {%- when 'buy_buttons' -%}
                   {%- render 'buy-buttons',
                     block: block,
@@ -758,6 +760,11 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "elara_offer",
+      "name": "Elara · Packs y WhatsApp",
+      "limit": 1
     },
     {
       "type": "text",

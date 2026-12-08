@@ -1,0 +1,130 @@
+{%- liquid
+  assign wa_phone = settings.elara_whatsapp_phone | default: '584120000000' | strip
+  assign wa_msg = 'Hola Elara, vi la tienda y quiero información del Masajeador Facial y el envío a mi ciudad.' | url_encode
+-%}
+
+<section class="elara-hero" id="elara-hero-{{ section.id }}">
+  <div class="elara-hero__grid">
+    <div class="elara-hero__media">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1600
+          | image_tag: loading: 'eager', fetchpriority: 'high', alt: section.settings.heading
+        }}
+      {%- else -%}
+        <img
+          src="{{ 'elara-hero.jpg' | asset_url }}"
+          alt="{{ section.settings.heading | escape }}"
+          loading="eager"
+          width="1600"
+          height="900"
+        >
+      {%- endif -%}
+    </div>
+
+    <div class="elara-hero__content">
+      <p class="elara-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1 class="elara-hero__title">{{ section.settings.heading }}</h1>
+      <p class="elara-hero__subtitle">{{ section.settings.subheading }}</p>
+
+      <ul class="elara-hero__bullets">
+        <li><span class="elara-check">✓</span> {{ section.settings.bullet_1 }}</li>
+        <li><span class="elara-check">✓</span> {{ section.settings.bullet_2 }}</li>
+        <li><span class="elara-check">✓</span> {{ section.settings.bullet_3 }}</li>
+      </ul>
+
+      <div class="elara-actions">
+        <a href="{{ section.settings.primary_link | default: '#elara-packs' }}" class="elara-btn elara-btn--primary">
+          {{ section.settings.primary_label }}
+        </a>
+        <a
+          href="https://wa.me/{{ wa_phone }}?text={{ wa_msg }}"
+          class="elara-btn elara-btn--wa"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ section.settings.wa_label }}
+        </a>
+      </div>
+
+      <div style="margin-top: 2rem;">
+        <span class="elara-bcv-pill">
+          <span class="elara-bcv-dot"></span>
+          <span data-elara-bcv-display>Precios actualizados en Bs. a tasa BCV</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Elara · Hero Editorial",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen principal (opcional, usa imagen Elara por defecto)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etiqueta superior",
+      "default": "ELARA · RUTINA FACIAL EN CASA"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titular principal",
+      "default": "Tu rostro descansado y definido en 5 minutos desde casa"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subtítulo",
+      "default": "No necesitas citas semanales en estética ni rutinas eternas. El cabezal curvo de Elara acompaña tu crema o sérum de siempre para relajar mandíbula, cuello y bajar la hinchazón matutina."
+    },
+    {
+      "type": "text",
+      "id": "bullet_1",
+      "label": "Beneficio 1",
+      "default": "5 minutos al día con tu sérum o crema habitual"
+    },
+    {
+      "type": "text",
+      "id": "bullet_2",
+      "label": "Beneficio 2",
+      "default": "Pago Móvil a tasa BCV del día · Envíos a toda Venezuela"
+    },
+    {
+      "type": "text",
+      "id": "bullet_3",
+      "label": "Beneficio 3",
+      "default": "30 días de garantía directa y atención por WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Texto botón principal",
+      "default": "Ver packs con envío gratis"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Enlace botón principal"
+    },
+    {
+      "type": "text",
+      "id": "wa_label",
+      "label": "Texto botón WhatsApp",
+      "default": "Pedir por WhatsApp"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Elara · Hero Editorial"
+    }
+  ]
+}
+{% endschema %}

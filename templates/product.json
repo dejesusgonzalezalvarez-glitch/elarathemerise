@@ -3,14 +3,6 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
-          }
-        },
         "title": {
           "type": "title",
           "settings": {}
@@ -19,9 +11,12 @@
           "type": "price",
           "settings": {}
         },
-        "description": {
-          "type": "description",
-          "settings": {}
+        "product-intro": {
+          "type": "text",
+          "settings": {
+            "text": "Masajeador portátil ergonómico para rostro y cuello. 5 minutos al día con tu sérum habitual para relajar la tensión y lucir un rostro más descansado.",
+            "text_style": "body"
+          }
         },
         "variant-picker": {
           "type": "variant_picker",
@@ -30,6 +25,10 @@
             "swatch_shape": "circle"
           }
         },
+        "elara-offer": {
+          "type": "elara_offer",
+          "settings": {}
+        },
         "quantity-selector": {
           "type": "quantity_selector",
           "settings": {}
@@ -37,36 +36,54 @@
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
-            "show_dynamic_checkout": true,
+            "show_dynamic_checkout": false,
             "show_gift_card_recipient": false
           }
         },
-        "product-inventory": {
-          "type": "inventory",
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "collapsible-envio": {
+          "type": "collapsible_tab",
           "settings": {
-            "text_style": "body",
-            "inventory_threshold": 10,
-            "show_inventory_quantity": false
+            "heading": "Envíos a toda Venezuela (MRW / Zoom)",
+            "icon": "truck",
+            "content": "<p>Despachamos de lunes a viernes por MRW y Zoom con entrega estimada de 24 a 72 horas hábiles. En packs de 2 o más unidades el envío nacional es GRATIS.</p>",
+            "page": ""
           }
         },
-        "product-intro": {
-          "type": "text",
+        "collapsible-pago": {
+          "type": "collapsible_tab",
           "settings": {
-            "text": "Masaje portátil para rostro y cuello. Su cabezal curvo acompaña el contorno al deslizarlo.",
-            "text_style": "body"
+            "heading": "Pago Móvil a tasa BCV",
+            "icon": "price_tag",
+            "content": "<p>Todos los precios se muestran actualizados en Bolívares a la tasa oficial BCV del día. Puedes completar tu pedido aquí o directamente por WhatsApp.</p>",
+            "page": ""
+          }
+        },
+        "collapsible-garantia": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Garantía directa de 30 días",
+            "icon": "check_mark",
+            "content": "<p>Si tu masajeador presenta cualquier falla de fábrica o inconveniente al llegar, tienes 30 días de garantía directa con nuestro equipo.</p>",
+            "page": ""
           }
         }
       },
       "block_order": [
-        "vendor",
         "title",
         "price",
         "product-intro",
-        "description",
         "variant-picker",
+        "elara-offer",
         "quantity-selector",
         "buy_buttons",
-        "product-inventory"
+        "description",
+        "collapsible-envio",
+        "collapsible-pago",
+        "collapsible-garantia"
       ],
       "settings": {
         "enable_sticky_info": true,
@@ -78,10 +95,26 @@
         "media_position": "left",
         "image_zoom": "lightbox",
         "mobile_thumbnails": "show",
-        "hide_variants": true,
+        "hide_variants": false,
         "enable_video_looping": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "elara-story-grid": {
+      "type": "elara-story-grid",
+      "settings": {
+        "eyebrow": "POR QUÉ ELARA SÍ SE QUEDA EN TU RUTINA",
+        "heading": "Resultados que se sienten desde la primera semana",
+        "subheading": "Sin aparatos complejos ni citas semanales: solo 5 minutos al día con tu crema o sérum favorito."
+      }
+    },
+    "elara-reviews": {
+      "type": "elara-reviews",
+      "settings": {
+        "eyebrow": "CLIENTAS EN VENEZUELA",
+        "heading": "Opiniones reales con foto",
+        "subheading": "Entregas verificadas por MRW y Zoom en todo el país."
       }
     },
     "collapsible-content": {
@@ -90,27 +123,27 @@
         "collapsible-row-0": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Para qué sirve el masajeador?",
+            "heading": "¿Cómo se usa y sirve para todo tipo de piel?",
             "icon": "none",
-            "row_content": "<p>Está pensado para dar un masaje en rostro y cuello. Consulta el manual para conocer las zonas y los modos de uso.</p>",
+            "row_content": "<p>Es apto para todo tipo de piel. Aplica tu sérum o crema hidratante y desliza el cabezal curvo con movimientos suaves ascendentes en cuello, mandíbula y pómulos durante 5 minutos.</p>",
             "page": ""
           }
         },
         "collapsible-row-1": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Cuánto cuesta el envío y cuándo llega?",
+            "heading": "¿Cómo funciona el Pago Móvil y la tasa BCV?",
             "icon": "none",
-            "row_content": "<p>El costo, la modalidad y el plazo se confirman según tu ciudad y estado antes de pagar.</p>",
+            "row_content": "<p>Los precios en Bolívares se actualizan automáticamente a la tasa oficial del BCV del día. Puedes pagar por Pago Móvil o transferencia bancaria y te confirmamos por WhatsApp.</p>",
             "page": ""
           }
         },
         "collapsible-row-2": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Qué medios de pago puedo usar?",
+            "heading": "¿Cuánto cuesta el envío y cuándo llega?",
             "icon": "none",
-            "row_content": "<p>Antes de pagar verás los medios habilitados y el total de tu pedido.</p>",
+            "row_content": "<p>En packs de 2 o más unidades el envío a agencia MRW o Zoom es GRATIS. Para 1 unidad enviamos cobro en destino. Entrega estimada: 24 a 72 horas hábiles.</p>",
             "page": ""
           }
         },
@@ -119,7 +152,7 @@
           "settings": {
             "heading": "¿Qué hago si llega con una falla?",
             "icon": "none",
-            "row_content": "<p>Usa el formulario de contacto e indica tu número de pedido y qué ocurrió. Consulta las condiciones vigentes de la tienda.</p>",
+            "row_content": "<p>Tienes 30 días de garantía directa. Escríbenos por WhatsApp o desde la página de contacto con tu número de pedido y te atendemos de inmediato.</p>",
             "page": ""
           }
         }
@@ -131,31 +164,25 @@
         "collapsible-row-3"
       ],
       "settings": {
-        "caption": "",
-        "heading_size": "h1",
+        "caption": "PREGUNTAS FRECUENTES",
+        "heading_size": "h2",
         "heading_alignment": "center",
         "layout": "section",
         "color_scheme": "scheme-1",
-        "container_color_scheme": "scheme-1",
-        "open_first_collapsible_row": false,
+        "container_color_scheme": "scheme-2",
+        "open_first_collapsible_row": true,
         "image_ratio": "adapt",
         "desktop_layout": "image_second",
         "padding_top": 36,
-        "padding_bottom": 36,
-        "heading": "Preguntas frecuentes"
-      }
-    },
-    "disclosures": {
-      "type": "disclosures",
-      "settings": {
-        "padding_top": 36,
-        "padding_bottom": 0
+        "padding_bottom": 48,
+        "heading": "Resolvemos tus dudas antes de comprar"
       }
     }
   },
   "order": [
     "main",
-    "disclosures",
+    "elara-story-grid",
+    "elara-reviews",
     "collapsible-content"
   ]
 }

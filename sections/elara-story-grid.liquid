@@ -1,0 +1,124 @@
+<section class="elara-section elara-section--alt" id="elara-como-funciona">
+  <div class="page-width">
+    <div class="elara-section__header">
+      <p class="elara-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="elara-section__title">{{ section.settings.heading }}</h2>
+      <p class="elara-section__subtitle">{{ section.settings.subheading }}</p>
+    </div>
+
+    <div class="elara-story-grid">
+      <article class="elara-story-card">
+        <img
+          src="{{ 'elara-product-main.jpg' | asset_url }}"
+          alt="Cabezal curvo ergonómico Elara"
+          class="elara-story-card__img"
+          loading="lazy"
+          width="800"
+          height="600"
+        >
+        <div class="elara-story-card__body">
+          <span class="elara-story-card__tag">01 · Diseño que sí se siente</span>
+          <h3 class="elara-story-card__title">Cabezal curvo que abraza tu mandíbula y cuello</h3>
+          <p class="elara-story-card__text">
+            No es un rodillo plano que se resbala. Su curvatura sigue el contorno real del rostro, pómulos y cuello para soltar la tensión acumulada sin jalar la piel.
+          </p>
+        </div>
+      </article>
+
+      <article class="elara-story-card">
+        <img
+          src="{{ 'elara-routine-morning.jpg' | asset_url }}"
+          alt="Rutina facial de 5 minutos con crema o sérum"
+          class="elara-story-card__img"
+          loading="lazy"
+          width="800"
+          height="600"
+        >
+        <div class="elara-story-card__body">
+          <span class="elara-story-card__tag">02 · Con tu crema de siempre</span>
+          <h3 class="elara-story-card__title">Potencia el sérum que ya tienes en casa</h3>
+          <p class="elara-story-card__text">
+            Apto para todo tipo de piel. Solo aplicas tu hidratante o sérum habitual, desliza hacia arriba durante 5 minutos y nota la sensación de frescura al instante.
+          </p>
+        </div>
+      </article>
+
+      <article class="elara-story-card">
+        <img
+          src="{{ 'elara-bundle-pack.jpg' | asset_url }}"
+          alt="Envíos seguros en Venezuela y recargable USB"
+          class="elara-story-card__img"
+          loading="lazy"
+          width="800"
+          height="600"
+        >
+        <div class="elara-story-card__body">
+          <span class="elara-story-card__tag">03 · Compra segura en Venezuela</span>
+          <h3 class="elara-story-card__title">Pago Móvil BCV y envío rastreable a tu ciudad</h3>
+          <p class="elara-story-card__text">
+            Recargable por USB-C para llevarlo a cualquier viaje. Pagas en bolívares a tasa BCV, verificamos tu abono y te enviamos tu número de guía MRW o Zoom por WhatsApp.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <div class="elara-moments" aria-label="5 momentos cotidianos de uso">
+      <div class="elara-moment">
+        <span class="elara-moment__num">Momento 01</span>
+        <p class="elara-moment__title">Al despertar</p>
+        <p class="elara-moment__text">Desinflama la sensación de rostro cansado antes del maquillaje.</p>
+      </div>
+      <div class="elara-moment">
+        <span class="elara-moment__num">Momento 02</span>
+        <p class="elara-moment__title">Pausa de trabajo</p>
+        <p class="elara-moment__text">Alivia la rigidez de cuello y mandíbula tras horas en pantalla.</p>
+      </div>
+      <div class="elara-moment">
+        <span class="elara-moment__num">Momento 03</span>
+        <p class="elara-moment__title">Antes de salir</p>
+        <p class="elara-moment__text">Efecto buena cara en 5 minutos antes de una cena o evento.</p>
+      </div>
+      <div class="elara-moment">
+        <span class="elara-moment__num">Momento 04</span>
+        <p class="elara-moment__title">Rutina nocturna</p>
+        <p class="elara-moment__text">Acompaña tu sérum de noche para desconectar antes de dormir.</p>
+      </div>
+      <div class="elara-moment">
+        <span class="elara-moment__num">Momento 05</span>
+        <p class="elara-moment__title">En tu cartera</p>
+        <p class="elara-moment__text">Ligero, compacto y recargable por USB para viajes y fines de semana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Elara · Beneficios y Momentos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etiqueta superior",
+      "default": "PENSADO PARA TU RITMO REAL"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Sin citas costosas, sin rutinas complicadas"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subtítulo",
+      "default": "Diseñado para integrarse en los 5 minutos que ya le dedicas a tu piel cada día."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Elara · Beneficios y Momentos"
+    }
+  ]
+}
+{% endschema %}

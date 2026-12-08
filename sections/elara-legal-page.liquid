@@ -1,0 +1,90 @@
+<section class="elara-legal">
+  {%- case section.settings.doc_type -%}
+    {%- when 'envios' -%}
+      <p class="elara-eyebrow">ELARA · VENEZUELA</p>
+      <h1>Política de Envíos</h1>
+      <p>En Elara realizamos despachos a todo el territorio nacional de Venezuela a través de agencias aliadas como <strong>MRW</strong> y <strong>Zoom</strong> (y otras agencias disponibles según tu localidad).</p>
+      <h2>1. Procesamiento y verificación de pago</h2>
+      <p>Una vez que realizas tu pedido por la tienda o por WhatsApp y envías la referencia de tu Pago Móvil o transferencia, verificamos la acreditación bancaria en nuestro canal oficial. Los pedidos confirmados antes de las 2:00 p.m. (lunes a viernes) se procesan el mismo día hábil o al día hábil siguiente.</p>
+      <h2>2. Costo de envío</h2>
+      <ul>
+        <li><strong>Packs de 2 o más unidades:</strong> envío nacional GRATIS a agencia MRW o Zoom.</li>
+        <li><strong>Compra individual (1 unidad):</strong> modalidad cobro en destino (COD) o tarifa acordada antes de confirmar el pago.</li>
+      </ul>
+      <h2>3. Tiempos estimados de entrega</h2>
+      <p>El tiempo de tránsito habitual es de <strong>24 a 72 horas hábiles</strong> dependiendo del estado y la transportadora. Apenas se genera la guía, enviamos el número de rastreo directo a tu WhatsApp.</p>
+      <h2>4. Datos correctos para el despacho</h2>
+      <p>Es responsabilidad del comprador verificar nombre completo, cédula de identidad, teléfono y dirección o código de agencia antes de confirmar el envío.</p>
+
+    {%- when 'devoluciones' -%}
+      <p class="elara-eyebrow">ELARA · GARANTÍA 30 DÍAS</p>
+      <h1>Política de Garantía y Devoluciones</h1>
+      <p>Queremos que compres con tranquilidad. Todos nuestros productos cuentan con <strong>30 días de garantía</strong> a partir de la fecha de recepción confirmada por la transportadora.</p>
+      <h2>1. Qué cubre la garantía</h2>
+      <ul>
+        <li>Defectos de fabricación o fallas de encendido/carga.</li>
+        <li>Producto dañado durante el traslado (recomendamos grabar un breve video al abrir el paquete).</li>
+        <li>Error en el modelo o cantidad despachada.</li>
+      </ul>
+      <h2>2. Condiciones para cambios o reembolsos</h2>
+      <p>Por ser un artículo de cuidado personal en contacto con la piel, los cambios por desistimiento aplican únicamente si el producto se encuentra sin uso, en su empaque original sellado y con todos sus accesorios.</p>
+      <h2>3. Cómo solicitar soporte</h2>
+      <p>Escríbenos por WhatsApp o al correo <strong>{{ settings.elara_contact_email | default: 'hola@elaravzla.com' }}</strong> indicando tu número de pedido y una foto o video breve del inconveniente. Respondemos en menos de 24 horas hábiles.</p>
+
+    {%- when 'privacidad' -%}
+      <p class="elara-eyebrow">ELARA · PROTECCIÓN DE DATOS</p>
+      <h1>Política de Privacidad y Cookies</h1>
+      <p>En Elara respetamos tu privacidad y protegemos los datos personales que compartes con nosotros al navegar o realizar un pedido.</p>
+      <h2>1. Datos que recopilamos</h2>
+      <p>Únicamente solicitamos la información necesaria para procesar y entregar tu compra: nombre, apellido, número de cédula (cuando la transportadora lo exige para emitir la guía), teléfono de WhatsApp, correo electrónico, dirección o agencia de destino y referencia de pago.</p>
+      <h2>2. Uso de la información</h2>
+      <p>Tus datos se utilizan exclusivamente para confirmar pagos, emitir guías de envío con la transportadora, enviarte actualizaciones de tu pedido y atender garantías o consultas. Nunca vendemos ni cedemos tu base de datos a terceros ajenos a la operación logística.</p>
+      <h2>3. Uso de cookies</h2>
+      <p>Utilizamos cookies esenciales para el funcionamiento del carrito y la visualización de precios en Bolívares a tasa BCV, así como cookies analíticas para mejorar el desempeño de la tienda. Puedes aceptar todas las cookies o limitar el sitio a cookies esenciales desde el aviso de cookies sin perder acceso a la tienda.</p>
+      <h2>4. Contacto de privacidad</h2>
+      <p>Para solicitar modificación o eliminación de tus datos, escribe a <strong>{{ settings.elara_contact_email | default: 'hola@elaravzla.com' }}</strong>.</p>
+
+    {%- when 'terminos' -%}
+      <p class="elara-eyebrow">ELARA · CONDICIONES DE USO</p>
+      <h1>Términos y Condiciones</h1>
+      <p>Al acceder y comprar en la tienda online de Elara aceptas los presentes términos y condiciones.</p>
+      <h2>1. Precios y tasa de cambio</h2>
+      <p>Los precios mostrados en Bolívares (Bs.) se calculan tomando como referencia la tasa oficial publicada por el Banco Central de Venezuela (BCV). Una cotización enviada por WhatsApp o generada en el carrito mantiene vigencia durante el día hábil en curso mientras la tasa BCV permanezca vigente.</p>
+      <h2>2. Validación de pagos</h2>
+      <p>Ningún pedido se considera pagado únicamente con una captura de pantalla. Todo abono por Pago Móvil o transferencia se valida contra el canal bancario oficial antes de pasar a despacho.</p>
+      <h2>3. Uso adecuado del producto</h2>
+      <p>El masajeador facial portátil Elara es un accesorio cosmético de bienestar y relajación facial para uso doméstico. No sustituye diagnósticos ni tratamientos médicos dermatológicos.</p>
+      <h2>4. Atención al cliente</h2>
+      <p>Horario de atención: {{ settings.elara_support_hours | default: 'Lunes a sábado · 8:00 a.m. a 7:00 p.m. (hora Venezuela)' }}. Correo: <strong>{{ settings.elara_contact_email | default: 'hola@elaravzla.com' }}</strong>.</p>
+
+    {%- else -%}
+      <h1>{{ page.title }}</h1>
+      <div>{{ page.content }}</div>
+  {%- endcase -%}
+</section>
+
+{% schema %}
+{
+  "name": "Elara · Página Legal",
+  "settings": [
+    {
+      "type": "select",
+      "id": "doc_type",
+      "label": "Tipo de documento legal",
+      "default": "envios",
+      "options": [
+        { "value": "envios", "label": "Política de Envíos (Venezuela)" },
+        { "value": "devoluciones", "label": "Garantía y Devoluciones (30 días)" },
+        { "value": "privacidad", "label": "Política de Privacidad y Cookies" },
+        { "value": "terminos", "label": "Términos y Condiciones" },
+        { "value": "custom", "label": "Usar contenido de la página en Shopify" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Elara · Página Legal"
+    }
+  ]
+}
+{% endschema %}

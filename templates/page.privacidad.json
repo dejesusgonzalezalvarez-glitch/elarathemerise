@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "legal": {
+      "type": "elara-legal-page",
+      "settings": {
+        "doc_type": "privacidad"
+      }
+    }
+  },
+  "order": [
+    "legal"
+  ]
+}

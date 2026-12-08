@@ -8,19 +8,27 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "link": "",
-            "text": "Elara · Consulta la entrega para tu ciudad"
+            "link": "#elara-packs",
+            "text": "Envío GRATIS en packs 2x y 3x a toda Venezuela · Pago Móvil a tasa BCV"
+          }
+        },
+        "announcement-bar-1": {
+          "type": "announcement",
+          "settings": {
+            "link": "#elara-packs",
+            "text": "30 días de garantía directa · Despachos nacionales por MRW y Zoom"
           }
         }
       },
       "block_order": [
-        "announcement-bar-0"
+        "announcement-bar-0",
+        "announcement-bar-1"
       ],
       "settings": {
-        "auto_rotate": false,
+        "auto_rotate": true,
         "change_slides_speed": 5,
-        "color_scheme": "scheme-1",
-        "show_line_separator": true,
+        "color_scheme": "scheme-3",
+        "show_line_separator": false,
         "show_social": false,
         "enable_country_selector": false,
         "enable_language_selector": false
@@ -37,11 +45,11 @@
         "show_line_separator": true,
         "color_scheme": "scheme-1",
         "menu_color_scheme": "scheme-1",
-        "enable_country_selector": true,
-        "enable_language_selector": true,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
         "margin_bottom": 0,
-        "padding_top": 20,
-        "padding_bottom": 20
+        "padding_top": 16,
+        "padding_bottom": 16
       }
     }
   },

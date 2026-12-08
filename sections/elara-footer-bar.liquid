@@ -1,0 +1,65 @@
+{%- liquid
+  assign wa_phone = settings.elara_whatsapp_phone | default: '584120000000' | strip
+  assign wa_msg = 'Hola Elara, tengo una consulta sobre mi pedido.' | url_encode
+-%}
+<section style="background:#231F1D;color:#FAF8F5;padding:4rem 0 2.4rem;border-top:1px solid rgba(255,255,255,0.08);">
+  <div class="page-width">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.8rem;margin-bottom:3rem;">
+      <div>
+        <h3 style="color:#FAF8F5;font-size:1.8rem;margin:0 0 1rem;letter-spacing:0.08em;">ELARA</h3>
+        <p style="color:rgba(250,248,245,0.78);font-size:1.35rem;line-height:1.6;margin:0;">
+          Bienestar facial diario pensado para tu rutina real en Venezuela. Precios actualizados en Bolívares a tasa BCV y envíos nacionales rastreables.
+        </p>
+      </div>
+
+      <div>
+        <h4 style="color:#FAF8F5;font-size:1.4rem;margin:0 0 1rem;text-transform:uppercase;letter-spacing:0.08em;">Información legal</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.7rem;font-size:1.35rem;">
+          <li><a href="/pages/politica-de-envios" style="color:rgba(250,248,245,0.82);text-decoration:none;">Política de Envíos (MRW / Zoom)</a></li>
+          <li><a href="/pages/garantia-y-devoluciones" style="color:rgba(250,248,245,0.82);text-decoration:none;">Garantía 30 días y Devoluciones</a></li>
+          <li><a href="/pages/politica-de-privacidad" style="color:rgba(250,248,245,0.82);text-decoration:none;">Política de Privacidad y Cookies</a></li>
+          <li><a href="/pages/terminos-y-condiciones" style="color:rgba(250,248,245,0.82);text-decoration:none;">Términos y Condiciones</a></li>
+          <li><a href="/pages/sobre-nosotros" style="color:rgba(250,248,245,0.82);text-decoration:none;">Sobre Elara</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 style="color:#FAF8F5;font-size:1.4rem;margin:0 0 1rem;text-transform:uppercase;letter-spacing:0.08em;">Atención al cliente</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.7rem;font-size:1.35rem;color:rgba(250,248,245,0.82);">
+          <li>Correo: <a href="mailto:{{ settings.elara_contact_email | default: 'hola@elaravzla.com' }}" style="color:#FAF8F5;">{{ settings.elara_contact_email | default: 'hola@elaravzla.com' }}</a></li>
+          <li>WhatsApp: <a href="https://wa.me/{{ wa_phone }}?text={{ wa_msg }}" target="_blank" rel="noopener noreferrer" style="color:#8DE4AE;">Escribir ahora</a></li>
+          <li>{{ settings.elara_support_hours | default: 'Lunes a sábado · 8:00 a.m. a 7:00 p.m. (hora Venezuela)' }}</li>
+          <li><a href="/pages/contact" style="color:rgba(250,248,245,0.82);text-decoration:underline;">Formulario de contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 style="color:#FAF8F5;font-size:1.4rem;margin:0 0 1rem;text-transform:uppercase;letter-spacing:0.08em;">Pagos y envíos</h4>
+        <p style="color:rgba(250,248,245,0.78);font-size:1.35rem;line-height:1.6;margin:0 0 1rem;">
+          Pago Móvil verificado a tasa oficial BCV · Transferencias bancarias · Envíos nacionales por MRW y Zoom.
+        </p>
+        <span class="elara-bcv-pill" style="background:rgba(255,255,255,0.08);color:#FAF8F5;border-color:rgba(255,255,255,0.16);">
+          <span class="elara-bcv-dot"></span>
+          <span data-elara-bcv-display>Tasa BCV en vivo</span>
+        </span>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:1.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:1.25rem;color:rgba(250,248,245,0.65);">
+      <span>© {{ 'now' | date: '%Y' }} {{ shop.name | default: 'Elara' }}. Todos los derechos reservados.</span>
+      <span>Envíos a toda Venezuela · Atención directa por WhatsApp</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Elara · Pie Legal y Contacto",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Elara · Pie Legal y Contacto"
+    }
+  ]
+}
+{% endschema %}
