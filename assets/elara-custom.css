@@ -769,6 +769,303 @@ main,
   color: var(--elara-muted);
 }
 
+/* PDP Reviews Section */
+.elara-reviews-sec {
+  background: #FFFFFF;
+  border-top: 1px solid var(--elara-border);
+  padding: 5.6rem 0 7.2rem;
+}
+
+.elara-reviews__heading {
+  margin: 0 0 2.4rem;
+  font-size: clamp(1.9rem, 2.2vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111111;
+}
+
+.elara-reviews__layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 4.8rem;
+  align-items: start;
+}
+
+.elara-reviews__summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.elara-reviews__score {
+  font-size: 4.8rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #111111;
+  margin-bottom: 0.5rem;
+}
+
+.elara-reviews__count {
+  font-size: 1.25rem;
+  color: #777777;
+  margin-bottom: 1.8rem;
+}
+
+.elara-reviews__bars {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 2.2rem;
+}
+
+.elara-reviews__bar-row {
+  display: grid;
+  grid-template-columns: 14px 1fr 22px;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: #666666;
+}
+
+.elara-reviews__bar-track {
+  height: 5px;
+  background: #EFECE7;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.elara-reviews__bar-fill {
+  height: 100%;
+  background: #1A1A1A;
+  border-radius: 999px;
+}
+
+.elara-reviews__bar-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.elara-reviews__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  color: #111111;
+  border: 1px solid #1A1A1A;
+  border-radius: 8px;
+  padding: 1.05rem 1.8rem;
+  font-family: inherit;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background var(--elara-t-fast) var(--elara-ease), color var(--elara-t-fast) var(--elara-ease);
+}
+
+.elara-reviews__btn:hover {
+  background: #1A1A1A;
+  color: #FFFFFF;
+}
+
+.elara-reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+.elara-review-card {
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid rgba(26, 26, 26, 0.12);
+  border-radius: 8px;
+  padding: 2.2rem 2.4rem;
+}
+
+.elara-review-card[hidden] {
+  display: none !important;
+}
+
+.elara-review-card__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 1.1rem;
+}
+
+.elara-review-star {
+  fill: #C8922A;
+  flex-shrink: 0;
+}
+
+.elara-review-star--empty {
+  fill: #E4E1DA;
+}
+
+.elara-review-card__title {
+  margin: 0 0 0.8rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #111111;
+}
+
+.elara-review-card__body {
+  margin: 0 0 1.4rem;
+  font-size: 1.38rem;
+  line-height: 1.55;
+  color: #666666;
+}
+
+.elara-review-card__author {
+  margin: auto 0 0;
+  font-size: 1.25rem;
+  color: #555555;
+}
+
+.elara-review-card__author strong {
+  font-weight: 600;
+  color: #222222;
+}
+
+.elara-reviews__more-wrap {
+  margin-top: 1.8rem;
+}
+
+.elara-reviews__form-wrap {
+  background: #FFFFFF;
+  border: 1px solid rgba(26, 26, 26, 0.14);
+  border-radius: 8px;
+  padding: 2.2rem 2.4rem;
+  margin-bottom: 1.8rem;
+}
+
+.elara-reviews__form-wrap[hidden] {
+  display: none !important;
+}
+
+.elara-reviews__form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.6rem;
+}
+
+.elara-reviews__form-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #111111;
+}
+
+.elara-reviews__form-close {
+  background: transparent;
+  border: none;
+  color: #555555;
+  padding: 0.4rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.elara-reviews__form-close:hover {
+  color: #111111;
+}
+
+.elara-reviews__form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.elara-reviews__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.elara-reviews__label {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #333333;
+}
+
+.elara-reviews__input,
+.elara-reviews__textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1.4rem;
+  color: #111111;
+  background: #FFFFFF;
+  border: 1px solid rgba(26, 26, 26, 0.18);
+  border-radius: 6px;
+  padding: 0.95rem 1.2rem;
+  box-sizing: border-box;
+}
+
+.elara-reviews__input:focus,
+.elara-reviews__textarea:focus {
+  outline: none;
+  border-color: #1A1A1A;
+}
+
+.elara-reviews__star-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.elara-reviews__star-pick {
+  background: transparent;
+  border: none;
+  padding: 0.2rem;
+  cursor: pointer;
+  color: #E4E1DA;
+  display: inline-flex;
+}
+
+.elara-reviews__star-pick.is-active {
+  color: #C8922A;
+}
+
+.elara-reviews__form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+}
+
+.elara-reviews__submit {
+  background: #1A1A1A;
+  color: #FFFFFF;
+  border: 1px solid #1A1A1A;
+  border-radius: 8px;
+  padding: 1.05rem 2rem;
+  font-family: inherit;
+  font-size: 1.35rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.elara-reviews__submit:hover {
+  background: #000000;
+}
+
+.elara-reviews__feedback {
+  font-size: 1.3rem;
+  color: #2E6B3E;
+}
+
+.elara-reviews__feedback.is-error {
+  color: #B42318;
+}
+
 /* Legal Page */
 .elara-legal {
   max-width: 760px;
@@ -801,9 +1098,14 @@ main,
   .elara-hero__grid,
   .elara-showcase-grid,
   .elara-bundle-layout,
-  .elara-three-col {
+  .elara-three-col,
+  .elara-reviews__layout {
     grid-template-columns: 1fr;
     gap: 3rem;
+  }
+
+  .elara-reviews__bars {
+    max-width: 280px;
   }
 
   .elara-pdp-gallery {
@@ -814,6 +1116,19 @@ main,
 @media screen and (max-width: 749px) {
   .elara-section {
     padding: 4.8rem 0;
+  }
+
+  .elara-reviews-sec {
+    padding: 4.4rem 0 5.6rem;
+  }
+
+  .elara-reviews__grid,
+  .elara-reviews__form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .elara-review-card {
+    padding: 1.8rem 1.8rem;
   }
 
   .elara-hero__grid {
