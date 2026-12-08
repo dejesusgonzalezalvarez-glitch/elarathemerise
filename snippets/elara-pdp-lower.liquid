@@ -1,0 +1,1032 @@
+{%- capture reviews_data -%}
+Beatriz Almeida|5|Piel más lisa y mejor textura|Después de utilizar el masajeador con constancia, siento la piel mucho más lisa y he notado cambios positivos en su textura.
+Giulia Ferrari|5|Menos hinchazón al despertar|He notado menos hinchazón facial y ya no necesito masajearme tanto el rostro después de dormir.
+Inês Carvalho|5|Ayuda a disminuir la hinchazón|El masajeador ayuda a disminuir la hinchazón y observo resultados claros después de utilizarlo en mi rutina.
+Chiara Moretti|5|Resultados desde la primera semana|La hinchazón disminuye con el uso diario; empecé a notar resultados después de aproximadamente una semana.
+Lucía Fernández|5|Rostro más estilizado con constancia|Percibo el rostro menos hinchado, más estilizado y con mejor textura después del uso constante.
+Camille Laurent|5|Relajante y práctico|El masajeador me resulta muy relajante y además noto menos hinchazón facial cada vez que lo uso.
+Sofia Rinaldi|5|Piel más lisa tras varias semanas|Después de varias semanas de uso, percibo una piel más lisa y menos hinchazón.
+Carolina Duarte|5|Cinco meses en mi rutina|Después de cinco meses de uso, considero que me ayuda mucho con la hinchazón facial y la apariencia de la mandíbula.
+Elena Ruiz|5|Ideal para usar en las mañanas|Noto menos hinchazón debajo de los ojos y un rostro más descansado después de utilizarlo por las mañanas.
+Martina Bellini|5|Mi piel luce mejor|Mi piel luce mejor y percibo una disminución gradual en la apariencia de las líneas.
+Valentina Costa|5|Tono más uniforme y piel firme|Después de las primeras aplicaciones, percibí la piel más firme y el tono del rostro más uniforme.
+Marta Navarro|5|Especialmente bueno en el cuello|Después de dos meses de utilización, siento la piel más firme y tensa, especialmente en el cuello.
+Francesca Conti|5|Más firmeza y elasticidad|Después de aproximadamente mes y medio de uso constante, noto mejoras en la firmeza y elasticidad, además de líneas finas menos visibles.
+Mariana Teixeira|4|Mayor luminosidad y textura|Después de algunas semanas, observo cambios en la textura y firmeza de la piel, además de mayor luminosidad.
+Isabella Romano|5|Piel más luminosa tras dos meses|Después de dos meses de uso, percibo la piel más luminosa y líneas menos visibles.
+Paula Domínguez|5|Parte fija de mi cuidado diario|Incorporé el dispositivo a mi rutina para cuidar la firmeza y elasticidad, y es muy fácil de mantener cada día.
+Alessia Greco|5|Mejora en cuello, mejillas y mandíbula|He notado mejoras en el tono, la textura y la apariencia de las líneas de expresión alrededor del cuello, las mejillas y la mandíbula.
+Clara Silveira|5|Piel más suave debajo del mentón|Siento la piel más suave y percibo menos volumen debajo del mentón desde que lo utilizo.
+Aurora Mancini|5|Cuello más definido|Siento que el cuello y la garganta lucen más delgados y definidos después de utilizarlo regularmente.
+Julia Santos|5|Rostro más estilizado en los pómulos|Percibo el rostro más estilizado, especialmente en los pómulos, y valoro mucho el masaje facial.
+Noelia Castillo|4|Muy útil para mi rutina de drenaje|Utilizo el aparato desde los pómulos hasta la zona superior de los ojos y percibo diferencias en mi rutina de drenaje facial.
+Margherita De Luca|5|Tonifica y suaviza los pliegues|Considero que el uso regular ayuda a tonificar la musculatura facial y suavizar la apariencia de los pliegues.
+Helena Monteiro|5|Cambio gradual con uso continuo|Percibo un cambio gradual en la apariencia y elevación del rostro después de utilizarlo continuamente.
+Alicia Vargas|5|Aspecto más saludable y luminoso|Mi piel tiene un aspecto más saludable y luminoso después de incorporar el dispositivo a mi rutina.
+Ginevra Galli|5|Piel suave con mis productos diarios|Considero que mi piel está más suave y tengo menos brotes desde que lo utilizo con mis productos de cuidado facial.
+Leonor Barros|5|Mejor textura y luminosidad|Después de varias semanas noté mejoras en la textura y luminosidad de la piel, y algunos brotes desaparecieron.
+Sara Pellegrini|5|Piel radiante desde los primeros días|Después de tres días de uso ya observaba una piel más lisa y radiante.
+Irene Campos|5|Genial con aceite de jojoba|Utilizo el dispositivo con aceite de jojoba y he notado menos brotes hormonales en la mandíbula y el mentón.
+Matilde Ribeiro|5|Muy satisfecha con el masaje|Estoy muy satisfecha con la suavidad y luminosidad de mi piel y con la experiencia de masaje.
+Anna Lindström|5|Alivia la tensión facial|Lo utilizo cuando siento tensión en el rostro y me ayuda mucho a relajar los músculos.
+Olivia Marchetti|5|Rostro ligero y descansado|Después de cada aplicación siento el rostro más ligero, fresco y descansado.
+Natalia Herrera|5|Relaja mandíbula y cuello|El masaje me ayuda a relajar la mandíbula y el cuello, y percibo la piel más fresca y lisa.
+Adriana Fonseca|5|Vibración, calor y firmeza|Lo utilizo diariamente y disfruto la vibración y el calor; percibo mayor firmeza en el mentón.
+Eleonora Bianchi|5|Sensación de salón en casa|La sensación después del masaje es similar a la de un tratamiento en un salón de belleza.
+Laura Medeiros|4|Agradable para la rutina en casa|El dispositivo me proporciona una experiencia agradable de masaje facial y lo utilizo como parte de mi rutina de cuidado en casa.
+{%- endcapture -%}
+
+{%- assign review_lines = reviews_data | strip | newline_to_br | split: '<br />' -%}
+{%- assign total_reviews = review_lines.size -%}
+{%- assign remaining_reviews = total_reviews | minus: 2 -%}
+
+<style>
+  .elr,
+  .elr * {
+    box-sizing: border-box;
+  }
+
+  .elr {
+    --black: #0d0d0d;
+    --ink: #1a1a1a;
+    --g1: #f5f5f5;
+    --g2: #e6e6e6;
+    --g3: #bdbdbd;
+    --g4: #6e6e6e;
+    --white: #fff;
+    --radius: 4px;
+
+    font-family: "Manrope", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  .elr__sec {
+    padding: 56px 0;
+    border-top: 1px solid var(--g2);
+  }
+
+  .elr__sec--dark {
+    background: var(--black);
+    color: var(--white);
+    border-top: none;
+  }
+
+  .elr__wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  .elr__eyebrow {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--g4);
+  }
+
+  .elr__sec--dark .elr__eyebrow {
+    color: var(--g3);
+  }
+
+  .elr__h2 {
+    margin: 0 0 18px;
+    font-size: clamp(28px, 4.2vw, 42px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--black);
+  }
+
+  .elr__sec--dark .elr__h2 {
+    color: var(--white);
+  }
+
+  .elr__lead {
+    margin: 0 0 24px;
+    font-size: 15px;
+    color: var(--g4);
+    max-width: 54ch;
+  }
+
+  .elr__sec--dark .elr__lead {
+    color: var(--g3);
+  }
+
+  /* 1. Reseñas */
+  .elr__rev-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .elr__score {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--black);
+    margin: 0 0 6px;
+  }
+
+  .elr__rev-count {
+    font-size: 13px;
+    color: var(--g4);
+    margin: 0 0 18px;
+  }
+
+  .elr__bars {
+    display: grid;
+    gap: 8px;
+    max-width: 260px;
+    margin-bottom: 18px;
+  }
+
+  .elr__bar-row {
+    display: grid;
+    grid-template-columns: 14px 1fr 24px;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--g4);
+  }
+
+  .elr__bar-track {
+    height: 5px;
+    background: var(--g2);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .elr__bar-fill {
+    display: block !important;
+    height: 100%;
+    background: var(--black);
+  }
+
+  .elr__bar-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .elr__rev-note {
+    margin: 14px 0 0;
+    font-size: 12px;
+    color: var(--g4);
+    max-width: 28ch;
+  }
+
+  .elr__rev-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .elr__rev-card {
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    padding: 20px;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .elr__rev-card[hidden] {
+    display: none !important;
+  }
+
+  .elr__stars {
+    display: inline-flex;
+    gap: 2px;
+    color: var(--black);
+    margin-bottom: 10px;
+  }
+
+  .elr__star-empty {
+    color: var(--g2);
+  }
+
+  .elr__rev-title {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--black);
+  }
+
+  .elr__rev-body {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--g4);
+  }
+
+  .elr__rev-author {
+    margin: auto 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .elr__btn-outline {
+    appearance: none;
+    background: var(--white);
+    color: var(--black);
+    border: 1px solid var(--black);
+    border-radius: var(--radius);
+    padding: 11px 18px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .elr__btn-outline:hover {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .elr__more-wrap {
+    margin-top: 16px;
+  }
+
+  /* Formulario inline de reseña */
+  .elr__form-wrap {
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    background: var(--g1);
+  }
+
+  .elr__form-wrap[hidden] {
+    display: none !important;
+  }
+
+  .elr__form-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .elr__form-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--black);
+  }
+
+  .elr__form-close {
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .elr__form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .elr__field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .elr__label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .elr__input,
+  .elr__textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--black);
+    background: var(--white);
+    border: 1px solid var(--g3);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+  }
+
+  .elr__star-input {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .elr__star-pick {
+    background: transparent;
+    border: none;
+    padding: 2px;
+    cursor: pointer;
+    color: var(--g3);
+  }
+
+  .elr__star-pick.is-active {
+    color: var(--black);
+  }
+
+  .elr__form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .elr__submit {
+    appearance: none;
+    background: var(--black);
+    color: var(--white);
+    border: 1px solid var(--black);
+    border-radius: var(--radius);
+    padding: 11px 18px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .elr__feedback {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* 2. Rutina (banda negra) */
+  .elr__routine-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .elr__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    border-top: 1px solid #2b2b2b;
+    padding-top: 20px;
+  }
+
+  .elr__metric-val {
+    display: block;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--white);
+  }
+
+  .elr__metric-lbl {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--g3);
+  }
+
+  .elr__routine-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 440px;
+    margin: 0 auto;
+    background: #1f1f1f;
+    border: 1px solid #2e2e2e;
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .elr__routine-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .elr__routine-fallback {
+    text-align: center;
+    padding: 20px;
+    color: var(--g3);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* 3. Cómo usarlo en 4 pasos */
+  .elr__steps {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .elr__step {
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    padding: 20px;
+    background: var(--white);
+  }
+
+  .elr__step-num {
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin-bottom: 12px;
+  }
+
+  .elr__step-title {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--black);
+  }
+
+  .elr__step-text {
+    margin: 0;
+    font-size: 14px;
+    color: var(--g4);
+  }
+
+  /* 4. Comparativa (scroll propio sin overflow global) */
+  .elr__table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    margin-top: 24px;
+  }
+
+  .elr__table {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .elr__table th,
+  .elr__table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--g2);
+  }
+
+  .elr__table thead th {
+    background: var(--g1);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+
+  .elr__table tbody tr:last-child th,
+  .elr__table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .elr__table tbody th {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .elr__table td {
+    color: var(--g4);
+  }
+
+  .elr__table td.elr__yes {
+    font-weight: 800;
+    color: var(--black);
+  }
+
+  /* 5. Preguntas frecuentes */
+  .elr__faq-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .elr__faq-list {
+    border-top: 1px solid var(--g2);
+  }
+
+  .elr__faq-item {
+    border-bottom: 1px solid var(--g2);
+  }
+
+  .elr__faq-item summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--black);
+    cursor: pointer;
+  }
+
+  .elr__faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .elr__faq-item summary::after {
+    content: "+";
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--g4);
+  }
+
+  .elr__faq-item[open] summary::after {
+    content: "−";
+  }
+
+  .elr__faq-body {
+    padding: 0 0 18px;
+    font-size: 14px;
+    color: var(--g4);
+  }
+
+  /* 6. Cierre */
+  .elr__close-wordmark {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.34em;
+    color: var(--white);
+  }
+
+  .elr__close-cta {
+    display: inline-block;
+    background: var(--white);
+    color: var(--black);
+    text-decoration: none;
+    padding: 15px 26px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    margin-bottom: 18px;
+  }
+
+  .elr__close-cta:hover {
+    background: var(--g2);
+  }
+
+  .elr__close-prices {
+    margin: 0;
+    font-size: 13px;
+    color: var(--g3);
+    letter-spacing: 0.02em;
+  }
+
+  .elr :focus-visible {
+    outline: 2px solid var(--black);
+    outline-offset: 2px;
+  }
+
+  .elr__sec--dark :focus-visible {
+    outline-color: var(--white);
+  }
+
+  @media (min-width: 860px) {
+    .elr__sec {
+      padding: 72px 0;
+    }
+
+    .elr__wrap {
+      padding: 0 24px;
+    }
+
+    .elr__rev-grid {
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 48px;
+    }
+
+    .elr__rev-cards,
+    .elr__form-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .elr__routine-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+    }
+
+    .elr__routine-media {
+      margin: 0 0 0 auto;
+    }
+
+    .elr__steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .elr__faq-grid {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 48px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .elr * {
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<div class="elr" id="elr-lower">
+  <!-- 1. RESEÑAS -->
+  <section class="elr__sec" id="elr-resenas" aria-labelledby="elr-rev-heading">
+    <div class="elr__wrap">
+      <p class="elr__eyebrow">Experiencias personales</p>
+      <h2 class="elr__h2" id="elr-rev-heading">Reseñas del producto</h2>
+
+      <div class="elr__rev-grid">
+        <div>
+          <p class="elr__score">4,9</p>
+          <p class="elr__rev-count">{{ total_reviews }} reseñas</p>
+
+          <div class="elr__bars" aria-label="Distribución de calificaciones">
+            <div class="elr__bar-row"><span>5</span><div class="elr__bar-track"><span class="elr__bar-fill" style="width:91.4%"></span></div><span class="elr__bar-num">32</span></div>
+            <div class="elr__bar-row"><span>4</span><div class="elr__bar-track"><span class="elr__bar-fill" style="width:8.6%"></span></div><span class="elr__bar-num">3</span></div>
+            <div class="elr__bar-row"><span>3</span><div class="elr__bar-track"><span class="elr__bar-fill" style="width:0%"></span></div><span class="elr__bar-num">0</span></div>
+            <div class="elr__bar-row"><span>2</span><div class="elr__bar-track"><span class="elr__bar-fill" style="width:0%"></span></div><span class="elr__bar-num">0</span></div>
+            <div class="elr__bar-row"><span>1</span><div class="elr__bar-track"><span class="elr__bar-fill" style="width:0%"></span></div><span class="elr__bar-num">0</span></div>
+          </div>
+
+          <button type="button" class="elr__btn-outline" data-elr-open-form aria-expanded="false" aria-controls="elr-review-form-panel">
+            Escribir una reseña
+          </button>
+
+          <p class="elr__rev-note">Experiencias personales compartidas por usuarias. Los resultados varían según cada piel y constancia.</p>
+        </div>
+
+        <div>
+          <div class="elr__form-wrap" id="elr-review-form-panel" hidden>
+            <form data-elr-review-form novalidate>
+              <div class="elr__form-head">
+                <h3 class="elr__form-title">Comparte tu experiencia</h3>
+                <button type="button" class="elr__form-close" data-elr-close-form aria-label="Cerrar formulario">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="elr__field">
+                <span class="elr__label">Calificación</span>
+                <div class="elr__star-input" role="radiogroup" aria-label="Selecciona tu calificación">
+                  {%- for s in (1..5) -%}
+                    <button type="button" class="elr__star-pick is-active" data-elr-star="{{ s }}" aria-label="{{ s }} estrellas" aria-pressed="true">
+                      <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5L12.55 6.67L18.25 7.5L14.12 11.52L15.1 17.2L10 14.52L4.9 17.2L5.88 11.52L1.75 7.5L7.45 6.67L10 1.5Z"/></svg>
+                    </button>
+                  {%- endfor -%}
+                </div>
+                <input type="hidden" name="rating" value="5" data-elr-rating-input>
+              </div>
+
+              <div class="elr__form-row">
+                <div class="elr__field">
+                  <label class="elr__label" for="elr-rev-name">Nombre</label>
+                  <input id="elr-rev-name" name="name" type="text" required placeholder="Ej. María G." class="elr__input">
+                </div>
+                <div class="elr__field">
+                  <label class="elr__label" for="elr-rev-title">Título</label>
+                  <input id="elr-rev-title" name="title" type="text" required placeholder="Resumen breve" class="elr__input">
+                </div>
+              </div>
+
+              <div class="elr__field">
+                <label class="elr__label" for="elr-rev-body">Tu opinión</label>
+                <textarea id="elr-rev-body" name="body" rows="3" required placeholder="Cuéntanos cómo usas Elara en tu rutina diaria" class="elr__textarea"></textarea>
+              </div>
+
+              <div class="elr__form-actions">
+                <button type="submit" class="elr__submit">Enviar reseña</button>
+                <span class="elr__feedback" data-elr-feedback role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+
+          <div class="elr__rev-cards">
+            {%- for line in review_lines -%}
+              {%- assign clean_line = line | strip -%}
+              {%- if clean_line != blank -%}
+                {%- assign parts = clean_line | split: '|' -%}
+                {%- assign author = parts[0] | strip -%}
+                {%- assign rating = parts[1] | strip | plus: 0 -%}
+                {%- assign title = parts[2] | strip -%}
+                {%- assign body = parts[3] | strip -%}
+                {%- assign is_extra = false -%}
+                {%- if forloop.index > 2 -%}
+                  {%- assign is_extra = true -%}
+                {%- endif -%}
+
+                <article class="elr__rev-card{% if is_extra %} elr__rev-extra{% endif %}"{% if is_extra %} hidden{% endif %}>
+                  <div class="elr__stars" aria-label="{{ rating }} de 5 estrellas">
+                    {%- for i in (1..5) -%}
+                      <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" class="{% if i > rating %}elr__star-empty{% endif %}" aria-hidden="true">
+                        <path d="M10 1.5L12.55 6.67L18.25 7.5L14.12 11.52L15.1 17.2L10 14.52L4.9 17.2L5.88 11.52L1.75 7.5L7.45 6.67L10 1.5Z"/>
+                      </svg>
+                    {%- endfor -%}
+                  </div>
+                  <h3 class="elr__rev-title">{{ title }}</h3>
+                  <p class="elr__rev-body">{{ body }}</p>
+                  <p class="elr__rev-author">{{ author }}</p>
+                </article>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+
+          {%- if remaining_reviews > 0 -%}
+            <div class="elr__more-wrap">
+              <button
+                type="button"
+                class="elr__btn-outline"
+                data-elr-more
+                data-more-label="Ver las otras {{ remaining_reviews }} reseñas"
+                data-less-label="Mostrar menos reseñas"
+                aria-expanded="false"
+              >
+                Ver las otras {{ remaining_reviews }} reseñas
+              </button>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. RUTINA (BANDA NEGRA) -->
+  <section class="elr__sec elr__sec--dark" aria-labelledby="elr-routine-heading">
+    <div class="elr__wrap">
+      <div class="elr__routine-grid">
+        <div>
+          <p class="elr__eyebrow">Constancia sin complicaciones</p>
+          <h2 class="elr__h2" id="elr-routine-heading">Una rutina corta que sí sostienes cada día.</h2>
+          <p class="elr__lead">No necesitas cambiar tus cremas ni dedicar una hora al espejo. Elara se integra en los cinco minutos que ya le das a tu piel por la mañana o antes de dormir.</p>
+
+          <div class="elr__metrics">
+            <div>
+              <span class="elr__metric-val">5 min</span>
+              <span class="elr__metric-lbl">Rutina diaria</span>
+            </div>
+            <div>
+              <span class="elr__metric-val">4 modos</span>
+              <span class="elr__metric-lbl">CLEAN · EMS · HOT · EYE</span>
+            </div>
+            <div>
+              <span class="elr__metric-val">USB</span>
+              <span class="elr__metric-lbl">Carga portátil</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="elr__routine-media">
+          <img
+            src="{{ 'elara-es1081-4.jpg' | asset_url }}"
+            alt="Uso diario del masajeador facial Elara ES-1081"
+            loading="lazy"
+            width="1080"
+            height="1080"
+            onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+          >
+          <div class="elr__routine-fallback" hidden>ELARA · ES-1081</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CÓMO USARLO EN 4 PASOS -->
+  <section class="elr__sec" aria-labelledby="elr-steps-heading">
+    <div class="elr__wrap">
+      <p class="elr__eyebrow">Guía rápida</p>
+      <h2 class="elr__h2" id="elr-steps-heading">Cómo usarlo en 4 pasos</h2>
+
+      <ol class="elr__steps">
+        <li class="elr__step">
+          <span class="elr__step-num">01</span>
+          <h3 class="elr__step-title">Prepara la piel</h3>
+          <p class="elr__step-text">Limpia rostro y cuello y aplica tu crema o sérum habitual para facilitar el deslizamiento.</p>
+        </li>
+        <li class="elr__step">
+          <span class="elr__step-num">02</span>
+          <h3 class="elr__step-title">Enciende y selecciona</h3>
+          <p class="elr__step-text">Mantén presionado el botón frontal y alterna entre CLEAN, EMS, HOT o EYE.</p>
+        </li>
+        <li class="elr__step">
+          <span class="elr__step-num">03</span>
+          <h3 class="elr__step-title">Desliza hacia arriba</h3>
+          <p class="elr__step-text">Recorre cuello, mandíbula, pómulos y contorno de ojos con pasadas suaves ascendentes.</p>
+        </li>
+        <li class="elr__step">
+          <span class="elr__step-num">04</span>
+          <h3 class="elr__step-title">Limpia el cabezal</h3>
+          <p class="elr__step-text">Apaga el dispositivo y pasa un paño seco y suave sobre el cabezal metálico.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. COMPARATIVA -->
+  <section class="elr__sec" aria-labelledby="elr-comp-heading">
+    <div class="elr__wrap">
+      <p class="elr__eyebrow">Comparativa funcional</p>
+      <h2 class="elr__h2" id="elr-comp-heading">Más que tus manos y una crema</h2>
+
+      <div class="elr__table-wrap" role="region" aria-label="Tabla comparativa de funciones" tabindex="0">
+        <table class="elr__table">
+          <thead>
+            <tr>
+              <th scope="col">Característica</th>
+              <th scope="col">Elara ES-1081</th>
+              <th scope="col">Solo manos y crema</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Cabezal curvo metálico para cuello y mandíbula</th>
+              <td class="elr__yes">Incluido</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <th scope="row">Cuatro modos integrados (CLEAN, EMS, HOT, EYE)</th>
+              <td class="elr__yes">Incluido</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <th scope="row">Calor suave durante la aplicación cosmética</th>
+              <td class="elr__yes">Incluido</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <th scope="row">Niveles de intensidad ajustables</th>
+              <td class="elr__yes">Incluido</td>
+              <td>Manual</td>
+            </tr>
+            <tr>
+              <th scope="row">Uso portátil recargable por USB</th>
+              <td class="elr__yes">Incluido</td>
+              <td>No aplica</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PREGUNTAS FRECUENTES -->
+  <section class="elr__sec" aria-labelledby="elr-faq-heading">
+    <div class="elr__wrap">
+      <div class="elr__faq-grid">
+        <div>
+          <p class="elr__eyebrow">Dudas frecuentes</p>
+          <h2 class="elr__h2" id="elr-faq-heading">Preguntas frecuentes</h2>
+          <p class="elr__lead">Todo lo esencial sobre el uso diario, compatibilidad, pagos y despachos en Venezuela.</p>
+        </div>
+
+        <div class="elr__faq-list">
+          <details class="elr__faq-item" open>
+            <summary>¿Debo comprar cremas especiales para usarlo?</summary>
+            <div class="elr__faq-body">No. Funciona con la crema hidratante o el sérum que ya utilizas a diario para permitir un deslizamiento cómodo.</div>
+          </details>
+
+          <details class="elr__faq-item">
+            <summary>¿Para qué sirve cada modo?</summary>
+            <div class="elr__faq-body">CLEAN acompaña la limpieza, EMS ofrece masaje con microcorriente suave, HOT añade calor suave al aplicar tus productos y EYE está pensado para el contorno de ojos.</div>
+          </details>
+
+          <details class="elr__faq-item">
+            <summary>¿Cómo funciona el pago en Venezuela?</summary>
+            <div class="elr__faq-body">Los precios se muestran en dólares (USD). Coordinamos el pago por WhatsApp y, si pagas en bolívares, aplicamos la tasa oficial del BCV del día.</div>
+          </details>
+
+          <details class="elr__faq-item">
+            <summary>¿Cómo se realizan los envíos?</summary>
+            <div class="elr__faq-body">Enviamos a toda Venezuela. Confirmamos contigo la transportadora disponible y las condiciones según tu ciudad antes del despacho.</div>
+          </details>
+
+          <details class="elr__faq-item">
+            <summary>¿Qué cubre la garantía?</summary>
+            <div class="elr__faq-body">Cubre defectos de fabricación y daños producidos durante el traslado del producto.</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CIERRE (BANDA NEGRA) -->
+  <section class="elr__sec elr__sec--dark" aria-labelledby="elr-close-heading">
+    <div class="elr__wrap">
+      <p class="elr__close-wordmark">ELARA</p>
+      <h2 class="elr__h2" id="elr-close-heading">Cinco minutos al día para tu piel, desde casa.</h2>
+      <a class="elr__close-cta" href="#elara">Comprar ahora</a>
+      <p class="elr__close-prices">1 unidad $29 · 2 unidades $49 (ahorras $9) · 3 unidades $65 (ahorras $22)</p>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('elr-lower');
+    if (!root || root.dataset.elrReady === '1') return;
+    root.dataset.elrReady = '1';
+
+    var moreBtn = root.querySelector('[data-elr-more]');
+    var extras = root.querySelectorAll('.elr__rev-extra');
+    if (moreBtn && extras.length) {
+      moreBtn.addEventListener('click', function () {
+        var expanded = moreBtn.getAttribute('aria-expanded') === 'true';
+        var next = !expanded;
+        extras.forEach(function (card) {
+          card.hidden = !next;
+        });
+        moreBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+        moreBtn.textContent = next
+          ? moreBtn.getAttribute('data-less-label')
+          : moreBtn.getAttribute('data-more-label');
+        if (!next) {
+          var sec = document.getElementById('elr-resenas');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    var openFormBtn = root.querySelector('[data-elr-open-form]');
+    var closeFormBtn = root.querySelector('[data-elr-close-form]');
+    var formPanel = root.querySelector('#elr-review-form-panel');
+    var form = root.querySelector('[data-elr-review-form]');
+    var feedback = root.querySelector('[data-elr-feedback]');
+    var ratingInput = root.querySelector('[data-elr-rating-input]');
+    var starPicks = root.querySelectorAll('[data-elr-star]');
+
+    function setFormOpen(open) {
+      if (!formPanel || !openFormBtn) return;
+      formPanel.hidden = !open;
+      openFormBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && feedback) feedback.textContent = '';
+    }
+
+    if (openFormBtn) openFormBtn.addEventListener('click', function () { setFormOpen(formPanel.hidden); });
+    if (closeFormBtn) closeFormBtn.addEventListener('click', function () { setFormOpen(false); });
+
+    if (starPicks.length && ratingInput) {
+      starPicks.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = parseInt(btn.getAttribute('data-elr-star'), 10) || 5;
+          ratingInput.value = String(val);
+          starPicks.forEach(function (item) {
+            var iv = parseInt(item.getAttribute('data-elr-star'), 10) || 0;
+            var active = iv <= val;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        });
+      });
+    }
+
+    if (form && feedback) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = (form.elements.name.value || '').trim();
+        var title = (form.elements.title.value || '').trim();
+        var body = (form.elements.body.value || '').trim();
+        if (!name || !title || !body) {
+          feedback.textContent = 'Completa tu nombre, título y opinión para enviar la reseña.';
+          return;
+        }
+        feedback.textContent = 'Gracias por tu reseña. Será publicada tras validación.';
+        form.reset();
+        if (ratingInput) ratingInput.value = '5';
+        starPicks.forEach(function (item) {
+          item.classList.add('is-active');
+          item.setAttribute('aria-pressed', 'true');
+        });
+      });
+    }
+  })();
+</script>

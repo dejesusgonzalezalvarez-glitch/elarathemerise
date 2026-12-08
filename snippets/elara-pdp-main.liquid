@@ -1,0 +1,1111 @@
+{%- liquid
+  assign elara_variant_id = product.selected_or_first_available_variant.id | default: 0
+  assign img_1 = 'elara-es1081-1.jpg' | asset_url
+  assign img_2 = 'elara-es1081-info-modes.jpg' | asset_url
+  assign img_3 = 'elara-es1081-info-steps.jpg' | asset_url
+  assign img_4 = 'elara-es1081-5.jpg' | asset_url
+  assign img_5 = 'elara-es1081-4.jpg' | asset_url
+  assign img_6 = 'elara-es1081-info-zones.jpg' | asset_url
+  assign img_7 = 'elara-es1081-2.jpg' | asset_url
+  assign img_8 = 'elara-es1081-head.jpg' | asset_url
+  assign img_9 = 'elara-es1081-duo.jpg' | asset_url
+-%}
+
+<style>
+  .elara,
+  .elara * {
+    box-sizing: border-box;
+  }
+
+  .elara {
+    --black: #0d0d0d;
+    --ink: #1a1a1a;
+    --g1: #f5f5f5;
+    --g2: #e6e6e6;
+    --g3: #bdbdbd;
+    --g4: #6e6e6e;
+    --white: #fff;
+    --radius: 4px;
+
+    font-family: "Manrope", Arial, sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  .elara__wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 16px 52px;
+  }
+
+  .elara__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* Galería sin marcos grises + pestañas técnicas y miniaturas 1080p */
+  .elara__gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .elara__stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--white);
+    overflow: hidden;
+  }
+
+  .elara__panel {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+    background: var(--g1);
+    color: var(--ink);
+  }
+
+  .elara__panel.is-active {
+    display: flex;
+  }
+
+  .elara__panel--dark {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .elara__panel-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    z-index: 2;
+    background: var(--white);
+  }
+
+  .elara__panel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--g4);
+    border-bottom: 1px solid var(--g2);
+    padding-bottom: 12px;
+  }
+
+  .elara__panel--dark .elara__panel-top {
+    color: var(--g3);
+    border-bottom-color: #2b2b2b;
+  }
+
+  .elara__wordmark {
+    font-weight: 800;
+    letter-spacing: 0.34em;
+    color: var(--black);
+  }
+
+  .elara__panel--dark .elara__wordmark {
+    color: var(--white);
+  }
+
+  .elara__panel-main {
+    margin: auto 0;
+    padding: 16px 0;
+  }
+
+  .elara__panel-big {
+    margin: 0 0 10px;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+
+  .elara__panel-sub {
+    margin: 0;
+    font-size: 14px;
+    color: var(--g4);
+    max-width: 34ch;
+  }
+
+  .elara__panel--dark .elara__panel-sub {
+    color: var(--g3);
+  }
+
+  .elara__panel-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--g4);
+    border-top: 1px solid var(--g2);
+    padding-top: 12px;
+  }
+
+  .elara__panel--dark .elara__panel-foot {
+    color: var(--g3);
+    border-top-color: #2b2b2b;
+  }
+
+  /* Flechas simétricas centradas */
+  .elara__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    border: 1px solid var(--g2);
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--black);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .elara__nav:hover {
+    border-color: var(--black);
+    background: var(--white);
+  }
+
+  .elara__nav svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+  }
+
+  .elara__nav--prev { left: 10px; }
+  .elara__nav--next { right: 10px; }
+
+  /* Pestañas rápidas 4 en 1 / Modos / Uso / Incluye */
+  .elara__tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .elara__tab {
+    appearance: none;
+    background: var(--white);
+    color: var(--g4);
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    padding: 9px 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .elara__tab:hover {
+    border-color: var(--ink);
+    color: var(--black);
+  }
+
+  .elara__tab[aria-selected="true"] {
+    background: var(--black);
+    border-color: var(--black);
+    color: var(--white);
+  }
+
+  /* Miniaturas cuadradas sin bordes grises */
+  .elara__thumbs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 0;
+  }
+
+  .elara__thumbs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .elara__thumb {
+    appearance: none;
+    flex: 0 0 60px;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--white);
+    cursor: pointer;
+    opacity: 0.5;
+    overflow: hidden;
+    transition: opacity 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .elara__thumb:hover,
+  .elara__thumb.is-active {
+    opacity: 1;
+    box-shadow: inset 0 -2px 0 var(--black);
+  }
+
+  .elara__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Columna de compra */
+  .elara__brand {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+
+  .elara__title {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 4.4vw, 44px);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: var(--black);
+  }
+
+  .elara__rating-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .elara__rating-link:hover {
+    text-decoration: underline;
+  }
+
+  .elara__stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--black);
+  }
+
+  .elara__subtitle {
+    margin: 0 0 18px;
+    font-size: 15px;
+    color: var(--g4);
+    max-width: 50ch;
+  }
+
+  .elara__benefits {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--g2);
+    border-bottom: 1px solid var(--g2);
+    display: grid;
+    gap: 10px;
+  }
+
+  .elara__benefits li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .elara__benefits li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 1.5px;
+    background: var(--black);
+  }
+
+  /* Packs radio */
+  .elara__packs-label {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--g4);
+  }
+
+  .elara__packs {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .elara__pack {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 15px 16px;
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .elara__pack:hover {
+    border-color: var(--g3);
+  }
+
+  .elara__pack[aria-checked="true"] {
+    border: 2px solid var(--black);
+    padding: 14px 15px;
+    background: var(--g1);
+  }
+
+  .elara__pack-badge {
+    position: absolute;
+    top: -10px;
+    right: 12px;
+    background: var(--black);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: var(--radius);
+  }
+
+  .elara__pack-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .elara__radio {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--g3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--white);
+  }
+
+  .elara__pack[aria-checked="true"] .elara__radio {
+    border-color: var(--black);
+  }
+
+  .elara__pack[aria-checked="true"] .elara__radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--black);
+  }
+
+  .elara__pack-name {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--black);
+    line-height: 1.2;
+  }
+
+  .elara__pack-meta {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--g4);
+  }
+
+  .elara__pack-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .elara__pack-price {
+    display: block;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--black);
+    line-height: 1.1;
+  }
+
+  .elara__pack-save {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Botón único de compra */
+  .elara__cta {
+    width: 100%;
+    appearance: none;
+    border: 1px solid var(--black);
+    border-radius: var(--radius);
+    background: var(--black);
+    color: var(--white);
+    padding: 16px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .elara__cta:hover {
+    opacity: 0.88;
+  }
+
+  .elara__cta:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .elara__status {
+    min-height: 20px;
+    margin: 8px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Bloque de confianza */
+  .elara__trust {
+    margin: 18px 0 22px;
+    padding: 16px;
+    background: var(--g1);
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    display: grid;
+    gap: 12px;
+  }
+
+  .elara__trust-item {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .elara__trust-item strong {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--black);
+    padding-top: 2px;
+  }
+
+  .elara__trust-item span {
+    color: var(--g4);
+  }
+
+  /* Acordeón <details> */
+  .elara__acc {
+    border-top: 1px solid var(--g2);
+  }
+
+  .elara__acc-item {
+    border-bottom: 1px solid var(--g2);
+  }
+
+  .elara__acc-item summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--black);
+    cursor: pointer;
+  }
+
+  .elara__acc-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .elara__acc-item summary::after {
+    content: "+";
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--g4);
+    line-height: 1;
+  }
+
+  .elara__acc-item[open] summary::after {
+    content: "−";
+  }
+
+  .elara__acc-body {
+    padding: 0 0 16px;
+    font-size: 14px;
+    color: var(--g4);
+    line-height: 1.6;
+  }
+
+  /* Barra fija móvil */
+  .elara__sticky {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 99;
+    font-family: "Manrope", Arial, sans-serif;
+    background: #fff;
+    border-top: 1px solid #e6e6e6;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .elara__sticky.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .elara__sticky-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .elara__sticky-pack {
+    font-size: 12px;
+    color: #6e6e6e;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .elara__sticky-price {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0d0d0d;
+  }
+
+  .elara__sticky-btn {
+    appearance: none;
+    border: 1px solid #0d0d0d;
+    border-radius: 4px;
+    background: #0d0d0d;
+    color: #fff;
+    padding: 12px 18px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .elara :focus-visible,
+  .elara__sticky :focus-visible {
+    outline: 2px solid #0d0d0d;
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 860px) {
+    .elara__wrap {
+      padding: 40px 24px 68px;
+    }
+
+    .elara__grid {
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 48px;
+    }
+
+    .elara__gallery {
+      position: sticky;
+      top: 24px;
+    }
+
+    .elara__thumb {
+      flex: 0 0 66px;
+      width: 66px;
+      height: 66px;
+    }
+
+    .elara__sticky {
+      display: none !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .elara *,
+    .elara__sticky {
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<section class="elara" id="elara" aria-labelledby="elara-pdp-title">
+  <div class="elara__wrap">
+    <div class="elara__grid">
+      <!-- GALERÍA CON FOTOS 1080P Y RESPALDO GRÁFICO DE MARCA -->
+      <div class="elara__gallery">
+        <div class="elara__stage">
+          <div class="elara__panel is-active" id="elara-panel-0" role="tabpanel" data-img="{{ img_1 }}" data-alt="Masajeador facial 4 en 1 Elara ES-1081 — Vista principal">
+            <div class="elara__panel-top"><span class="elara__wordmark">ELARA</span><span>MODELO ES-1081</span></div>
+            <div class="elara__panel-main">
+              <p class="elara__panel-big">4 en 1<br>rostro y cuello.</p>
+              <p class="elara__panel-sub">Cabezal curvo metálico con intensidad ajustable para tu rutina diaria de 5 minutos en casa.</p>
+            </div>
+            <div class="elara__panel-foot"><span>CLEAN · EMS · HOT · EYE</span><span>RECARGABLE USB</span></div>
+          </div>
+
+          <div class="elara__panel elara__panel--dark" id="elara-panel-1" role="tabpanel" data-img="{{ img_2 }}" data-alt="4 modos en un solo dispositivo: CLEAN, EMS, HOT y EYE">
+            <div class="elara__panel-top"><span class="elara__wordmark">ELARA</span><span>MODOS DE USO</span></div>
+            <div class="elara__panel-main">
+              <p class="elara__panel-big">CLEAN · EMS<br>HOT · EYE</p>
+              <p class="elara__panel-sub">Cuatro modos seleccionables desde el botón frontal con intensidad regulable.</p>
+            </div>
+            <div class="elara__panel-foot"><span>INTENSIDAD AJUSTABLE</span><span>UN BOTÓN FRONTAL</span></div>
+          </div>
+
+          <div class="elara__panel" id="elara-panel-2" role="tabpanel" data-img="{{ img_3 }}" data-alt="Cómo usar tu masajeador Elara en 4 pasos">
+            <div class="elara__panel-top"><span class="elara__wordmark">ELARA</span><span>RUTINA DIARIA</span></div>
+            <div class="elara__panel-main">
+              <p class="elara__panel-big">5 minutos<br>con tu crema.</p>
+              <p class="elara__panel-sub">Aplica tu hidratante o sérum, selecciona el modo y desliza hacia arriba.</p>
+            </div>
+            <div class="elara__panel-foot"><span>MAÑANA O NOCHE</span><span>SIN PASOS COMPLEJOS</span></div>
+          </div>
+
+          <div class="elara__panel" id="elara-panel-3" role="tabpanel" data-img="{{ img_4 }}" data-alt="Masajeador Elara ES-1081 con su caja oficial">
+            <div class="elara__panel-top"><span class="elara__wordmark">ELARA</span><span>CONTENIDO</span></div>
+            <div class="elara__panel-main">
+              <p class="elara__panel-big">Listo para<br>usar en casa.</p>
+              <p class="elara__panel-sub">Incluye masajeador ES-1081, cable de carga USB, manual de uso y caja oficial.</p>
+            </div>
+            <div class="elara__panel-foot"><span>ES-1081</span><span>CARGA USB</span></div>
+          </div>
+
+          <div class="elara__panel" id="elara-panel-4" role="tabpanel" data-img="{{ img_5 }}" data-alt="Uso diario del masajeador Elara en cuello y rostro"></div>
+          <div class="elara__panel" id="elara-panel-5" role="tabpanel" data-img="{{ img_6 }}" data-alt="Zonas de aplicación en cuello y rostro"></div>
+          <div class="elara__panel" id="elara-panel-6" role="tabpanel" data-img="{{ img_7 }}" data-alt="Vista frontal y trasera del masajeador ES-1081"></div>
+          <div class="elara__panel" id="elara-panel-7" role="tabpanel" data-img="{{ img_8 }}" data-alt="Detalle del cabezal curvo metálico"></div>
+          <div class="elara__panel" id="elara-panel-8" role="tabpanel" data-img="{{ img_9 }}" data-alt="Pack de 2 unidades Elara ES-1081"></div>
+
+          <button type="button" class="elara__nav elara__nav--prev" data-elara-prev aria-label="Imagen anterior">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" class="elara__nav elara__nav--next" data-elara-next aria-label="Imagen siguiente">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="elara__tabs" role="tablist" aria-label="Vistas destacadas del producto">
+          <button type="button" class="elara__tab" role="tab" aria-selected="true" data-elara-slide="0">4 en 1</button>
+          <button type="button" class="elara__tab" role="tab" aria-selected="false" data-elara-slide="1">Modos</button>
+          <button type="button" class="elara__tab" role="tab" aria-selected="false" data-elara-slide="2">Uso</button>
+          <button type="button" class="elara__tab" role="tab" aria-selected="false" data-elara-slide="3">Incluye</button>
+        </div>
+
+        <div class="elara__thumbs" role="group" aria-label="Miniaturas del producto">
+          <button type="button" class="elara__thumb is-active" data-elara-thumb="0" aria-label="Ver imagen 1"><img src="{{ img_1 }}" alt="Vista principal" loading="eager" width="120" height="120"></button>
+          <button type="button" class="elara__thumb" data-elara-thumb="1" aria-label="Ver imagen 2"><img src="{{ img_2 }}" alt="4 modos" loading="lazy" width="120" height="120"></button>
+          <button type="button" class="elara__thumb" data-elara-thumb="2" aria-label="Ver imagen 3"><img src="{{ img_3 }}" alt="4 pasos de uso" loading="lazy" width="120" height="120"></button>
+          <button type="button" class="elara__thumb" data-elara-thumb="3" aria-label="Ver imagen 4"><img src="{{ img_4 }}" alt="Caja oficial ES-1081" loading="lazy" width="120" height="120"></button>
+          <button type="button" class="elara__thumb" data-elara-thumb="4" aria-label="Ver imagen 5"><img src="{{ img_5 }}" alt="Uso diario" loading="lazy" width="120" height="120"></button>
+          <button type="button" class="elara__thumb" data-elara-thumb="5" aria-label="Ver imagen 6"><img src="{{ img_6 }}" alt="Zonas de aplicación" loading="lazy" width="120" height="120"></button>
+          <button type="button" class="elara__thumb" data-elara-thumb="6" aria-label="Ver imagen 7"><img src="{{ img_7 }}" alt="Doble ángulo" loading="lazy" width="120" height="120"></button>
+          <button type="button" class="elara__thumb" data-elara-thumb="7" aria-label="Ver imagen 8"><img src="{{ img_8 }}" alt="Cabezal curvo" loading="lazy" width="120" height="120"></button>
+          <button type="button" class="elara__thumb" data-elara-thumb="8" aria-label="Ver imagen 9"><img src="{{ img_9 }}" alt="Pack 2 unidades" loading="lazy" width="120" height="120"></button>
+        </div>
+      </div>
+
+      <!-- COMPRA Y DETALLES -->
+      <div class="elara__info">
+        <p class="elara__brand">ELARA</p>
+        <h1 class="elara__title" id="elara-pdp-title">Masajeador facial 4 en 1 Elara</h1>
+
+        <a class="elara__rating-link" href="#elr-resenas">
+          <span class="elara__stars" aria-label="Calificación 4,9 de 5 estrellas">
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5L12.55 6.67L18.25 7.5L14.12 11.52L15.1 17.2L10 14.52L4.9 17.2L5.88 11.52L1.75 7.5L7.45 6.67L10 1.5Z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5L12.55 6.67L18.25 7.5L14.12 11.52L15.1 17.2L10 14.52L4.9 17.2L5.88 11.52L1.75 7.5L7.45 6.67L10 1.5Z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5L12.55 6.67L18.25 7.5L14.12 11.52L15.1 17.2L10 14.52L4.9 17.2L5.88 11.52L1.75 7.5L7.45 6.67L10 1.5Z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5L12.55 6.67L18.25 7.5L14.12 11.52L15.1 17.2L10 14.52L4.9 17.2L5.88 11.52L1.75 7.5L7.45 6.67L10 1.5Z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5L12.55 6.67L18.25 7.5L14.12 11.52L15.1 17.2L10 14.52L4.9 17.2L5.88 11.52L1.75 7.5L7.45 6.67L10 1.5Z"/></svg>
+          </span>
+          <span>4,9 · 35 reseñas</span>
+        </a>
+
+        <p class="elara__subtitle">Masaje diario de rostro y cuello en 5 minutos junto a tu crema o sérum habitual.</p>
+
+        <ul class="elara__benefits">
+          <li>Cuatro modos integrados: CLEAN, EMS, HOT y EYE.</li>
+          <li>Cabezal curvo metálico con niveles de intensidad ajustables.</li>
+          <li>Diseño portátil y recargable por cable USB para uso constante en casa.</li>
+        </ul>
+
+        <p class="elara__packs-label" id="elara-packs-heading">Elige tu pack</p>
+        <div class="elara__packs" role="radiogroup" aria-labelledby="elara-packs-heading">
+          <button
+            type="button"
+            class="elara__pack"
+            role="radio"
+            aria-checked="false"
+            data-elara-pack="1"
+            data-price="29"
+            data-label="1 unidad"
+          >
+            <span class="elara__pack-left">
+              <span class="elara__radio" aria-hidden="true"></span>
+              <span>
+                <span class="elara__pack-name">1 unidad</span>
+                <span class="elara__pack-meta">$29 por unidad</span>
+              </span>
+            </span>
+            <span class="elara__pack-right">
+              <span class="elara__pack-price">$29</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="elara__pack"
+            role="radio"
+            aria-checked="true"
+            data-elara-pack="2"
+            data-price="49"
+            data-label="2 unidades"
+          >
+            <span class="elara__pack-badge">El más elegido</span>
+            <span class="elara__pack-left">
+              <span class="elara__radio" aria-hidden="true"></span>
+              <span>
+                <span class="elara__pack-name">2 unidades</span>
+                <span class="elara__pack-meta">$24,50 por unidad</span>
+              </span>
+            </span>
+            <span class="elara__pack-right">
+              <span class="elara__pack-price">$49</span>
+              <span class="elara__pack-save">Ahorras $9</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="elara__pack"
+            role="radio"
+            aria-checked="false"
+            data-elara-pack="3"
+            data-price="65"
+            data-label="3 unidades"
+          >
+            <span class="elara__pack-left">
+              <span class="elara__radio" aria-hidden="true"></span>
+              <span>
+                <span class="elara__pack-name">3 unidades</span>
+                <span class="elara__pack-meta">$21,67 por unidad</span>
+              </span>
+            </span>
+            <span class="elara__pack-right">
+              <span class="elara__pack-price">$65</span>
+              <span class="elara__pack-save">Ahorras $22</span>
+            </span>
+          </button>
+        </div>
+
+        <button type="button" class="elara__cta" data-elara-buy>
+          Comprar ahora · $49
+        </button>
+        <p class="elara__status" data-elara-status role="status" aria-live="polite"></p>
+
+        <div class="elara__trust" aria-label="Condiciones de compra">
+          <div class="elara__trust-item">
+            <strong>Envío</strong>
+            <span>A toda Venezuela. Confirmamos la transportadora disponible según tu ciudad.</span>
+          </div>
+          <div class="elara__trust-item">
+            <strong>Pago</strong>
+            <span>Se coordina por WhatsApp. Para pagos en bolívares aplicamos la tasa BCV del día.</span>
+          </div>
+          <div class="elara__trust-item">
+            <strong>Garantía</strong>
+            <span>Cobertura por defectos de fabricación y daños ocasionados durante el traslado.</span>
+          </div>
+        </div>
+
+        <div class="elara__acc">
+          <details class="elara__acc-item">
+            <summary>Cómo usarlo</summary>
+            <div class="elara__acc-body">
+              Aplica tu crema o sérum sobre el rostro y el cuello limpios. Mantén presionado el botón frontal para encender, elige entre CLEAN, EMS, HOT o EYE y desliza el cabezal curvo hacia arriba durante 5 minutos. Limpia el cabezal con un paño seco al terminar.
+            </div>
+          </details>
+
+          <details class="elara__acc-item">
+            <summary>Tipo de piel</summary>
+            <div class="elara__acc-body">
+              Dispositivo de uso cosmético en casa compatible con todo tipo de piel. Puedes regular la intensidad según tu comodidad y utilizarlo siempre acompañado de tu hidratante habitual.
+            </div>
+          </details>
+
+          <details class="elara__acc-item">
+            <summary>Pago y envío</summary>
+            <div class="elara__acc-body">
+              Los precios están expresados en dólares (USD). Al completar tu pedido coordinamos el pago por WhatsApp; si pagas en bolívares se toma la tasa oficial del BCV vigente el día del pago. Despachamos a toda Venezuela confirmando la transportadora según tu ciudad.
+            </div>
+          </details>
+
+          <details class="elara__acc-item">
+            <summary>Contenido de la caja</summary>
+            <div class="elara__acc-body">
+              1 masajeador facial portátil modelo ES-1081, 1 cable de carga USB y 1 manual de uso en empaque de presentación.
+            </div>
+          </details>
+
+          <details class="elara__acc-item">
+            <summary>Garantía y devoluciones</summary>
+            <div class="elara__acc-body">
+              Cubre defectos de fabricación e incidencias ocurridas durante el traslado, según nuestra Política de devoluciones y garantía vigente.
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra fija de compra en móvil -->
+  <div class="elara__sticky" data-elara-sticky aria-hidden="true">
+    <div class="elara__sticky-info">
+      <span class="elara__sticky-pack" data-elara-sticky-pack>2 unidades</span>
+      <span class="elara__sticky-price" data-elara-sticky-price>$49 USD</span>
+    </div>
+    <button type="button" class="elara__sticky-btn" data-elara-sticky-buy>
+      Comprar ahora · $49
+    </button>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('elara');
+    if (!root || root.dataset.elaraReady === '1') return;
+    root.dataset.elaraReady = '1';
+
+    /* ID de variante real inyectado desde Shopify (descuentos automáticos 2x y 3x activos) */
+    var VARIANT_IDS = {
+      1: {{ elara_variant_id }},
+      2: {{ elara_variant_id }},
+      3: {{ elara_variant_id }}
+    };
+    var USE_QUANTITY_PACKS = true;
+
+    /* 1. Galería: carga de fotos 1080p vía data-img + pestañas + miniaturas + flechas */
+    var panels = Array.prototype.slice.call(root.querySelectorAll('.elara__panel'));
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-elara-slide]'));
+    var thumbs = Array.prototype.slice.call(root.querySelectorAll('[data-elara-thumb]'));
+    var prevBtn = root.querySelector('[data-elara-prev]');
+    var nextBtn = root.querySelector('[data-elara-next]');
+    var currentSlide = 0;
+
+    panels.forEach(function (panel, idx) {
+      var imgUrl = (panel.getAttribute('data-img') || '').trim();
+      if (!imgUrl) return;
+      var img = document.createElement('img');
+      img.className = 'elara__panel-photo';
+      img.alt = panel.getAttribute('data-alt') || 'Masajeador facial 4 en 1 Elara ES-1081';
+      img.loading = idx === 0 ? 'eager' : 'lazy';
+      if (idx === 0) img.setAttribute('fetchpriority', 'high');
+      img.width = 1080;
+      img.height = 1080;
+      img.onerror = function () {
+        if (img.parentNode) img.parentNode.removeChild(img);
+      };
+      img.src = imgUrl;
+      panel.appendChild(img);
+    });
+
+    function goToSlide(index) {
+      if (!panels.length) return;
+      currentSlide = (index + panels.length) % panels.length;
+      panels.forEach(function (p, i) {
+        p.classList.toggle('is-active', i === currentSlide);
+      });
+      tabs.forEach(function (t) {
+        var target = parseInt(t.getAttribute('data-elara-slide'), 10);
+        t.setAttribute('aria-selected', target === currentSlide ? 'true' : 'false');
+      });
+      thumbs.forEach(function (th, i) {
+        var active = i === currentSlide;
+        th.classList.toggle('is-active', active);
+        if (active && th.scrollIntoView) {
+          th.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        }
+      });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        goToSlide(parseInt(tab.getAttribute('data-elara-slide'), 10) || 0);
+      });
+    });
+
+    thumbs.forEach(function (th) {
+      th.addEventListener('click', function () {
+        goToSlide(parseInt(th.getAttribute('data-elara-thumb'), 10) || 0);
+      });
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { goToSlide(currentSlide - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { goToSlide(currentSlide + 1); });
+
+    /* 2. Selector de packs y sincronización de precio */
+    var packs = root.querySelectorAll('[data-elara-pack]');
+    var buyBtn = root.querySelector('[data-elara-buy]');
+    var statusEl = root.querySelector('[data-elara-status]');
+    var stickyBar = root.querySelector('[data-elara-sticky]');
+    var stickyPack = root.querySelector('[data-elara-sticky-pack]');
+    var stickyPrice = root.querySelector('[data-elara-sticky-price]');
+    var stickyBtn = root.querySelector('[data-elara-sticky-buy]');
+
+    var selectedPack = 2;
+    var selectedPrice = '49';
+    var selectedLabel = '2 unidades';
+
+    function syncBuyUI() {
+      var ctaText = 'Comprar ahora · $' + selectedPrice;
+      if (buyBtn) buyBtn.textContent = ctaText;
+      if (stickyBtn) stickyBtn.textContent = ctaText;
+      if (stickyPack) stickyPack.textContent = selectedLabel;
+      if (stickyPrice) stickyPrice.textContent = '$' + selectedPrice + ' USD';
+    }
+
+    packs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectedPack = parseInt(btn.getAttribute('data-elara-pack'), 10) || 2;
+        selectedPrice = btn.getAttribute('data-price') || '49';
+        selectedLabel = btn.getAttribute('data-label') || '2 unidades';
+        packs.forEach(function (item) {
+          item.setAttribute('aria-checked', item === btn ? 'true' : 'false');
+        });
+        syncBuyUI();
+        if (statusEl) statusEl.textContent = '';
+      });
+    });
+
+    /* 3. Añadir al carrito con /cart/add.js + apertura de Cart Drawer sin recargar */
+    function addToCart() {
+      var variantId = VARIANT_IDS[selectedPack];
+      if (!variantId) {
+        if (statusEl) statusEl.textContent = 'No se encontró una variante disponible.';
+        return;
+      }
+
+      var qty = USE_QUANTITY_PACKS ? selectedPack : 1;
+      if (buyBtn) buyBtn.disabled = true;
+      if (stickyBtn) stickyBtn.disabled = true;
+      if (statusEl) statusEl.textContent = 'Agregando al carrito...';
+
+      var cartDrawer = document.querySelector('cart-drawer');
+      var payload = {
+        items: [{ id: Number(variantId), quantity: qty }],
+        sections: 'cart-drawer,cart-icon-bubble',
+        sections_url: window.location.pathname
+      };
+
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Error al agregar');
+          return res.json();
+        })
+        .then(function (data) {
+          if (cartDrawer && typeof cartDrawer.renderContents === 'function' && data && data.sections) {
+            cartDrawer.classList.remove('is-empty');
+            cartDrawer.renderContents(data);
+            if (statusEl) statusEl.textContent = 'Agregado al carrito.';
+          } else {
+            window.location.href = '/cart';
+          }
+        })
+        .catch(function () {
+          if (statusEl) statusEl.textContent = 'No pudimos agregar el producto. Intenta de nuevo.';
+        })
+        .finally(function () {
+          if (buyBtn) buyBtn.disabled = false;
+          if (stickyBtn) stickyBtn.disabled = false;
+        });
+    }
+
+    if (buyBtn) buyBtn.addEventListener('click', addToCart);
+    if (stickyBtn) stickyBtn.addEventListener('click', addToCart);
+
+    /* 4. Barra fija móvil con IntersectionObserver */
+    if (stickyBar && buyBtn && 'IntersectionObserver' in window) {
+      if (stickyBar.parentNode !== document.body) {
+        document.body.appendChild(stickyBar);
+      }
+      var observer = new IntersectionObserver(
+        function (entries) {
+          var show = !entries[0].isIntersecting;
+          stickyBar.classList.toggle('is-visible', show);
+          stickyBar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        },
+        { threshold: 0.1 }
+      );
+      observer.observe(buyBtn);
+    }
+
+    syncBuyUI();
+  })();
+</script>
