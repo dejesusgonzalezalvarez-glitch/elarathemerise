@@ -133,23 +133,9 @@
         "padding_top": 40,
         "padding_bottom": 56
       }
-    },
-    "elara-pdp-faq": {
-      "type": "elara-pdp-faq",
-      "settings": {}
-    },
-    "elara-pdp-reviews": {
-      "type": "elara-pdp-reviews",
-      "settings": {
-        "heading": "Reseñas del producto",
-        "rating_score": "4,9",
-        "write_btn_label": "Escribir una reseña"
-      }
     }
   },
   "order": [
-    "main",
-    "elara-pdp-faq",
-    "elara-pdp-reviews"
+    "main"
   ]
 }

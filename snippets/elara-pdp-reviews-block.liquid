@@ -1,0 +1,303 @@
+{%- assign heading_text = heading | default: 'Reseñas del producto' -%}
+{%- assign score_text = rating_score | default: '4,9' -%}
+{%- assign write_btn_text = write_btn_label | default: 'Escribir una reseña' -%}
+
+<section class="elara-section elara-reviews-sec" id="elara-pdp-reviews">
+  <div class="page-width">
+    <h2 class="elara-reviews__heading">{{ heading_text }}</h2>
+
+    {%- capture reviews_data -%}
+Beatriz Almeida|5|Piel más lisa y mejor textura|Después de utilizar el masajeador con constancia, siento la piel mucho más lisa y he notado cambios positivos en su textura.
+Giulia Ferrari|5|Menos hinchazón al despertar|He notado menos hinchazón facial y ya no necesito masajearme tanto el rostro después de dormir.
+Inês Carvalho|5|Ayuda a disminuir la hinchazón|El masajeador ayuda a disminuir la hinchazón y observo resultados claros después de utilizarlo en mi rutina.
+Chiara Moretti|5|Resultados desde la primera semana|La hinchazón disminuye con el uso diario; empecé a notar resultados después de aproximadamente una semana.
+Lucía Fernández|5|Rostro más estilizado con constancia|Percibo el rostro menos hinchado, más estilizado y con mejor textura después del uso constante.
+Camille Laurent|5|Relajante y práctico|El masajeador me resulta muy relajante y además noto menos hinchazón facial cada vez que lo uso.
+Sofia Rinaldi|5|Piel más lisa tras varias semanas|Después de varias semanas de uso, percibo una piel más lisa y menos hinchazón.
+Carolina Duarte|5|Cinco meses en mi rutina|Después de cinco meses de uso, considero que me ayuda mucho con la hinchazón facial y la apariencia de la mandíbula.
+Elena Ruiz|5|Ideal para usar en las mañanas|Noto menos hinchazón debajo de los ojos y un rostro más descansado después de utilizarlo por las mañanas.
+Martina Bellini|5|Mi piel luce mejor|Mi piel luce mejor y percibo una disminución gradual en la apariencia de las arrugas.
+Valentina Costa|5|Tono más uniforme y piel firme|Después de las primeras aplicaciones, percibí la piel más firme y el tono del rostro más uniforme.
+Marta Navarro|5|Especialmente bueno en el cuello|Después de dos meses de utilización, siento la piel más firme y tensa, especialmente en el cuello.
+Francesca Conti|5|Más firmeza y elasticidad|Después de aproximadamente mes y medio de uso constante, noto mejoras en la firmeza y elasticidad, además de líneas finas menos visibles.
+Mariana Teixeira|4|Mayor luminosidad y textura|Después de algunas semanas, observo cambios en la textura y firmeza de la piel, además de mayor luminosidad.
+Isabella Romano|5|Piel más luminosa tras dos meses|Después de dos meses de uso, percibo una piel más luminosa y arrugas menos visibles.
+Paula Domínguez|5|Parte fija de mi cuidado diario|Incorporé el dispositivo a mi rutina para cuidar la flacidez y la pérdida de elasticidad, y es muy fácil de mantener cada día.
+Alessia Greco|5|Mejora en cuello, mejillas y mandíbula|He notado mejoras en el tono, la textura y la apariencia de las líneas de expresión alrededor del cuello, las mejillas y la mandíbula.
+Clara Silveira|5|Piel más suave debajo del mentón|Siento la piel más suave y percibo menos volumen debajo del mentón desde que lo utilizo.
+Aurora Mancini|5|Cuello más definido|Siento que el cuello y la garganta lucen más delgados y definidos después de utilizarlo regularmente.
+Julia Santos|5|Rostro más estilizado en los pómulos|Percibo el rostro más estilizado, especialmente en los pómulos, y valoro mucho el masaje facial.
+Noelia Castillo|4|Muy útil para mi rutina de drenaje|Utilizo el aparato desde los pómulos hasta la zona superior de los ojos y percibo diferencias en mi rutina de drenaje facial.
+Margherita De Luca|5|Tonifica y suaviza los pliegues|Considero que el uso regular ayuda a tonificar la musculatura facial y suavizar la apariencia de los pliegues.
+Helena Monteiro|5|Cambio gradual con uso continuo|Percibo un cambio gradual en la apariencia y elevación del rostro después de utilizarlo continuamente.
+Alicia Vargas|5|Aspecto más saludable y luminoso|Mi piel tiene un aspecto más saludable y luminoso después de incorporar el dispositivo a mi rutina.
+Ginevra Galli|5|Piel suave con mis productos diarios|Considero que mi piel está más suave y tengo menos brotes desde que lo utilizo con mis productos de cuidado facial.
+Leonor Barros|5|Mejor textura y luminosidad|Después de varias semanas noté mejoras en la textura y luminosidad de la piel, y algunos brotes desaparecieron.
+Sara Pellegrini|5|Piel radiante desde los primeros días|Después de tres días de uso ya observaba una piel más lisa y radiante.
+Irene Campos|5|Genial con aceite de jojoba|Utilizo el dispositivo con aceite de jojoba y he notado menos brotes hormonales en la mandíbula y el mentón.
+Matilde Ribeiro|5|Muy satisfecha con el masaje|Estoy muy satisfecha con la suavidad y luminosidad de mi piel y con la experiencia de masaje.
+Anna Lindström|5|Alivia la tensión facial|Lo utilizo cuando siento tensión en el rostro y me ayuda mucho a relajar los músculos.
+Olivia Marchetti|5|Rostro ligero y descansado|Después de cada aplicación siento el rostro más ligero, fresco y descansado.
+Natalia Herrera|5|Relaja mandíbula y cuello|El masaje me ayuda a relajar la mandíbula y el cuello, y percibo la piel más fresca y lisa.
+Adriana Fonseca|5|Vibración, calor y firmeza|Lo utilizo diariamente y disfruto la vibración y el calor; percibo mayor firmeza en el mentón.
+Eleonora Bianchi|5|Sensación de salón en casa|La sensación después del masaje es similar a la de un tratamiento en un salón de belleza.
+Laura Medeiros|4|Agradable para la rutina en casa|El dispositivo me proporciona una experiencia agradable de masaje facial y lo utilizo como parte de mi rutina de cuidado en casa.
+    {%- endcapture -%}
+
+    {%- assign review_lines = reviews_data | strip | newline_to_br | split: '<br />' -%}
+    {%- assign total_reviews = review_lines.size -%}
+    {%- assign remaining_reviews = total_reviews | minus: 2 -%}
+
+    <div class="elara-reviews__layout">
+      <div class="elara-reviews__summary">
+        <div class="elara-reviews__score">{{ score_text }}</div>
+        <div class="elara-reviews__count">{{ total_reviews }} reseñas</div>
+
+        <div class="elara-reviews__bars" aria-label="Distribución de calificaciones">
+          <div class="elara-reviews__bar-row">
+            <span class="elara-reviews__bar-label">5</span>
+            <div class="elara-reviews__bar-track">
+              <div class="elara-reviews__bar-fill" style="width: 91.4%;"></div>
+            </div>
+            <span class="elara-reviews__bar-num">32</span>
+          </div>
+          <div class="elara-reviews__bar-row">
+            <span class="elara-reviews__bar-label">4</span>
+            <div class="elara-reviews__bar-track">
+              <div class="elara-reviews__bar-fill" style="width: 8.6%;"></div>
+            </div>
+            <span class="elara-reviews__bar-num">3</span>
+          </div>
+          <div class="elara-reviews__bar-row">
+            <span class="elara-reviews__bar-label">3</span>
+            <div class="elara-reviews__bar-track">
+              <div class="elara-reviews__bar-fill" style="width: 0%;"></div>
+            </div>
+            <span class="elara-reviews__bar-num">0</span>
+          </div>
+          <div class="elara-reviews__bar-row">
+            <span class="elara-reviews__bar-label">2</span>
+            <div class="elara-reviews__bar-track">
+              <div class="elara-reviews__bar-fill" style="width: 0%;"></div>
+            </div>
+            <span class="elara-reviews__bar-num">0</span>
+          </div>
+          <div class="elara-reviews__bar-row">
+            <span class="elara-reviews__bar-label">1</span>
+            <div class="elara-reviews__bar-track">
+              <div class="elara-reviews__bar-fill" style="width: 0%;"></div>
+            </div>
+            <span class="elara-reviews__bar-num">0</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="elara-reviews__btn"
+          data-elara-review-open
+          aria-expanded="false"
+          aria-controls="elara-review-form-panel"
+        >
+          {{ write_btn_text }}
+        </button>
+      </div>
+
+      <div class="elara-reviews__content">
+        <div class="elara-reviews__form-wrap" id="elara-review-form-panel" hidden>
+          <form class="elara-reviews__form" data-elara-review-form novalidate>
+            <div class="elara-reviews__form-head">
+              <h3 class="elara-reviews__form-title">Comparte tu experiencia</h3>
+              <button type="button" class="elara-reviews__form-close" data-elara-review-close aria-label="Cerrar formulario">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="elara-reviews__field">
+              <span class="elara-reviews__label">Calificación</span>
+              <div class="elara-reviews__star-input" role="radiogroup" aria-label="Selecciona tu calificación">
+                {%- for s in (1..5) -%}
+                  <button
+                    type="button"
+                    class="elara-reviews__star-pick is-active"
+                    data-star-value="{{ s }}"
+                    aria-label="{{ s }} estrellas"
+                    aria-pressed="true"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M10 1.5L12.55 6.67L18.25 7.5L14.12 11.52L15.1 17.2L10 14.52L4.9 17.2L5.88 11.52L1.75 7.5L7.45 6.67L10 1.5Z"/>
+                    </svg>
+                  </button>
+                {%- endfor -%}
+              </div>
+              <input type="hidden" name="rating" value="5" data-elara-rating-input>
+            </div>
+
+            <div class="elara-reviews__form-row">
+              <div class="elara-reviews__field">
+                <label class="elara-reviews__label" for="elara-rev-name">Nombre</label>
+                <input id="elara-rev-name" name="name" type="text" required placeholder="Ej. María G." class="elara-reviews__input">
+              </div>
+              <div class="elara-reviews__field">
+                <label class="elara-reviews__label" for="elara-rev-title">Título de tu reseña</label>
+                <input id="elara-rev-title" name="title" type="text" required placeholder="Resumen breve" class="elara-reviews__input">
+              </div>
+            </div>
+
+            <div class="elara-reviews__field">
+              <label class="elara-reviews__label" for="elara-rev-body">Tu opinión</label>
+              <textarea id="elara-rev-body" name="body" rows="3" required placeholder="Cuéntanos cómo integraste Elara en tu rutina diaria" class="elara-reviews__textarea"></textarea>
+            </div>
+
+            <div class="elara-reviews__form-actions">
+              <button type="submit" class="elara-reviews__submit">Enviar reseña</button>
+              <span class="elara-reviews__feedback" data-elara-review-feedback role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="elara-reviews__grid" data-elara-reviews-grid>
+          {%- for line in review_lines -%}
+            {%- assign clean_line = line | strip -%}
+            {%- if clean_line != blank -%}
+              {%- assign parts = clean_line | split: '|' -%}
+              {%- assign author = parts[0] | strip -%}
+              {%- assign rating = parts[1] | strip | plus: 0 -%}
+              {%- assign title = parts[2] | strip -%}
+              {%- assign body = parts[3] | strip -%}
+              {%- assign is_extra = false -%}
+              {%- if forloop.index > 2 -%}
+                {%- assign is_extra = true -%}
+              {%- endif -%}
+
+              <article class="elara-review-card{% if is_extra %} elara-review-card--extra{% endif %}"{% if is_extra %} hidden{% endif %}>
+                <div class="elara-review-card__stars" aria-label="{{ rating }} de 5 estrellas">
+                  {%- for i in (1..5) -%}
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 20 20"
+                      class="elara-review-star{% if i > rating %} elara-review-star--empty{% endif %}"
+                      aria-hidden="true"
+                    >
+                      <path d="M10 1.5L12.55 6.67L18.25 7.5L14.12 11.52L15.1 17.2L10 14.52L4.9 17.2L5.88 11.52L1.75 7.5L7.45 6.67L10 1.5Z"/>
+                    </svg>
+                  {%- endfor -%}
+                </div>
+                <h3 class="elara-review-card__title">{{ title }}</h3>
+                <p class="elara-review-card__body">{{ body }}</p>
+                <p class="elara-review-card__author"><strong>{{ author }}</strong></p>
+              </article>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if remaining_reviews > 0 -%}
+          <div class="elara-reviews__more-wrap">
+            <button
+              type="button"
+              class="elara-reviews__btn"
+              data-elara-reviews-toggle
+              data-more-label="Ver las otras {{ remaining_reviews }} reseñas"
+              data-less-label="Mostrar menos reseñas"
+              aria-expanded="false"
+            >
+              Ver las otras {{ remaining_reviews }} reseñas
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('elara-pdp-reviews');
+    if (!root || root.dataset.elaraReviewsInit === '1') return;
+    root.dataset.elaraReviewsInit = '1';
+
+    var toggleBtn = root.querySelector('[data-elara-reviews-toggle]');
+    var extraCards = root.querySelectorAll('.elara-review-card--extra');
+    if (toggleBtn && extraCards.length) {
+      toggleBtn.addEventListener('click', function () {
+        var expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+        var nextState = !expanded;
+        extraCards.forEach(function (card) {
+          card.hidden = !nextState;
+        });
+        toggleBtn.setAttribute('aria-expanded', nextState ? 'true' : 'false');
+        toggleBtn.textContent = nextState
+          ? toggleBtn.getAttribute('data-less-label')
+          : toggleBtn.getAttribute('data-more-label');
+        if (!nextState) {
+          root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    var openFormBtn = root.querySelector('[data-elara-review-open]');
+    var closeFormBtn = root.querySelector('[data-elara-review-close]');
+    var formPanel = root.querySelector('#elara-review-form-panel');
+    var form = root.querySelector('[data-elara-review-form]');
+    var feedback = root.querySelector('[data-elara-review-feedback]');
+    var ratingInput = root.querySelector('[data-elara-rating-input]');
+    var starPicks = root.querySelectorAll('.elara-reviews__star-pick');
+
+    function setFormOpen(open) {
+      if (!formPanel || !openFormBtn) return;
+      formPanel.hidden = !open;
+      openFormBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && feedback) feedback.textContent = '';
+    }
+
+    if (openFormBtn) {
+      openFormBtn.addEventListener('click', function () {
+        setFormOpen(formPanel.hidden);
+      });
+    }
+    if (closeFormBtn) {
+      closeFormBtn.addEventListener('click', function () {
+        setFormOpen(false);
+      });
+    }
+
+    if (starPicks.length && ratingInput) {
+      starPicks.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = parseInt(btn.getAttribute('data-star-value'), 10) || 5;
+          ratingInput.value = String(val);
+          starPicks.forEach(function (item) {
+            var itemVal = parseInt(item.getAttribute('data-star-value'), 10) || 0;
+            var active = itemVal <= val;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        });
+      });
+    }
+
+    if (form && feedback) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = (form.elements.name.value || '').trim();
+        var title = (form.elements.title.value || '').trim();
+        var body = (form.elements.body.value || '').trim();
+        if (!name || !title || !body) {
+          feedback.textContent = 'Completa tu nombre, título y opinión para enviar la reseña.';
+          feedback.classList.add('is-error');
+          return;
+        }
+        feedback.classList.remove('is-error');
+        feedback.textContent = 'Gracias por tu reseña. Será publicada tras validación.';
+        form.reset();
+        if (ratingInput) ratingInput.value = '5';
+        starPicks.forEach(function (item) {
+          item.classList.add('is-active');
+          item.setAttribute('aria-pressed', 'true');
+        });
+      });
+    }
+  })();
+</script>

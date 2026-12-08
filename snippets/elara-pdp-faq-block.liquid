@@ -1,0 +1,79 @@
+{%- assign eyebrow_text = eyebrow | default: 'PENSADO PARA TU RUTINA DIARIA' -%}
+{%- assign heading_text = heading | default: 'Una rutina sencilla que sí puedes sostener todos los días.' -%}
+{%- assign lead_text = lead | default: 'Si te cuesta mantener una rutina facial constante por falta de tiempo, Elara simplifica ese momento en casa con un dispositivo práctico, ligero y fácil de usar.' -%}
+{%- assign faq_heading_text = faq_heading | default: 'Preguntas frecuentes sobre el producto' -%}
+
+<section class="elara-section elara-section--surface" id="elara-dudas-avatar">
+  <div class="page-width">
+    <div class="elara-avatar-mini">
+      <div class="elara-avatar-mini__top">
+        <div>
+          <p class="elara-eyebrow">{{ eyebrow_text }}</p>
+          <h2 class="elara-section__title" style="text-align:left;">{{ heading_text }}</h2>
+          <p class="elara-section__subtitle" style="text-align:left;">
+            {{ lead_text }}
+          </p>
+        </div>
+        <div class="elara-avatar-mini__media">
+          <img
+            src="{{ 'elara-es1081-4.jpg' | asset_url }}"
+            alt="Uso diario del masajeador facial Elara ES-1081"
+            loading="lazy"
+            width="1000"
+            height="1000"
+          >
+        </div>
+      </div>
+
+      <div class="elara-three-col elara-avatar-mini__cards">
+        <article class="elara-editorial-item">
+          <span class="elara-editorial-num">01 · EL PROBLEMA</span>
+          <h3 class="elara-editorial-title">Poco tiempo para cuidarte</h3>
+          <p class="elara-editorial-text">Entre trabajo, casa y pantallas, las rutinas extensas y las citas frecuentes en estética terminan abandonándose.</p>
+        </article>
+
+        <article class="elara-editorial-item">
+          <span class="elara-editorial-num">02 · LA SOLUCIÓN</span>
+          <h3 class="elara-editorial-title">Cinco minutos con tu crema</h3>
+          <p class="elara-editorial-text">El cabezal curvo del ES-1081 acompaña tu sérum o hidratante habitual en cuello y rostro sin pasos complejos.</p>
+        </article>
+
+        <article class="elara-editorial-item">
+          <span class="elara-editorial-num">03 · CONSTANCIA REAL</span>
+          <h3 class="elara-editorial-title">Fácil desde el primer día</h3>
+          <p class="elara-editorial-text">Un botón para elegir entre sus cuatro modos, intensidad regulable y batería recargable por USB para usarlo cada día.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="elara-faq-wrap" id="elara-pdp-faq">
+      <h3 class="elara-faq-title">{{ faq_heading_text }}</h3>
+      <div class="elara-faq-list">
+        <details class="elara-faq-item" open>
+          <summary>¿Necesito experiencia previa o cambiar mis cremas para usarlo?</summary>
+          <p>No. Está pensado tanto si recién empiezas tu rutina como si ya usas sérum o crema hidratante todos los días. Solo aplicas tu producto habitual para facilitar el deslizamiento y usas el dispositivo durante cinco minutos.</p>
+        </details>
+
+        <details class="elara-faq-item">
+          <summary>¿En qué se diferencia de aplicar la crema solo con las manos o un rodillo manual?</summary>
+          <p>Su cabezal curvo metálico acompaña con comodidad el contorno de cuello, mandíbula y pómulos, integrando cuatro modos seleccionables (CLEAN, EMS, HOT y EYE), banda LED e intensidad ajustable en un equipo ligero recargable por USB.</p>
+        </details>
+
+        <details class="elara-faq-item">
+          <summary>Si tengo poco tiempo al día, ¿es fácil mantener la constancia?</summary>
+          <p>Sí. En lugar de depender de citas fuera de casa o rutinas largas, se integra en los mismos cinco minutos que ya dedicas a tu piel en la mañana o en la noche.</p>
+        </details>
+
+        <details class="elara-faq-item">
+          <summary>¿Es apto para distintos tipos de piel y rutinas?</summary>
+          <p>Es un dispositivo de uso cosmético doméstico apto para todo tipo de piel. Sus niveles regulables permiten adaptar la sensación a tu comodidad diaria, siempre acompañado de tu hidratante habitual.</p>
+        </details>
+
+        <details class="elara-faq-item">
+          <summary>¿Cómo funciona el pago y el envío en Venezuela?</summary>
+          <p>Los precios de la tienda están en dólares (USD). El proceso de pago se coordina primeramente por WhatsApp mediante nuestro sistema automatizado; para pagos en bolívares se aplica la tasa oficial del BCV vigente el día del pago. Tras validar el abono, confirmamos ciudad y transportadora para tu despacho.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
