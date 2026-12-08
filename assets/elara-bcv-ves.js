@@ -159,8 +159,52 @@
     });
   }
 
+  function roundMoneyTextToInteger(text) {
+    if (!text) return text;
+    // Matches amounts with decimals in Spanish (1.234,56) or US (1,234.56) format, USD or Bs.
+    return String(text).replace(/(\d[\d.,]*?)([.,])(\d{2})(?=\s*(?:USD|VES|Bs\.?|\$|€)?(?:\s|$|[·)]))/g, function (_, intPart, sep, decPart) {
+      var normalized = intPart.replace(/[.,]/g, '') + '.' + decPart;
+      var rounded = Math.round(parseFloat(normalized));
+      if (isNaN(rounded)) return intPart;
+      var locale = sep === ',' ? 'es-VE' : 'en-US';
+      try {
+        return rounded.toLocaleString(locale, { maximumFractionDigits: 0 });
+      } catch (e) {
+        return String(rounded);
+      }
+    });
+  }
+
+  function enforceIntegerPrices() {
+    document
+      .querySelectorAll(
+        '.price-item, .totals__total-value, .cart-item__price-wrapper .price--end, .cart-item__old-price, .cart-item__final-price, .discounts__discount, .elara-bundle-card__now, .elara-bundle-card__compare'
+      )
+      .forEach(function (el) {
+        if (el.children.length > 0) return;
+        var curr = el.textContent || '';
+        var next = roundMoneyTextToInteger(curr);
+        if (next !== curr) el.textContent = next;
+      });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initBundles();
     initGalleries();
+    enforceIntegerPrices();
+
+    var debounceTimer = null;
+    var cartDrawer = document.querySelector('cart-drawer, main-cart-items, #main-cart-footer');
+    if (cartDrawer) {
+      var observer = new MutationObserver(function () {
+        if (debounceTimer) clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(function () {
+          observer.disconnect();
+          enforceIntegerPrices();
+          observer.observe(cartDrawer, { childList: true, subtree: true });
+        }, 180);
+      });
+      observer.observe(cartDrawer, { childList: true, subtree: true });
+    }
   });
 })();
