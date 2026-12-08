@@ -36,6 +36,20 @@ main,
   background-color: #FFFFFF;
 }
 
+/* Guarantee crisp dark text on light schemes and eliminate invisible scroll-reveal delay */
+.color-scheme-1,
+.color-scheme-2 {
+  --color-foreground: 26, 26, 26;
+  color: #1A1A1A;
+}
+
+.scroll-trigger:not(.scroll-trigger--offscreen),
+.scroll-trigger.animate--fade-in,
+.scroll-trigger.animate--slide-in {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
 /* Announcement Bar — Clean Sans-Serif */
 .announcement-bar__message,
 .announcement-bar__message span {
@@ -1108,9 +1122,10 @@ main,
   }
 
   .elara-sticky-atc__price {
-    font-size: 1.45rem;
+    font-size: 1.38rem;
     font-weight: 700;
     color: var(--elara-ink);
+    white-space: nowrap;
   }
 
   .elara-sticky-atc__btn {

@@ -296,9 +296,13 @@
       if (initial) syncSelection(initial);
     });
 
-    // Mobile Sticky ATC trigger
+    // Mobile Sticky ATC trigger — reparent to document.body so ancestor transforms never break position:fixed
+    var stickyBar = document.querySelector('.elara-sticky-atc');
     var stickyBtn = document.querySelector('[data-elara-sticky-submit]');
-    if (stickyBtn) {
+    if (stickyBar && stickyBtn) {
+      if (stickyBar.parentNode !== document.body) {
+        document.body.appendChild(stickyBar);
+      }
       document.body.classList.add('elara-has-sticky-atc');
       stickyBtn.addEventListener('click', function () {
         var nativeSubmit = document.querySelector('product-form button[type="submit"]');
