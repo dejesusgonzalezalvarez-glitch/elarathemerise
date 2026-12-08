@@ -838,6 +838,7 @@ main,
 }
 
 .elara-reviews__bar-fill {
+  display: block !important;
   height: 100%;
   background: #1A1A1A;
   border-radius: 999px;
