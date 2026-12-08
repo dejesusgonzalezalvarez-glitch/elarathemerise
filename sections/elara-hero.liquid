@@ -11,12 +11,12 @@
           {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', alt: section.settings.heading }}
         {%- else -%}
           <img
-            src="{{ 'elara-es1081-1.jpg' | asset_url }}"
+            src="{{ 'elara-es1081-hero.jpg' | asset_url }}"
             alt="Masajeador facial portátil Elara ES-1081"
             loading="eager"
             fetchpriority="high"
-            width="1000"
-            height="1000"
+            width="1600"
+            height="900"
           >
         {%- endif -%}
       </div>
