@@ -1,0 +1,106 @@
+{%- liquid
+  assign img_1 = 'elara-prod-white-1.jpg' | asset_url
+  assign img_2 = 'elara-tech-anatomy.jpg' | asset_url
+  assign img_3 = 'elara-tech-zones.jpg' | asset_url
+  assign img_4 = 'elara-routine-morning.jpg' | asset_url
+  assign img_5 = 'elara-ugc-hand.jpg' | asset_url
+  assign img_6 = 'elara-prod-white-2.jpg' | asset_url
+  assign img_7 = 'elara-ugc-bag.jpg' | asset_url
+  assign img_8 = 'elara-bundle-pack.jpg' | asset_url
+-%}
+
+<div class="elara-pdp-gallery" data-elara-pdp-gallery>
+  <div class="elara-pdp-gallery__stage">
+    <img
+      src="{{ img_1 }}"
+      alt="{{ product.title | escape }} — Vista principal fondo blanco"
+      class="elara-pdp-gallery__main"
+      data-elara-pdp-main
+      loading="eager"
+      width="1000"
+      height="1000"
+    >
+    <button type="button" class="elara-pdp-gallery__nav elara-pdp-gallery__nav--prev" data-elara-pdp-prev aria-label="Imagen anterior">‹</button>
+    <button type="button" class="elara-pdp-gallery__nav elara-pdp-gallery__nav--next" data-elara-pdp-next aria-label="Imagen siguiente">›</button>
+    <span class="elara-pdp-gallery__counter" data-elara-pdp-counter>1 / 8</span>
+  </div>
+
+  <p class="elara-pdp-gallery__caption" data-elara-pdp-caption>
+    Masajeador facial portátil Elara — Diseño ergonómico en blanco perla y dorado champán
+  </p>
+
+  <div class="elara-pdp-gallery__thumbs" role="group" aria-label="Galería completa del producto">
+    <button
+      type="button"
+      class="elara-pdp-thumb is-active"
+      data-elara-pdp-thumb
+      data-src="{{ img_1 }}"
+      data-caption="Masajeador facial portátil Elara — Diseño ergonómico en blanco perla y dorado champán"
+    >
+      <img src="{{ img_1 }}" alt="Vista producto fondo blanco" loading="eager" width="140" height="140">
+    </button>
+    <button
+      type="button"
+      class="elara-pdp-thumb"
+      data-elara-pdp-thumb
+      data-src="{{ img_2 }}"
+      data-caption="Especificaciones técnicas: cabezal curvo ergonómico, control de modos y carga USB-C"
+    >
+      <img src="{{ img_2 }}" alt="Diagrama técnico del dispositivo" loading="lazy" width="140" height="140">
+    </button>
+    <button
+      type="button"
+      class="elara-pdp-thumb"
+      data-elara-pdp-thumb
+      data-src="{{ img_3 }}"
+      data-caption="Protocolo diario de 5 minutos: cuello, línea de mandíbula y pómulos"
+    >
+      <img src="{{ img_3 }}" alt="Zonas de aplicación" loading="lazy" width="140" height="140">
+    </button>
+    <button
+      type="button"
+      class="elara-pdp-thumb"
+      data-elara-pdp-thumb
+      data-src="{{ img_4 }}"
+      data-caption="Uso real con luz natural junto a tu crema o sérum diario"
+    >
+      <img src="{{ img_4 }}" alt="Uso diario rostro y cuello" loading="lazy" width="140" height="140">
+    </button>
+    <button
+      type="button"
+      class="elara-pdp-thumb"
+      data-elara-pdp-thumb
+      data-src="{{ img_5 }}"
+      data-caption="Escala real en mano: ligero, cómodo y fácil de controlar"
+    >
+      <img src="{{ img_5 }}" alt="Escala real en mano" loading="lazy" width="140" height="140">
+    </button>
+    <button
+      type="button"
+      class="elara-pdp-thumb"
+      data-elara-pdp-thumb
+      data-src="{{ img_6 }}"
+      data-caption="Perfil ergonómico con cable USB-C incluido en la caja"
+    >
+      <img src="{{ img_6 }}" alt="Perfil lateral y cable USB-C" loading="lazy" width="140" height="140">
+    </button>
+    <button
+      type="button"
+      class="elara-pdp-thumb"
+      data-elara-pdp-thumb
+      data-src="{{ img_7 }}"
+      data-caption="Portátil para tu cartera, oficina o viajes de fin de semana"
+    >
+      <img src="{{ img_7 }}" alt="Portátil en cartera" loading="lazy" width="140" height="140">
+    </button>
+    <button
+      type="button"
+      class="elara-pdp-thumb"
+      data-elara-pdp-thumb
+      data-src="{{ img_8 }}"
+      data-caption="Combo 2x Elara: incluye bolsita de terciopelo y envío gratis en Venezuela"
+    >
+      <img src="{{ img_8 }}" alt="Combo 2x Elara" loading="lazy" width="140" height="140">
+    </button>
+  </div>
+</div>

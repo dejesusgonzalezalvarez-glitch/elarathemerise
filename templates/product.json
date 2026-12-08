@@ -14,7 +14,7 @@
         "product-intro": {
           "type": "text",
           "settings": {
-            "text": "Masajeador portátil ergonómico para rostro y cuello. 5 minutos al día con tu sérum habitual para relajar la tensión y lucir un rostro más descansado.",
+            "text": "Libera la tensión de mandíbula y cuello y despierta tu rostro en 5 minutos al día desde casa. Tecnología facial portátil recargable por USB-C que potencia tu crema o sérum de siempre.",
             "text_style": "body"
           }
         },
@@ -44,21 +44,30 @@
           "type": "description",
           "settings": {}
         },
+        "collapsible-specs": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Especificaciones técnicas y contenido de la caja",
+            "icon": "lightning_bolt",
+            "content": "<p><strong>Cabezal:</strong> curvo ergonómico de precisión para rostro, mandíbula y cuello.<br><strong>Alimentación:</strong> batería interna recargable por cable USB-C (incluido).<br><strong>Compatibilidad:</strong> apto para todo tipo de piel con tu sérum o crema hidratante habitual.<br><strong>Incluye:</strong> 1 dispositivo Elara, 1 cable de carga USB-C y guía de uso en español (bolsita de terciopelo incluida en combos 2x y 3x).</p>",
+            "page": ""
+          }
+        },
         "collapsible-envio": {
           "type": "collapsible_tab",
           "settings": {
             "heading": "Envíos a toda Venezuela (MRW / Zoom)",
             "icon": "truck",
-            "content": "<p>Despachamos de lunes a viernes por MRW y Zoom con entrega estimada de 24 a 72 horas hábiles. En packs de 2 o más unidades el envío nacional es GRATIS.</p>",
+            "content": "<p>Despachamos de lunes a viernes por MRW y Zoom con entrega estimada de 24 a 72 horas hábiles y número de guía enviado a tu WhatsApp. En combos de 2 o más unidades el envío nacional es GRATIS.</p>",
             "page": ""
           }
         },
         "collapsible-pago": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Pago Móvil a tasa BCV",
+            "heading": "Pago Móvil a tasa oficial BCV",
             "icon": "price_tag",
-            "content": "<p>Todos los precios se muestran actualizados en Bolívares a la tasa oficial BCV del día. Puedes completar tu pedido aquí o directamente por WhatsApp.</p>",
+            "content": "<p>Los precios en Bolívares se actualizan automáticamente tomando la tasa oficial del BCV del día. Puedes pagar en tienda o coordinar directo por WhatsApp.</p>",
             "page": ""
           }
         },
@@ -67,7 +76,7 @@
           "settings": {
             "heading": "Garantía directa de 30 días",
             "icon": "check_mark",
-            "content": "<p>Si tu masajeador presenta cualquier falla de fábrica o inconveniente al llegar, tienes 30 días de garantía directa con nuestro equipo.</p>",
+            "content": "<p>Tienes 30 días de garantía directa por defectos de fábrica o daños de traslado. Si ocurre cualquier inconveniente, te respondemos en menos de 24 horas hábiles.</p>",
             "page": ""
           }
         }
@@ -81,6 +90,7 @@
         "quantity-selector",
         "buy_buttons",
         "description",
+        "collapsible-specs",
         "collapsible-envio",
         "collapsible-pago",
         "collapsible-garantia"
@@ -101,21 +111,25 @@
         "padding_bottom": 32
       }
     },
-    "elara-story-grid": {
-      "type": "elara-story-grid",
-      "settings": {
-        "eyebrow": "POR QUÉ ELARA SÍ SE QUEDA EN TU RUTINA",
-        "heading": "Resultados que se sienten desde la primera semana",
-        "subheading": "Sin aparatos complejos ni citas semanales: solo 5 minutos al día con tu crema o sérum favorito."
-      }
+    "elara-pdp-tofu": {
+      "type": "elara-pdp-tofu",
+      "settings": {}
+    },
+    "elara-pdp-mofu": {
+      "type": "elara-pdp-mofu",
+      "settings": {}
     },
     "elara-reviews": {
       "type": "elara-reviews",
       "settings": {
-        "eyebrow": "CLIENTAS EN VENEZUELA",
-        "heading": "Opiniones reales con foto",
-        "subheading": "Entregas verificadas por MRW y Zoom en todo el país."
+        "eyebrow": "CLIENTAS VERIFICADAS EN VENEZUELA",
+        "heading": "Resultados y entregas reales en todo el país",
+        "subheading": "Opiniones con foto de quienes ya integraron Elara en su rutina diaria."
       }
+    },
+    "elara-pdp-bofu": {
+      "type": "elara-pdp-bofu",
+      "settings": {}
     },
     "collapsible-content": {
       "type": "collapsible-content",
@@ -125,7 +139,7 @@
           "settings": {
             "heading": "¿Cómo se usa y sirve para todo tipo de piel?",
             "icon": "none",
-            "row_content": "<p>Es apto para todo tipo de piel. Aplica tu sérum o crema hidratante y desliza el cabezal curvo con movimientos suaves ascendentes en cuello, mandíbula y pómulos durante 5 minutos.</p>",
+            "row_content": "<p>Es apto para todo tipo de piel. Aplica tu sérum o crema hidratante y desliza el cabezal curvo con movimientos suaves ascendentes en cuello, mandíbula y pómulos durante 5 minutos al día.</p>",
             "page": ""
           }
         },
@@ -143,16 +157,25 @@
           "settings": {
             "heading": "¿Cuánto cuesta el envío y cuándo llega?",
             "icon": "none",
-            "row_content": "<p>En packs de 2 o más unidades el envío a agencia MRW o Zoom es GRATIS. Para 1 unidad enviamos cobro en destino. Entrega estimada: 24 a 72 horas hábiles.</p>",
+            "row_content": "<p>En combos de 2 o más unidades el envío a agencia MRW o Zoom es GRATIS. Para 1 unidad enviamos cobro en destino. Entrega estimada: 24 a 72 horas hábiles.</p>",
             "page": ""
           }
         },
         "collapsible-row-3": {
           "type": "collapsible_row",
           "settings": {
+            "heading": "¿Es recargable o necesita pilas?",
+            "icon": "none",
+            "row_content": "<p>Es 100% recargable mediante cable USB-C incluido en la caja. Una sola carga rinde varias semanas de rutina diaria.</p>",
+            "page": ""
+          }
+        },
+        "collapsible-row-4": {
+          "type": "collapsible_row",
+          "settings": {
             "heading": "¿Qué hago si llega con una falla?",
             "icon": "none",
-            "row_content": "<p>Tienes 30 días de garantía directa. Escríbenos por WhatsApp o desde la página de contacto con tu número de pedido y te atendemos de inmediato.</p>",
+            "row_content": "<p>Tienes 30 días de garantía directa. Escríbenos por WhatsApp o desde la página de contacto con tu número de pedido y te atendemos en menos de 24 horas hábiles.</p>",
             "page": ""
           }
         }
@@ -161,7 +184,8 @@
         "collapsible-row-0",
         "collapsible-row-1",
         "collapsible-row-2",
-        "collapsible-row-3"
+        "collapsible-row-3",
+        "collapsible-row-4"
       ],
       "settings": {
         "caption": "PREGUNTAS FRECUENTES",
@@ -181,8 +205,10 @@
   },
   "order": [
     "main",
-    "elara-story-grid",
+    "elara-pdp-tofu",
+    "elara-pdp-mofu",
     "elara-reviews",
+    "elara-pdp-bofu",
     "collapsible-content"
   ]
 }

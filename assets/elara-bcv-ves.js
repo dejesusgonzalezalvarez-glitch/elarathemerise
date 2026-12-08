@@ -333,6 +333,38 @@
         });
       });
     });
+    document.querySelectorAll('[data-elara-pdp-gallery]').forEach(function (gallery) {
+      var mainImg = gallery.querySelector('[data-elara-pdp-main]');
+      var captionEl = gallery.querySelector('[data-elara-pdp-caption]');
+      var counterEl = gallery.querySelector('[data-elara-pdp-counter]');
+      var thumbs = gallery.querySelectorAll('[data-elara-pdp-thumb]');
+      var prev = gallery.querySelector('[data-elara-pdp-prev]');
+      var next = gallery.querySelector('[data-elara-pdp-next]');
+      if (!mainImg || !thumbs.length) return;
+
+      var idx = 0;
+
+      function show(n) {
+        idx = (n + thumbs.length) % thumbs.length;
+        var active = thumbs[idx];
+        var src = active.getAttribute('data-src');
+        var cap = active.getAttribute('data-caption') || '';
+        if (src) mainImg.setAttribute('src', src);
+        if (captionEl) captionEl.textContent = cap;
+        if (counterEl) counterEl.textContent = idx + 1 + ' / ' + thumbs.length;
+        thumbs.forEach(function (t, i) {
+          t.classList.toggle('is-active', i === idx);
+        });
+      }
+
+      thumbs.forEach(function (t, i) {
+        t.addEventListener('click', function () {
+          show(i);
+        });
+      });
+      if (prev) prev.addEventListener('click', function () { show(idx - 1); });
+      if (next) next.addEventListener('click', function () { show(idx + 1); });
+    });
   }
 
   document.addEventListener('DOMContentLoaded', function () {

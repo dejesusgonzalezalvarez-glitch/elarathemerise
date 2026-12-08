@@ -1,0 +1,67 @@
+{%- liquid
+  assign wa_phone = settings.elara_whatsapp_phone | default: '584120000000' | strip
+  assign wa_msg = 'Hola Elara, estoy viendo el Masajeador Facial y quiero confirmar mi pedido con Pago Móvil.' | url_encode
+-%}
+
+<section class="elara-section elara-section--alt" id="elara-bofu">
+  <div class="page-width">
+    <div class="elara-section__header">
+      <p class="elara-eyebrow">COMPRA SIN RIESGO EN VENEZUELA</p>
+      <h2 class="elara-section__title">Resolvemos las 3 dudas clave antes de que compres</h2>
+      <p class="elara-section__subtitle">
+        Transparencia total en tasa de cambio, verificación de pago, envío nacional y garantía.
+      </p>
+    </div>
+
+    <div class="elara-bofu-grid">
+      <div class="elara-bofu-card">
+        <span class="elara-story-card__tag">Objeción 01 · Seguridad del envío</span>
+        <h3 class="elara-bofu-card__title">“¿Cómo sé que llega a mi ciudad?”</h3>
+        <p class="elara-bofu-card__text">
+          Despachamos de lunes a viernes por <strong>MRW y Zoom</strong> a toda Venezuela. Apenas sale tu paquete, recibes tu número de guía rastreable directo en tu WhatsApp. Entrega estimada: 24 a 72 horas hábiles.
+        </p>
+      </div>
+
+      <div class="elara-bofu-card">
+        <span class="elara-story-card__tag">Objeción 02 · Tasa en Bolívares</span>
+        <h3 class="elara-bofu-card__title">“¿A qué tasa cobran el Pago Móvil?”</h3>
+        <p class="elara-bofu-card__text">
+          Los precios de la tienda se actualizan automáticamente en <strong>Bolívares a la tasa oficial del BCV del día</strong>. Sin recargos sorpresa ni conversiones confusas.
+        </p>
+      </div>
+
+      <div class="elara-bofu-card">
+        <span class="elara-story-card__tag">Objeción 03 · Calidad y respaldo</span>
+        <h3 class="elara-bofu-card__title">“¿Y si llega con alguna falla?”</h3>
+        <p class="elara-bofu-card__text">
+          Cada dispositivo se revisa antes de salir y cuenta con <strong>30 días de garantía directa</strong> por defectos de fábrica o inconvenientes de traslado, atendidos por nuestro equipo en menos de 24 horas hábiles.
+        </p>
+      </div>
+    </div>
+
+    <div class="elara-bofu-cta">
+      <div>
+        <h3 style="margin:0 0 0.6rem;font-size:2.2rem;color:#FAF8F5;">Empieza tu rutina de 5 minutos hoy</h3>
+        <p style="margin:0;font-size:1.45rem;color:rgba(250,248,245,0.82);">
+          En combos de 2 o 3 unidades tienes hasta 25% de descuento, bolsita de terciopelo de regalo y envío nacional GRATIS por MRW o Zoom.
+        </p>
+      </div>
+      <div class="elara-actions">
+        <a href="#MainContent" class="elara-btn" style="background:#FAF8F5;color:#1C1917;">Elegir mi combo arriba</a>
+        <a href="https://wa.me/{{ wa_phone }}?text={{ wa_msg }}" class="elara-btn elara-btn--wa" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Elara PDP · BOFU Cierre",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Elara PDP · BOFU Cierre"
+    }
+  ]
+}
+{% endschema %}
