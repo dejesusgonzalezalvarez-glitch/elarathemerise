@@ -49,12 +49,13 @@ Laura Medeiros|4|Agradable para la rutina en casa|El dispositivo me proporciona 
   .elr {
     --black: #0d0d0d;
     --ink: #1a1a1a;
-    --g1: #f5f5f5;
-    --g2: #e6e6e6;
-    --g3: #bdbdbd;
-    --g4: #6e6e6e;
+    --g1: #f7f7f7;
+    --g2: rgba(13, 13, 13, 0.09);
+    --g3: #c7c7c7;
+    --g4: #666666;
     --white: #fff;
-    --radius: 4px;
+    --radius: 16px;
+    --pill: 999px;
 
     font-family: var(--font-body-family, "DM Sans", sans-serif);
     color: var(--ink);
@@ -160,9 +161,9 @@ Laura Medeiros|4|Agradable para la rutina en casa|El dispositivo me proporciona 
   }
 
   .elr__bar-track {
-    height: 5px;
-    background: var(--g2);
-    border-radius: var(--radius);
+    height: 6px;
+    background: #eceae5;
+    border-radius: var(--pill);
     overflow: hidden;
   }
 
@@ -170,6 +171,7 @@ Laura Medeiros|4|Agradable para la rutina en casa|El dispositivo me proporciona 
     display: block !important;
     height: 100%;
     background: var(--black);
+    border-radius: var(--pill);
   }
 
   .elr__bar-num {
@@ -239,8 +241,8 @@ Laura Medeiros|4|Agradable para la rutina en casa|El dispositivo me proporciona 
     background: var(--white);
     color: var(--black);
     border: 1px solid var(--black);
-    border-radius: var(--radius);
-    padding: 11px 18px;
+    border-radius: var(--pill);
+    padding: 11px 20px;
     font-family: inherit;
     font-size: 13px;
     font-weight: 700;
@@ -319,8 +321,8 @@ Laura Medeiros|4|Agradable para la rutina en casa|El dispositivo me proporciona 
     color: var(--black);
     background: var(--white);
     border: 1px solid var(--g3);
-    border-radius: var(--radius);
-    padding: 10px 12px;
+    border-radius: 10px;
+    padding: 10px 14px;
   }
 
   .elr__star-input {
@@ -352,11 +354,11 @@ Laura Medeiros|4|Agradable para la rutina en casa|El dispositivo me proporciona 
     background: var(--black);
     color: var(--white);
     border: 1px solid var(--black);
-    border-radius: var(--radius);
-    padding: 11px 18px;
+    border-radius: var(--pill);
+    padding: 11px 22px;
     font-family: inherit;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
   }
 
@@ -469,7 +471,7 @@ Laura Medeiros|4|Agradable para la rutina en casa|El dispositivo me proporciona 
     color: var(--g4);
   }
 
-  /* 4. Comparativa (scroll propio sin overflow global) */
+  /* 4. Comparativa (encaja limpio en móvil sin cortar columnas) */
   .elr__table-wrap {
     width: 100%;
     overflow-x: auto;
@@ -481,16 +483,29 @@ Laura Medeiros|4|Agradable para la rutina en casa|El dispositivo me proporciona 
 
   .elr__table {
     width: 100%;
-    min-width: 540px;
     border-collapse: collapse;
-    font-size: 14px;
+    font-size: 13px;
     text-align: left;
   }
 
   .elr__table th,
   .elr__table td {
-    padding: 14px 16px;
+    padding: 12px 12px;
     border-bottom: 1px solid var(--g2);
+  }
+
+  .elr__table thead th:first-child,
+  .elr__table tbody th {
+    width: 52%;
+  }
+
+  .elr__table thead th:not(:first-child),
+  .elr__table tbody td {
+    width: 24%;
+  }
+
+  .elr__table tbody td {
+    white-space: nowrap;
   }
 
   .elr__table thead th {
@@ -585,11 +600,11 @@ Laura Medeiros|4|Agradable para la rutina en casa|El dispositivo me proporciona 
     background: var(--white);
     color: var(--black);
     text-decoration: none;
-    padding: 15px 26px;
-    border-radius: var(--radius);
+    padding: 15px 30px;
+    border-radius: var(--pill);
     font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
+    font-weight: 700;
+    letter-spacing: 0.01em;
     margin-bottom: 18px;
   }
 
