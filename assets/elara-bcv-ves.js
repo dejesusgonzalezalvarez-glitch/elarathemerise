@@ -154,8 +154,8 @@
 
         if (callout) {
           callout.textContent = freeShip
-            ? '¡Felicitaciones! Este pack incluye envío GRATIS a agencia MRW / Zoom.'
-            : 'Tip: elige el Pack 2x o 3x para desbloquear envío GRATIS + bolsita de viaje.';
+            ? '¡Felicitaciones! Este combo incluye envío GRATIS a agencia MRW / Zoom.'
+            : 'Sugerencia: elige el combo de 2 o 3 unidades para desbloquear envío GRATIS y bolsita de viaje.';
         }
 
         if (waBtn) {
