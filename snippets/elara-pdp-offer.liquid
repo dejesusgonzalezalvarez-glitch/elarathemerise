@@ -2,7 +2,7 @@
   {%- liquid
     assign unit_usd = product.selected_or_first_available_variant.price | divided_by: 100.0
     if unit_usd <= 0
-      assign unit_usd = 30.0
+      assign unit_usd = 29.0
     endif
 
     assign p1_total = unit_usd

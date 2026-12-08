@@ -9,7 +9,7 @@
     assign base_usd = hero_product.selected_or_first_available_variant.price | divided_by: 100.0
   endif
   if base_usd <= 0
-    assign base_usd = 30.0
+    assign base_usd = 29.0
   endif
 
   assign p1_total = base_usd
