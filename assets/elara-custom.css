@@ -15,15 +15,138 @@ body {
 
 :root {
   --elara-bg: #FFFFFF;
-  --elara-surface: #F7F7F6;
-  --elara-ink: #1A1A1A;
-  --elara-muted: #5C5954;
-  --elara-accent: #8C7A6B;
-  --elara-border: rgba(26, 26, 26, 0.11);
-  --elara-radius: 6px;
+  --elara-surface: #F7F7F7;
+  --elara-ink: #0D0D0D;
+  --elara-muted: #666666;
+  --elara-accent: #666666;
+  --elara-border: rgba(13, 13, 13, 0.09);
+  --elara-radius: 16px;
+  --elara-pill: 999px;
   --elara-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --elara-t-fast: 160ms;
   --elara-t-med: 240ms;
+}
+
+/* Global Design System Unification: DM Sans + Monochrome + Soft Rounded Geometry */
+body,
+button,
+input,
+select,
+textarea,
+h1, h2, h3, h4, h5, h6,
+.h0, .h1, .h2, .h3, .h4, .h5,
+.button,
+.header__menu-item,
+.card__heading,
+.price,
+.rte {
+  font-family: var(--font-body-family, "DM Sans", sans-serif) !important;
+}
+
+h1, h2, h3,
+.h0, .h1, .h2 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.banner__heading,
+.collection__title h2,
+.main-page-title {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #0D0D0D;
+}
+
+.header__heading-link .h2 {
+  font-weight: 800 !important;
+  letter-spacing: 0.32em !important;
+  color: #0D0D0D !important;
+  font-size: 1.7rem !important;
+}
+
+.button,
+.button--primary,
+.button--secondary,
+.shopify-challenge__button,
+.customer button {
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+
+.button::before,
+.button::after {
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+.button--primary,
+.banner__buttons .button,
+.collection__view-all .button,
+.contact__button .button {
+  background: #0D0D0D !important;
+  color: #FFFFFF !important;
+  border: 1px solid #0D0D0D !important;
+}
+
+.button--primary:hover,
+.banner__buttons .button:hover,
+.collection__view-all .button:hover,
+.contact__button .button:hover {
+  background: #262626 !important;
+}
+
+.button--secondary {
+  background: #FFFFFF !important;
+  color: #0D0D0D !important;
+  border: 1px solid #0D0D0D !important;
+}
+
+.button--secondary:hover {
+  background: #0D0D0D !important;
+  color: #FFFFFF !important;
+}
+
+/* Soft rounded cards, banners, slideshow controls & form fields across all pages */
+.card__inner,
+.card__media,
+.banner__box,
+.collection-hero__image-container,
+.cart-item__image-container {
+  border-radius: 16px !important;
+}
+
+.slideshow__controls {
+  border: none !important;
+  background: #FFFFFF !important;
+}
+
+.field::before,
+.field::after,
+.select::before,
+.select::after {
+  box-shadow: none !important;
+  border-radius: 12px !important;
+}
+
+.field__input,
+.text-area,
+.select__select {
+  border: 1px solid rgba(13, 13, 13, 0.16) !important;
+  border-radius: 12px !important;
+  background: #FFFFFF !important;
+  color: #0D0D0D !important;
+  box-shadow: none !important;
+}
+
+.field__input:focus,
+.text-area:focus,
+.select__select:focus {
+  border-color: #0D0D0D !important;
+  box-shadow: none !important;
+  outline: none !important;
 }
 
 /* Accessible keyboard focus across all interactive elements */
@@ -60,10 +183,10 @@ body {
 .cart-drawer .cart__checkout-button {
   background: var(--elara-ink);
   color: #FFFFFF;
-  border-radius: var(--elara-radius);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-weight: 600;
+  border-radius: var(--elara-pill) !important;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-weight: 700;
   transition: background-color var(--elara-t-fast) var(--elara-ease), transform var(--elara-t-fast) var(--elara-ease);
 }
 
@@ -216,12 +339,12 @@ main,
   justify-content: center;
   gap: 0.7rem;
   padding: 1.45rem 3rem;
-  border-radius: var(--elara-radius);
+  border-radius: var(--elara-pill);
   font-family: var(--font-body-family);
-  font-size: 1.35rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
   text-decoration: none;
   cursor: pointer;
   border: 1px solid var(--elara-ink);

@@ -1,39 +1,39 @@
 {%- assign wa_phone = settings.elara_whatsapp_phone | strip -%}
-<footer class="elara-footer" style="background:#1A1A1A;color:#FFFFFF;padding:4.8rem 0 2.8rem;">
+<footer class="elara-footer" style="background:#0D0D0D;color:#FFFFFF;padding:5.2rem 0 3rem;border-top:1px solid rgba(255,255,255,0.1);font-family:var(--font-body-family, 'DM Sans', sans-serif);">
   <div class="page-width">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:3.2rem;margin-bottom:3.4rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:3.2rem;margin-bottom:3.6rem;">
       <div>
-        <h3 style="color:#FFFFFF;font-size:1.75rem;margin:0 0 1rem;letter-spacing:0.18em;font-weight:500;">ELARA</h3>
-        <p style="color:rgba(255,255,255,0.72);font-size:1.35rem;line-height:1.6;margin:0;">
+        <h3 style="color:#FFFFFF;font-size:1.45rem;margin:0 0 1.2rem;letter-spacing:0.34em;font-weight:800;">ELARA</h3>
+        <p style="color:rgba(255,255,255,0.7);font-size:1.38rem;line-height:1.6;margin:0;max-width:30ch;">
           Tecnología y cuidado facial para tu rutina diaria en Venezuela.
         </p>
       </div>
 
       <div>
-        <h4 style="color:#FFFFFF;font-size:1.15rem;margin:0 0 1.1rem;text-transform:uppercase;letter-spacing:0.12em;">Políticas</h4>
-        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.7rem;font-size:1.35rem;">
-          <li><a href="/pages/politica-de-envios" style="color:rgba(255,255,255,0.8);text-decoration:none;">Política de envíos</a></li>
-          <li><a href="/pages/garantia-y-devoluciones" style="color:rgba(255,255,255,0.8);text-decoration:none;">Política de devoluciones y garantía</a></li>
-          <li><a href="/pages/politica-de-privacidad" style="color:rgba(255,255,255,0.8);text-decoration:none;">Política de privacidad</a></li>
-          <li><a href="/pages/terminos-y-condiciones" style="color:rgba(255,255,255,0.8);text-decoration:none;">Términos y condiciones</a></li>
+        <h4 style="color:#FFFFFF;font-size:1.15rem;margin:0 0 1.2rem;text-transform:uppercase;letter-spacing:0.14em;font-weight:700;">Políticas</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.75rem;font-size:1.35rem;">
+          <li><a href="/pages/politica-de-envios" style="color:rgba(255,255,255,0.78);text-decoration:none;">Política de envíos</a></li>
+          <li><a href="/pages/garantia-y-devoluciones" style="color:rgba(255,255,255,0.78);text-decoration:none;">Política de devoluciones y garantía</a></li>
+          <li><a href="/pages/politica-de-privacidad" style="color:rgba(255,255,255,0.78);text-decoration:none;">Política de privacidad</a></li>
+          <li><a href="/pages/terminos-y-condiciones" style="color:rgba(255,255,255,0.78);text-decoration:none;">Términos y condiciones</a></li>
         </ul>
       </div>
 
       <div>
-        <h4 style="color:#FFFFFF;font-size:1.15rem;margin:0 0 1.1rem;text-transform:uppercase;letter-spacing:0.12em;">Contacto</h4>
-        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.7rem;font-size:1.35rem;color:rgba(255,255,255,0.8);">
+        <h4 style="color:#FFFFFF;font-size:1.15rem;margin:0 0 1.2rem;text-transform:uppercase;letter-spacing:0.14em;font-weight:700;">Contacto</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.75rem;font-size:1.35rem;color:rgba(255,255,255,0.78);">
           {%- if settings.elara_contact_email != blank -%}
             <li><a href="mailto:{{ settings.elara_contact_email }}" style="color:#FFFFFF;text-decoration:none;">{{ settings.elara_contact_email }}</a></li>
           {%- endif -%}
           {%- if wa_phone != blank -%}
             <li><a href="https://wa.me/{{ wa_phone }}" target="_blank" rel="noopener noreferrer" style="color:#FFFFFF;text-decoration:underline;">WhatsApp</a></li>
           {%- endif -%}
-          <li><a href="/pages/contact" style="color:rgba(255,255,255,0.8);text-decoration:none;">Formulario de contacto</a></li>
+          <li><a href="/pages/contact" style="color:rgba(255,255,255,0.78);text-decoration:none;">Formulario de contacto</a></li>
         </ul>
       </div>
     </div>
 
-    <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:1.8rem;font-size:1.22rem;color:rgba(255,255,255,0.58);">
+    <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:1.8rem;font-size:1.22rem;color:rgba(255,255,255,0.55);">
       © {{ 'now' | date: '%Y' }} Elara. Todos los derechos reservados.
     </div>
   </div>
