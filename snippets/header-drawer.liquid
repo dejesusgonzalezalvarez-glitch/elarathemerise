@@ -32,10 +32,8 @@
           <nav class="menu-drawer__navigation">
             {%- assign main_product_url = collections.all.products.first.url | default: routes.all_products_collection_url -%}
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
-              <li><a href="{{ routes.root_url }}" class="menu-drawer__menu-item list-menu__item link link--text focus-inset">Inicio</a></li>
               <li><a href="{{ main_product_url }}" class="menu-drawer__menu-item list-menu__item link link--text focus-inset">Producto</a></li>
               <li><a href="{{ routes.root_url }}#elara-packs" class="menu-drawer__menu-item list-menu__item link link--text focus-inset">Packs</a></li>
-              <li><a href="/pages/contact" class="menu-drawer__menu-item list-menu__item link link--text focus-inset">Contacto</a></li>
             </ul>
           </nav>
           <div class="menu-drawer__utility-links">

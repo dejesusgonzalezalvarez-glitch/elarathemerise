@@ -14,7 +14,7 @@
         "product-intro": {
           "type": "text",
           "settings": {
-            "text": "Masajeador portátil modelo ES-1081 con cabezal curvo, luz LED y cuatro modos (CLEAN, EMS, HOT y EYE) para rostro y cuello.",
+            "text": "Dispositivo cosmético portátil modelo ES-1081 con cabezal curvo metálico, indicador LED y cuatro modos seleccionables para rostro y cuello.",
             "text_style": "body"
           }
         },
@@ -43,25 +43,34 @@
         "shipping-note": {
           "type": "text",
           "settings": {
-            "text": "Envíos nacionales por MRW y Zoom (24 a 72 horas hábiles) · Garantía de 30 días.",
+            "text": "Envíos nacionales en Venezuela · Consulta condiciones de envío y garantía en los apartados inferiores.",
             "text_style": "subtitle"
           }
         },
-        "collapsible-features": {
+        "collapsible-specs": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Características",
+            "heading": "Características técnicas",
             "icon": "none",
-            "content": "<p>Modelo ES-1081 con cabezal curvo metálico ergonómico, cuatro modos seleccionables (CLEAN, EMS, HOT y EYE), niveles regulables de intensidad, terapia de luz LED integrada y batería recargable por USB.</p>",
+            "content": "<p>Modelo ES-1081 con cabezal curvo metálico ergonómico, botón frontal de control, niveles de intensidad seleccionables, banda LED en el cabezal y batería recargable mediante cable USB.</p>",
+            "page": ""
+          }
+        },
+        "collapsible-modes": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Modos de funcionamiento",
+            "icon": "none",
+            "content": "<p>Integra cuatro modos seleccionables desde el botón frontal: CLEAN, EMS, HOT y EYE. Cada modo acompaña distintas etapas de la rutina cosmética diaria junto a tus productos habituales.</p>",
             "page": ""
           }
         },
         "collapsible-usage": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Modo de uso",
+            "heading": "Cómo utilizarlo",
             "icon": "none",
-            "content": "<p>Aplica tu crema o sérum habitual sobre rostro y cuello limpios, selecciona el modo deseado y desliza suavemente hacia arriba durante cinco minutos. Al finalizar, limpia el cabezal con un paño seco.</p>",
+            "content": "<p>Con la piel limpia, aplica tu crema o sérum habitual, enciende el dispositivo, selecciona el modo deseado y desliza el cabezal con suavidad sobre cuello y rostro. Al finalizar, limpia el cabezal con un paño seco.</p>",
             "page": ""
           }
         },
@@ -70,16 +79,25 @@
           "settings": {
             "heading": "Contenido de la caja",
             "icon": "none",
-            "content": "<p>1 masajeador facial y de cuello modelo ES-1081, 1 cable de carga USB y 1 manual de uso.</p>",
+            "content": "<p>1 masajeador facial portátil modelo ES-1081, 1 cable de carga USB y 1 manual de uso.</p>",
             "page": ""
           }
         },
         "collapsible-shipping": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Envíos y devoluciones",
+            "heading": "Información sobre envíos",
             "icon": "none",
-            "content": "<p>Despachamos de lunes a viernes por MRW y Zoom a toda Venezuela en 24 a 72 horas hábiles tras verificar el pago (Pago Móvil o transferencia bancaria). Incluye 30 días de garantía por defectos de fabricación o daños de traslado.</p>",
+            "content": "<p>Realizamos despachos en Venezuela. La transportadora disponible, el costo de envío y el tiempo estimado se confirman según tu ciudad y dirección antes de completar el pedido.</p>",
+            "page": ""
+          }
+        },
+        "collapsible-warranty": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Garantía y devoluciones",
+            "icon": "none",
+            "content": "<p>Consulta nuestra Política de devoluciones y garantía vigente para solicitudes por defectos de fabricación o incidencias durante el traslado.</p>",
             "page": ""
           }
         }
@@ -93,10 +111,12 @@
         "quantity-selector",
         "buy_buttons",
         "shipping-note",
-        "collapsible-features",
+        "collapsible-specs",
+        "collapsible-modes",
         "collapsible-usage",
         "collapsible-box",
-        "collapsible-shipping"
+        "collapsible-shipping",
+        "collapsible-warranty"
       ],
       "settings": {
         "enable_sticky_info": true,

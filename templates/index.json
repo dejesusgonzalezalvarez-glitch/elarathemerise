@@ -65,16 +65,16 @@
           "settings": {
             "heading": "¿Cómo funcionan los envíos en Venezuela?",
             "icon": "none",
-            "row_content": "<p>Realizamos envíos nacionales por MRW y Zoom con entrega estimada de 24 a 72 horas hábiles y número de guía tras confirmar el pago.</p>",
+            "row_content": "<p>Realizamos despachos en Venezuela. La transportadora disponible, el costo y el plazo estimado se confirman según tu ciudad antes de completar la compra.</p>",
             "page": ""
           }
         },
         "collapsible-row-3": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Qué métodos de pago aceptan y qué garantía incluye?",
+            "heading": "¿Qué métodos de pago aceptan y cuál es la garantía?",
             "icon": "none",
-            "row_content": "<p>Aceptamos Pago Móvil y transferencia bancaria. Todos los pedidos cuentan con 30 días de garantía por defectos de fabricación o daños de traslado.</p>",
+            "row_content": "<p>Los medios de pago habilitados se muestran al finalizar la compra. Consulta nuestra Política de devoluciones y garantía vigente para solicitudes por defectos de fabricación o daños de traslado.</p>",
             "page": ""
           }
         }

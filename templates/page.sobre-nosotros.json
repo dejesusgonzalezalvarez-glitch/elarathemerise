@@ -4,18 +4,13 @@
       "type": "elara-about",
       "settings": {
         "eyebrow": "SOBRE ELARA",
-        "heading": "Cuidado facial honesto para mujeres con agendas reales",
-        "story_p1": "Elara nació con una idea simple: cuidarte el rostro y soltar la tensión del día no debería exigir citas semanales costosas ni rutinas imposibles de sostener.",
-        "story_p2": "Seleccionamos herramientas prácticas, duraderas y fáciles de usar en casa, con precios claros en bolívares a tasa BCV, Pago Móvil verificado y atención humana por WhatsApp en toda Venezuela."
+        "heading": "Cuidado facial práctico para tu rutina diaria.",
+        "story_p1": "Elara selecciona dispositivos portátiles de diseño sobrio pensados para integrarse fácilmente en tu rutina cosmética diaria.",
+        "story_p2": "Operamos con información clara en dólares estadounidenses (USD) y atención directa a través de nuestros canales de contacto."
       }
-    },
-    "trust": {
-      "type": "elara-trust-bar",
-      "settings": {}
     }
   },
   "order": [
-    "about",
-    "trust"
+    "about"
   ]
 }

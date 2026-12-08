@@ -1,23 +1,14 @@
-<section class="elara-section elara-section--alt" id="sobre-elara">
+<section class="elara-section" id="sobre-elara">
   <div class="page-width">
-    <div class="elara-about-grid">
-      <div>
-        {%- if section.settings.image != blank -%}
-          {{
-            section.settings.image
-            | image_url: width: 1000
-            | image_tag: loading: 'lazy', alt: section.settings.heading
-          }}
-        {%- else -%}
-          <img
-            src="{{ 'elara-es1081-5.jpg' | asset_url }}"
-            alt="Elara Modelo ES-1081 en presentación oficial"
-            style="object-fit:contain;background:#FFFFFF;border:1px solid var(--elara-border);"
-            loading="lazy"
-            width="1000"
-            height="1000"
-          >
-        {%- endif -%}
+    <div class="elara-showcase-grid">
+      <div class="elara-showcase-media">
+        <img
+          src="{{ 'elara-es1081-5.jpg' | asset_url }}"
+          alt="Elara Modelo ES-1081"
+          loading="lazy"
+          width="1000"
+          height="1000"
+        >
       </div>
 
       <div>
@@ -26,18 +17,9 @@
         <p style="font-size:1.55rem;line-height:1.7;color:var(--elara-muted);margin-bottom:1.6rem;">
           {{ section.settings.story_p1 }}
         </p>
-        <p style="font-size:1.55rem;line-height:1.7;color:var(--elara-muted);margin-bottom:1.6rem;">
+        <p style="font-size:1.55rem;line-height:1.7;color:var(--elara-muted);margin:0;">
           {{ section.settings.story_p2 }}
         </p>
-
-        <div class="elara-guarantee-box">
-          <strong style="display:block;font-size:1.55rem;color:var(--elara-ink);margin-bottom:0.4rem;">
-            Garantía Elara de 30 días
-          </strong>
-          <p style="margin:0;font-size:1.4rem;line-height:1.6;color:var(--elara-muted);">
-            Cada pedido se revisa antes de despacharse. Si tu masajeador llega con alguna falla o defecto de fabricación dentro de los primeros 30 días, nos escribes con tu número de pedido y gestionamos el cambio o solución sin vueltas.
-          </p>
-        </div>
       </div>
     </div>
   </div>
@@ -48,33 +30,28 @@
   "name": "Elara · Sobre la Marca",
   "settings": [
     {
-      "type": "image_picker",
-      "id": "image",
-      "label": "Imagen (opcional)"
-    },
-    {
       "type": "text",
       "id": "eyebrow",
       "label": "Etiqueta superior",
-      "default": "NUESTRA HISTORIA"
+      "default": "SOBRE ELARA"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Título",
-      "default": "Cuidado facial honesto para mujeres con agendas reales"
+      "default": "Cuidado facial práctico para tu rutina diaria."
     },
     {
       "type": "textarea",
       "id": "story_p1",
       "label": "Párrafo 1",
-      "default": "Elara nació con una idea simple: cuidarte el rostro y soltar la tensión del día no debería exigir citas semanales costosas ni rutinas imposibles de sostener."
+      "default": "Elara selecciona dispositivos portátiles de diseño sobrio pensados para integrarse fácilmente en tu rutina cosmética diaria."
     },
     {
       "type": "textarea",
       "id": "story_p2",
       "label": "Párrafo 2",
-      "default": "Seleccionamos herramientas prácticas, duraderas y fáciles de usar en casa, con precios claros en bolívares a tasa BCV, Pago Móvil verificado y atención humana por WhatsApp en toda Venezuela."
+      "default": "Operamos con información clara en dólares estadounidenses (USD) y atención directa a través de nuestros canales de contacto."
     }
   ],
   "presets": [

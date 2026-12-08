@@ -117,12 +117,18 @@
           </div>
         </div>
 
-        <button type="button" class="elara-btn elara-btn--primary elara-btn--full" data-elara-bundle-add>
-          Añadir al carrito
-        </button>
+        {%- if hero_product == blank or hero_product.available -%}
+          <button type="button" class="elara-btn elara-btn--primary elara-btn--full" data-elara-bundle-add>
+            Añadir al carrito
+          </button>
+        {%- else -%}
+          <button type="button" class="elara-btn elara-btn--primary elara-btn--full" disabled>
+            Agotado temporalmente
+          </button>
+        {%- endif -%}
 
         <p style="font-size:1.28rem;color:var(--elara-muted);margin:1.4rem 0 0;text-align:center;">
-          Envíos a toda Venezuela por MRW y Zoom · Garantía de 30 días.
+          Descuentos de pack aplicados automáticamente en el carrito.
         </p>
       </div>
     </div>
