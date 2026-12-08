@@ -20,7 +20,7 @@
   assign p3_compare = base_usd | times: 3.0
   assign p3_unit = p3_total | divided_by: 3.0
 
-  assign prod_title = hero_product.title | default: 'Masajeador Portátil Facial y de Cuello Elara'
+  assign prod_title = hero_product.title | default: 'Masajeador Facial y de Cuello Elara ES-1081'
   assign variant_id = hero_product.selected_or_first_available_variant.id | default: ''
 -%}
 
@@ -39,46 +39,38 @@
       data-variant-id="{{ variant_id }}"
     >
       <div class="elara-bundle-media">
-        {%- if section.settings.image != blank -%}
-          {{
-            section.settings.image
-            | image_url: width: 1200
-            | image_tag: loading: 'lazy', alt: prod_title, class: 'elara-bundle-main-img'
-          }}
-        {%- else -%}
-          <img
-            src="{{ 'elara-prod-white-1.jpg' | asset_url }}"
-            alt="{{ prod_title | escape }}"
-            class="elara-bundle-main-img"
-            data-elara-gallery-main
-            loading="lazy"
-            width="1200"
-            height="1200"
-          >
-        {%- endif -%}
+        <img
+          src="{{ 'elara-es1081-1.jpg' | asset_url }}"
+          alt="{{ prod_title | escape }}"
+          class="elara-bundle-main-img"
+          data-elara-gallery-main
+          loading="lazy"
+          width="1000"
+          height="1000"
+        >
         <div class="elara-bundle-thumbs" role="group" aria-label="Vistas del producto">
-          <button type="button" class="elara-thumb is-active" data-elara-thumb="{{ 'elara-prod-white-1.jpg' | asset_url }}">
-            <img src="{{ 'elara-prod-white-1.jpg' | asset_url }}" alt="Producto fondo blanco" loading="lazy" width="140" height="140">
+          <button type="button" class="elara-thumb is-active" data-elara-thumb="{{ 'elara-es1081-1.jpg' | asset_url }}">
+            <img src="{{ 'elara-es1081-1.jpg' | asset_url }}" alt="Vista principal ES-1081" loading="lazy" width="140" height="140">
           </button>
-          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-tech-anatomy.jpg' | asset_url }}">
-            <img src="{{ 'elara-tech-anatomy.jpg' | asset_url }}" alt="Especificaciones técnicas" loading="lazy" width="140" height="140">
+          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-es1081-2.jpg' | asset_url }}">
+            <img src="{{ 'elara-es1081-2.jpg' | asset_url }}" alt="Luz LED y parte trasera" loading="lazy" width="140" height="140">
           </button>
-          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-tech-zones.jpg' | asset_url }}">
-            <img src="{{ 'elara-tech-zones.jpg' | asset_url }}" alt="Zonas de aplicación" loading="lazy" width="140" height="140">
+          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-es1081-3.jpg' | asset_url }}">
+            <img src="{{ 'elara-es1081-3.jpg' | asset_url }}" alt="Vista frontal" loading="lazy" width="140" height="140">
           </button>
-          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-prod-white-2.jpg' | asset_url }}">
-            <img src="{{ 'elara-prod-white-2.jpg' | asset_url }}" alt="Perfil y cable USB-C" loading="lazy" width="140" height="140">
+          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-es1081-4.jpg' | asset_url }}">
+            <img src="{{ 'elara-es1081-4.jpg' | asset_url }}" alt="Uso en cuello y rostro" loading="lazy" width="140" height="140">
           </button>
-          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-ugc-hand.jpg' | asset_url }}">
-            <img src="{{ 'elara-ugc-hand.jpg' | asset_url }}" alt="Tamaño real en mano" loading="lazy" width="140" height="140">
+          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-es1081-5.jpg' | asset_url }}">
+            <img src="{{ 'elara-es1081-5.jpg' | asset_url }}" alt="Caja oficial ES-1081" loading="lazy" width="140" height="140">
           </button>
-          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-bundle-pack.jpg' | asset_url }}">
-            <img src="{{ 'elara-bundle-pack.jpg' | asset_url }}" alt="Vista combo dúo" loading="lazy" width="140" height="140">
+          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-es1081-duo.jpg' | asset_url }}">
+            <img src="{{ 'elara-es1081-duo.jpg' | asset_url }}" alt="Combo 2 unidades" loading="lazy" width="140" height="140">
           </button>
         </div>
         <div style="margin-top:1.4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;">
           <span class="elara-bcv-pill"><span class="elara-bcv-dot"></span><span data-elara-bcv-display>Tasa BCV en vivo</span></span>
-          <span style="font-size:1.25rem;color:var(--elara-muted);">Incluye cable USB-C + manual en español</span>
+          <span style="font-size:1.25rem;color:var(--elara-muted);">Modelo ES-1081 · 4 modos + Luz LED</span>
         </div>
       </div>
 
@@ -90,15 +82,15 @@
             tabindex="0"
             data-elara-bundle-option
             data-qty="1"
-            data-pack-name="1x Rutina Esencial"
+            data-pack-name="1 Unidad"
             data-total-usd="{{ p1_total | round: 2 }}"
             data-free-shipping="false"
           >
             <div class="elara-bundle-card__left">
               <span class="elara-radio" aria-hidden="true"></span>
               <div>
-                <p class="elara-bundle-card__name">1 Unidad · Rutina Esencial</p>
-                <p class="elara-bundle-card__perks">1 Masajeador Elara + cable USB-C. Envío cobro en destino por MRW/Zoom.</p>
+                <p class="elara-bundle-card__name">1 Unidad</p>
+                <p class="elara-bundle-card__perks">Precio estándar · Envío cobro en destino</p>
               </div>
             </div>
             <div class="elara-bundle-card__prices">
@@ -112,7 +104,7 @@
             tabindex="0"
             data-elara-bundle-option
             data-qty="2"
-            data-pack-name="2x Combo Rutina y Regalo (2da con 30% de descuento)"
+            data-pack-name="Combo 2 Unidades (15% de descuento)"
             data-total-usd="{{ p2_total | round: 2 }}"
             data-free-shipping="true"
           >
@@ -120,9 +112,8 @@
             <div class="elara-bundle-card__left">
               <span class="elara-radio" aria-hidden="true"></span>
               <div>
-                <p class="elara-bundle-card__name">2 Unidades · Pack Rutina &amp; Regalo</p>
-                <p class="elara-bundle-card__perks">Uno para tu mesa de noche y otro para la cartera o regalar. 2ª unidad con 30% de descuento.</p>
-                <span class="elara-bundle-card__gift">+ Envío GRATIS MRW/Zoom + Bolsita de terciopelo de regalo</span>
+                <p class="elara-bundle-card__name">2 Unidades</p>
+                <p class="elara-bundle-card__perks">15% de descuento · Envío GRATIS MRW / Zoom</p>
               </div>
             </div>
             <div class="elara-bundle-card__prices">
@@ -138,17 +129,16 @@
             tabindex="0"
             data-elara-bundle-option
             data-qty="3"
-            data-pack-name="3x Combo Amigas o Familia (25% de descuento)"
+            data-pack-name="Combo 3 Unidades (25% de descuento)"
             data-total-usd="{{ p3_total | round: 2 }}"
             data-free-shipping="true"
           >
-            <span class="elara-bundle-badge">Mejor ahorro</span>
+            <span class="elara-bundle-badge">Mejor precio</span>
             <div class="elara-bundle-card__left">
               <span class="elara-radio" aria-hidden="true"></span>
               <div>
-                <p class="elara-bundle-card__name">3 Unidades · Pack Amigas / Familia</p>
-                <p class="elara-bundle-card__perks">Ideal para compartir pedido con mamá, hermana o amigas. 25% de descuento total.</p>
-                <span class="elara-bundle-card__gift">+ Envío GRATIS MRW/Zoom + 2 Bolsitas de viaje de regalo</span>
+                <p class="elara-bundle-card__name">3 Unidades</p>
+                <p class="elara-bundle-card__perks">25% de descuento · Envío GRATIS MRW / Zoom</p>
               </div>
             </div>
             <div class="elara-bundle-card__prices">
@@ -160,12 +150,12 @@
         </div>
 
         <div class="elara-shipping-callout" data-elara-shipping-callout>
-          ¡Felicitaciones! Este pack incluye envío GRATIS a agencia MRW / Zoom.
+          Envío GRATIS incluido a agencia MRW / Zoom.
         </div>
 
         <div class="elara-actions" style="flex-direction:column;">
           <button type="button" class="elara-btn elara-btn--primary elara-btn--full" data-elara-bundle-add>
-            Añadir pack al carrito (Pagar en tienda)
+            Añadir al carrito
           </button>
           <a
             href="#"
@@ -174,12 +164,12 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            Pedir este pack por WhatsApp (Pago Móvil)
+            Pedir por WhatsApp (Pago Móvil)
           </a>
         </div>
 
         <p style="font-size:1.25rem;color:var(--elara-muted);text-align:center;margin-top:1.2rem;">
-          Despachos de lunes a viernes · Pago Móvil verificado · Guía MRW / Zoom enviada a tu WhatsApp.
+          Despachos de lunes a viernes · Pago Móvil BCV · Guía MRW / Zoom
         </p>
       </div>
     </div>
@@ -188,7 +178,7 @@
 
 {% schema %}
 {
-  "name": "Elara · Oferta y Packs",
+  "name": "Elara · Oferta y Combos",
   "settings": [
     {
       "type": "text",
@@ -200,18 +190,18 @@
       "type": "text",
       "id": "heading",
       "label": "Título",
-      "default": "Elige tu Pack Elara y ahorra más por unidad"
+      "default": "Elige tu Combo Elara"
     },
     {
       "type": "textarea",
       "id": "subheading",
       "label": "Subtítulo",
-      "default": "Los montos se actualizan automáticamente en Bolívares a la tasa oficial del BCV. En packs de 2 o más unidades el envío nacional va por nuestra cuenta."
+      "default": "Precios actualizados automáticamente en Bolívares a tasa oficial BCV."
     },
     {
       "type": "product",
       "id": "product",
-      "label": "Producto principal (si queda vacío usa el primero del catálogo)"
+      "label": "Producto principal"
     },
     {
       "type": "checkbox",
@@ -222,18 +212,13 @@
     {
       "type": "text",
       "id": "unit_price_usd",
-      "label": "Precio base de referencia en USD (respaldo si no hay producto asignado)",
+      "label": "Precio base de referencia en USD",
       "default": "29.90"
-    },
-    {
-      "type": "image_picker",
-      "id": "image",
-      "label": "Imagen del pack (opcional, usa imagen Elara por defecto)"
     }
   ],
   "presets": [
     {
-      "name": "Elara · Oferta y Packs"
+      "name": "Elara · Oferta y Combos"
     }
   ]
 }

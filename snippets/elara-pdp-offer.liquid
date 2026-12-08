@@ -18,14 +18,8 @@
   data-product-title="{{ product.title | escape }}"
   data-variant-id="{{ product.selected_or_first_available_variant.id }}"
 >
-  <ul class="elara-pdp-bullets">
-    <li><span class="elara-dot-bullet" aria-hidden="true"></span> <strong>Prueba 30 días sin riesgo:</strong> si llega con falla o defecto de fábrica, te respondemos.</li>
-    <li><span class="elara-dot-bullet" aria-hidden="true"></span> <strong>Pago Móvil a tasa BCV:</strong> precios actualizados automáticamente en Bolívares.</li>
-    <li><span class="elara-dot-bullet" aria-hidden="true"></span> <strong>Envíos a toda Venezuela:</strong> despacho rápido por MRW y Zoom con número de guía.</li>
-  </ul>
-
-  <div style="display:flex;justify-content:space-between;align-items:center;margin:1.6rem 0 1rem;flex-wrap:wrap;gap:0.6rem;">
-    <strong style="font-size:1.45rem;color:var(--elara-ink);">Elige tu pack y ahorra más</strong>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:1.4rem 0 1rem;flex-wrap:wrap;gap:0.6rem;">
+    <strong style="font-size:1.45rem;color:var(--elara-ink);">Selecciona tu combo</strong>
     <span class="elara-bcv-pill"><span class="elara-bcv-dot"></span><span data-elara-bcv-display>Tasa BCV en vivo</span></span>
   </div>
 
@@ -36,15 +30,15 @@
       tabindex="0"
       data-elara-bundle-option
       data-qty="1"
-      data-pack-name="1x Esencial"
+      data-pack-name="1 Unidad"
       data-total-usd="{{ p1_total | round: 2 }}"
       data-free-shipping="false"
     >
       <div class="elara-bundle-card__left">
         <span class="elara-radio" aria-hidden="true"></span>
         <div>
-          <p class="elara-bundle-card__name">1 Unidad · Rutina Esencial</p>
-          <p class="elara-bundle-card__perks">Ideal para probar tu rutina diaria de 5 minutos.</p>
+          <p class="elara-bundle-card__name">1 Unidad</p>
+          <p class="elara-bundle-card__perks">Precio estándar · Envío cobro en destino</p>
         </div>
       </div>
       <div class="elara-bundle-card__prices">
@@ -58,7 +52,7 @@
       tabindex="0"
       data-elara-bundle-option
       data-qty="2"
-      data-pack-name="2x Combo Rutina y Regalo (2da con 30% de descuento)"
+      data-pack-name="Combo 2 Unidades (15% de descuento)"
       data-total-usd="{{ p2_total | round: 2 }}"
       data-free-shipping="true"
     >
@@ -66,9 +60,8 @@
       <div class="elara-bundle-card__left">
         <span class="elara-radio" aria-hidden="true"></span>
         <div>
-          <p class="elara-bundle-card__name">2 Unidades · Pack Rutina &amp; Regalo</p>
-          <p class="elara-bundle-card__perks">Uno para casa y otro para cartera o regalo · 2ª unidad con 30% de descuento.</p>
-          <span class="elara-bundle-card__gift">+ Envío GRATIS MRW/Zoom + Bolsita de viaje de regalo</span>
+          <p class="elara-bundle-card__name">2 Unidades</p>
+          <p class="elara-bundle-card__perks">15% de descuento · Envío GRATIS MRW / Zoom</p>
         </div>
       </div>
       <div class="elara-bundle-card__prices">
@@ -84,17 +77,16 @@
       tabindex="0"
       data-elara-bundle-option
       data-qty="3"
-      data-pack-name="3x Pack Amigas / Familia (Ahorra 25%)"
+      data-pack-name="Combo 3 Unidades (25% de descuento)"
       data-total-usd="{{ p3_total | round: 2 }}"
       data-free-shipping="true"
     >
-      <span class="elara-bundle-badge">Mejor precio c/u</span>
+      <span class="elara-bundle-badge">Mejor precio</span>
       <div class="elara-bundle-card__left">
         <span class="elara-radio" aria-hidden="true"></span>
         <div>
-          <p class="elara-bundle-card__name">3 Unidades · Pack Amigas / Familia</p>
-          <p class="elara-bundle-card__perks">Comparte el pedido y paga menos por cada unidad (25% de descuento).</p>
-          <span class="elara-bundle-card__gift">+ Envío GRATIS MRW/Zoom + 2 Bolsitas de viaje</span>
+          <p class="elara-bundle-card__name">3 Unidades</p>
+          <p class="elara-bundle-card__perks">25% de descuento · Envío GRATIS MRW / Zoom</p>
         </div>
       </div>
       <div class="elara-bundle-card__prices">
@@ -106,7 +98,7 @@
   </div>
 
   <div class="elara-shipping-callout" data-elara-shipping-callout>
-    ¡Felicitaciones! Este pack incluye envío GRATIS a agencia MRW / Zoom.
+    Envío GRATIS incluido a agencia MRW / Zoom.
   </div>
 
   <a
@@ -117,6 +109,6 @@
     rel="noopener noreferrer"
     style="margin-bottom: 1.2rem;"
   >
-    Pedir este pack por WhatsApp (Pago Móvil)
+    Pedir este combo por WhatsApp (Pago Móvil)
   </a>
 </div>

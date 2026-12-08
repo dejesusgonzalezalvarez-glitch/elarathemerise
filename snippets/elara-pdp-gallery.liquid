@@ -1,19 +1,17 @@
 {%- liquid
-  assign img_1 = 'elara-prod-white-1.jpg' | asset_url
-  assign img_2 = 'elara-tech-anatomy.jpg' | asset_url
-  assign img_3 = 'elara-tech-zones.jpg' | asset_url
-  assign img_4 = 'elara-routine-morning.jpg' | asset_url
-  assign img_5 = 'elara-ugc-hand.jpg' | asset_url
-  assign img_6 = 'elara-prod-white-2.jpg' | asset_url
-  assign img_7 = 'elara-ugc-bag.jpg' | asset_url
-  assign img_8 = 'elara-bundle-pack.jpg' | asset_url
+  assign img_1 = 'elara-es1081-1.jpg' | asset_url
+  assign img_2 = 'elara-es1081-2.jpg' | asset_url
+  assign img_3 = 'elara-es1081-3.jpg' | asset_url
+  assign img_4 = 'elara-es1081-4.jpg' | asset_url
+  assign img_5 = 'elara-es1081-5.jpg' | asset_url
+  assign img_6 = 'elara-es1081-duo.jpg' | asset_url
 -%}
 
 <div class="elara-pdp-gallery" data-elara-pdp-gallery>
   <div class="elara-pdp-gallery__stage">
     <img
       src="{{ img_1 }}"
-      alt="{{ product.title | escape }} — Vista principal fondo blanco"
+      alt="Masajeador Facial y de Cuello Elara ES-1081"
       class="elara-pdp-gallery__main"
       data-elara-pdp-main
       loading="eager"
@@ -22,85 +20,31 @@
     >
     <button type="button" class="elara-pdp-gallery__nav elara-pdp-gallery__nav--prev" data-elara-pdp-prev aria-label="Imagen anterior">‹</button>
     <button type="button" class="elara-pdp-gallery__nav elara-pdp-gallery__nav--next" data-elara-pdp-next aria-label="Imagen siguiente">›</button>
-    <span class="elara-pdp-gallery__counter" data-elara-pdp-counter>1 / 8</span>
+    <span class="elara-pdp-gallery__counter" data-elara-pdp-counter>1 / 6</span>
   </div>
 
   <p class="elara-pdp-gallery__caption" data-elara-pdp-caption>
-    Masajeador facial portátil Elara — Diseño ergonómico en blanco perla y dorado champán
+    Masajeador Facial y de Cuello Elara ES-1081 — 4 modos (CLEAN, EMS, HOT, EYE) y luz LED
   </p>
 
-  <div class="elara-pdp-gallery__thumbs" role="group" aria-label="Galería completa del producto">
-    <button
-      type="button"
-      class="elara-pdp-thumb is-active"
-      data-elara-pdp-thumb
-      data-src="{{ img_1 }}"
-      data-caption="Masajeador facial portátil Elara — Diseño ergonómico en blanco perla y dorado champán"
-    >
-      <img src="{{ img_1 }}" alt="Vista producto fondo blanco" loading="eager" width="140" height="140">
+  <div class="elara-pdp-gallery__thumbs" style="grid-template-columns:repeat(6,1fr);" role="group" aria-label="Galería del producto">
+    <button type="button" class="elara-pdp-thumb is-active" data-elara-pdp-thumb data-src="{{ img_1 }}" data-caption="Masajeador Facial y de Cuello Elara ES-1081 — 4 modos (CLEAN, EMS, HOT, EYE) y luz LED">
+      <img src="{{ img_1 }}" alt="Vista principal ES-1081" loading="eager" width="140" height="140">
     </button>
-    <button
-      type="button"
-      class="elara-pdp-thumb"
-      data-elara-pdp-thumb
-      data-src="{{ img_2 }}"
-      data-caption="Especificaciones técnicas: cabezal curvo ergonómico, control de modos y carga USB-C"
-    >
-      <img src="{{ img_2 }}" alt="Diagrama técnico del dispositivo" loading="lazy" width="140" height="140">
+    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb data-src="{{ img_2 }}" data-caption="Terapia de luz LED y diseño ergonómico trasero antideslizante">
+      <img src="{{ img_2 }}" alt="Luz LED y vista trasera" loading="lazy" width="140" height="140">
     </button>
-    <button
-      type="button"
-      class="elara-pdp-thumb"
-      data-elara-pdp-thumb
-      data-src="{{ img_3 }}"
-      data-caption="Protocolo diario de 5 minutos: cuello, línea de mandíbula y pómulos"
-    >
-      <img src="{{ img_3 }}" alt="Zonas de aplicación" loading="lazy" width="140" height="140">
+    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb data-src="{{ img_3 }}" data-caption="Cabezal curvo metálico de precisión con control táctil frontal">
+      <img src="{{ img_3 }}" alt="Vista frontal ES-1081" loading="lazy" width="140" height="140">
     </button>
-    <button
-      type="button"
-      class="elara-pdp-thumb"
-      data-elara-pdp-thumb
-      data-src="{{ img_4 }}"
-      data-caption="Uso real con luz natural junto a tu crema o sérum diario"
-    >
-      <img src="{{ img_4 }}" alt="Uso diario rostro y cuello" loading="lazy" width="140" height="140">
+    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb data-src="{{ img_4 }}" data-caption="Aplicación ascendente en cuello, línea de mandíbula y pómulos">
+      <img src="{{ img_4 }}" alt="Uso en cuello y rostro" loading="lazy" width="140" height="140">
     </button>
-    <button
-      type="button"
-      class="elara-pdp-thumb"
-      data-elara-pdp-thumb
-      data-src="{{ img_5 }}"
-      data-caption="Escala real en mano: ligero, cómodo y fácil de controlar"
-    >
-      <img src="{{ img_5 }}" alt="Escala real en mano" loading="lazy" width="140" height="140">
+    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb data-src="{{ img_5 }}" data-caption="Presentación oficial en caja sellada modelo ES-1081">
+      <img src="{{ img_5 }}" alt="Producto en caja ES-1081" loading="lazy" width="140" height="140">
     </button>
-    <button
-      type="button"
-      class="elara-pdp-thumb"
-      data-elara-pdp-thumb
-      data-src="{{ img_6 }}"
-      data-caption="Perfil ergonómico con cable USB-C incluido en la caja"
-    >
-      <img src="{{ img_6 }}" alt="Perfil lateral y cable USB-C" loading="lazy" width="140" height="140">
-    </button>
-    <button
-      type="button"
-      class="elara-pdp-thumb"
-      data-elara-pdp-thumb
-      data-src="{{ img_7 }}"
-      data-caption="Portátil para tu cartera, oficina o viajes de fin de semana"
-    >
-      <img src="{{ img_7 }}" alt="Portátil en cartera" loading="lazy" width="140" height="140">
-    </button>
-    <button
-      type="button"
-      class="elara-pdp-thumb"
-      data-elara-pdp-thumb
-      data-src="{{ img_8 }}"
-      data-caption="Combo 2x Elara: incluye bolsita de terciopelo y envío gratis en Venezuela"
-    >
-      <img src="{{ img_8 }}" alt="Combo 2x Elara" loading="lazy" width="140" height="140">
+    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb data-src="{{ img_6 }}" data-caption="Combo 2 Unidades — 15% de descuento y envío gratis a toda Venezuela">
+      <img src="{{ img_6 }}" alt="Combo 2 unidades ES-1081" loading="lazy" width="140" height="140">
     </button>
   </div>
 </div>

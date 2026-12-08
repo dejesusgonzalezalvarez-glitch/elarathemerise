@@ -12,7 +12,7 @@
           {%- if section.settings.image != blank -%}
             {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', alt: section.settings.heading }}
           {%- else -%}
-            <img src="{{ 'elara-hero.jpg' | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="eager" style="object-position: 30% center;" width="1600" height="900">
+            <img src="{{ 'elara-es1081-1.jpg' | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="eager" style="object-fit:contain;background:#FFFFFF;" width="1000" height="1000">
           {%- endif -%}
         </div>
         <div class="elara-hero__content">
@@ -42,7 +42,7 @@
           {%- if section.settings.image_2 != blank -%}
             {{ section.settings.image_2 | image_url: width: 1600 | image_tag: loading: 'lazy', alt: 'Packs Elara con envío gratis' }}
           {%- else -%}
-            <img src="{{ 'elara-bundle-pack.jpg' | asset_url }}" alt="Packs Elara con envío gratis" loading="lazy" style="object-position: center center;" width="1600" height="1200">
+            <img src="{{ 'elara-es1081-duo.jpg' | asset_url }}" alt="Combos Elara ES-1081 con envío gratis" loading="lazy" style="object-fit:contain;background:#FFFFFF;" width="1000" height="1000">
           {%- endif -%}
         </div>
         <div class="elara-hero__content">
@@ -50,8 +50,8 @@
           <h2 class="elara-hero__title">Lleva 2 y ahorra 30% en la segunda unidad + Envío GRATIS</h2>
           <p class="elara-hero__subtitle">Uno para tu mesa de noche y otro para la cartera o para regalar. Incluye bolsita de viaje de terciopelo y despacho gratis por MRW o Zoom.</p>
           <ul class="elara-hero__bullets">
-            <li><span class="elara-dot-bullet" aria-hidden="true"></span> Combo 2x: 15% de descuento total + Envío GRATIS + Bolsita de viaje</li>
-            <li><span class="elara-dot-bullet" aria-hidden="true"></span> Combo 3x: 25% de descuento total + Envío GRATIS + 2 Bolsitas de viaje</li>
+            <li><span class="elara-dot-bullet" aria-hidden="true"></span> Combo 2x: 15% de descuento total + Envío GRATIS</li>
+            <li><span class="elara-dot-bullet" aria-hidden="true"></span> Combo 3x: 25% de descuento total + Envío GRATIS</li>
             <li><span class="elara-dot-bullet" aria-hidden="true"></span> Montos actualizados en Bolívares a tasa oficial BCV</li>
           </ul>
           <div class="elara-actions">
@@ -69,7 +69,7 @@
           {%- if section.settings.image_3 != blank -%}
             {{ section.settings.image_3 | image_url: width: 1600 | image_tag: loading: 'lazy', alt: 'Rutina facial Elara en 5 minutos' }}
           {%- else -%}
-            <img src="{{ 'elara-routine-morning.jpg' | asset_url }}" alt="Rutina facial Elara en 5 minutos" loading="lazy" style="object-position: center 22%;" width="1200" height="1600">
+            <img src="{{ 'elara-es1081-4.jpg' | asset_url }}" alt="Uso en cuello y rostro Elara ES-1081" loading="lazy" style="object-fit:contain;background:#FFFFFF;" width="1000" height="1000">
           {%- endif -%}
         </div>
         <div class="elara-hero__content">
