@@ -179,7 +179,7 @@
     "elara_whatsapp_default_msg": "Hola Elara, quiero consultar disponibilidad y envío a mi ciudad.",
     "elara_bcv_enabled": true,
     "elara_bcv_fallback_rate": "52.00",
-    "elara_bcv_show_usd_ref": false,
+    "elara_bcv_show_usd_ref": true,
     "elara_contact_email": "hola@elaravzla.com",
     "elara_support_hours": "Lunes a sábado · 8:00 a.m. a 7:00 p.m. (hora Venezuela)",
     "elara_pago_movil_bank": "Banco Mercantil / Banesco (se confirma al hacer el pedido)",

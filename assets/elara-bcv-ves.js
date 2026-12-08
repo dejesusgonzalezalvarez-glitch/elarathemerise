@@ -10,18 +10,39 @@
   var fallbackRate = parseFloat(cfg.bcvFallbackRate) || 52.0;
   var currentRate = fallbackRate;
 
+  function formatUsd(amountUsd) {
+    try {
+      return '$' + Math.round(Number(amountUsd)).toLocaleString('es-VE', { maximumFractionDigits: 0 });
+    } catch (e) {
+      return '$' + Math.round(Number(amountUsd));
+    }
+  }
+
   function formatBs(amountBs) {
     try {
-      return (
-        'Bs. ' +
-        Number(amountBs).toLocaleString('es-VE', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        })
-      );
+      return 'Bs. ' + Math.round(Number(amountBs)).toLocaleString('es-VE', { maximumFractionDigits: 0 });
     } catch (e) {
-      return 'Bs. ' + Number(amountBs).toFixed(2);
+      return 'Bs. ' + Math.round(Number(amountBs));
     }
+  }
+
+  function formatDualPrice(usd, rate) {
+    return formatUsd(usd) + ' · ' + formatBs(usd * rate);
+  }
+
+  function parseShopifyNumber(txt) {
+    var clean = String(txt || '').replace(/[^\d.,]/g, '');
+    if (!clean) return NaN;
+    if (/,\d{2}$/.test(clean)) {
+      // Spanish decimal comma (e.g. 29,90 or 1.299,50)
+      clean = clean.replace(/\./g, '').replace(',', '.');
+    } else if (/\.\d{2}$/.test(clean)) {
+      // US decimal dot (e.g. 29.90 or 1,299.50)
+      clean = clean.replace(/,/g, '');
+    } else {
+      clean = clean.replace(/[.,]/g, '');
+    }
+    return parseFloat(clean);
   }
 
   function renderAllPrices(rate) {
@@ -41,14 +62,11 @@
       if (isNaN(usd)) return;
       var prefix = el.getAttribute('data-elara-prefix') || '';
       var suffix = el.getAttribute('data-elara-suffix') || '';
-      var bsText = formatBs(usd * rate);
-      var out = cfg.showUsdRef
-        ? prefix + bsText + ' (Ref. $' + usd.toFixed(2) + ')' + suffix
-        : prefix + bsText + suffix;
+      var out = prefix + formatDualPrice(usd, rate) + suffix;
       if (el.textContent !== out) el.textContent = out;
     });
 
-    // 2. Native Shopify price elements (only converts if store currency is USD / $)
+    // 2. Native Shopify price elements (handles both dot and comma decimals)
     if (cfg.shopCurrency && cfg.shopCurrency.toUpperCase() === 'VES') return;
 
     document
@@ -61,17 +79,14 @@
         if (!raw) {
           var txt = (el.textContent || '').trim();
           if (!txt || /Bs\./i.test(txt) || /VES/i.test(txt)) return;
-          var match = txt.replace(/,/g, '').match(/(\d+(?:\.\d+)?)/);
-          if (!match) return;
-          raw = match[1];
+          var parsed = parseShopifyNumber(txt);
+          if (isNaN(parsed) || parsed <= 0) return;
+          raw = String(parsed);
           el.setAttribute('data-elara-orig-usd', raw);
         }
         var usdVal = parseFloat(raw);
         if (isNaN(usdVal) || usdVal <= 0) return;
-        var bsFormatted = formatBs(usdVal * rate);
-        var nextOut = cfg.showUsdRef
-          ? bsFormatted + ' ($' + usdVal.toFixed(2) + ')'
-          : bsFormatted;
+        var nextOut = formatDualPrice(usdVal, rate);
         if (el.textContent !== nextOut) el.textContent = nextOut;
       });
   }
@@ -160,7 +175,7 @@
         }
 
         if (waBtn) {
-          var totalBs = formatBs(totalUsd * currentRate);
+          var totalDual = formatDualPrice(totalUsd, currentRate);
           var msg =
             'Hola Elara, quiero pedir: ' +
             productTitle +
@@ -168,8 +183,8 @@
             packName +
             ' (' +
             qty +
-            ' unid.). Total aproximado hoy: ' +
-            totalBs +
+            ' unid.). Total hoy: ' +
+            totalDual +
             '. Mi ciudad / agencia MRW o Zoom es: ';
           waBtn.setAttribute('href', buildWhatsAppUrl(msg));
         }

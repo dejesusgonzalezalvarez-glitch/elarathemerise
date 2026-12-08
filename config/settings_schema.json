@@ -1499,8 +1499,8 @@
       {
         "type": "checkbox",
         "id": "elara_bcv_show_usd_ref",
-        "label": "Mostrar referencia pequeña en USD junto al monto en Bs.",
-        "default": false
+        "label": "Mostrar referencia en USD junto al monto en Bs. (sin decimales)",
+        "default": true
       },
       {
         "type": "header",
