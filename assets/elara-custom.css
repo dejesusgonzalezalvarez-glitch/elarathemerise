@@ -6,6 +6,16 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Clean Sans-Serif Announcement Bar */
+.announcement-bar__message,
+.announcement-bar__message span {
+  font-family: var(--font-body-family) !important;
+  font-size: 1.2rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+}
+
 :root {
   --elara-bg: #FAF8F5;
   --elara-surface: #F1ECE6;

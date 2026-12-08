@@ -29,7 +29,8 @@
     window.ELARA_BCV_RATE = rate;
 
     document.querySelectorAll('[data-elara-bcv-display]').forEach(function (el) {
-      el.textContent = 'Tasa BCV: Bs. ' + rate.toFixed(2);
+      var nextTxt = 'Tasa BCV: Bs. ' + rate.toFixed(2);
+      if (el.textContent !== nextTxt) el.textContent = nextTxt;
     });
 
     if (!cfg.bcvEnabled) return;
@@ -41,11 +42,10 @@
       var prefix = el.getAttribute('data-elara-prefix') || '';
       var suffix = el.getAttribute('data-elara-suffix') || '';
       var bsText = formatBs(usd * rate);
-      if (cfg.showUsdRef) {
-        el.textContent = prefix + bsText + ' (Ref. $' + usd.toFixed(2) + ')' + suffix;
-      } else {
-        el.textContent = prefix + bsText + suffix;
-      }
+      var out = cfg.showUsdRef
+        ? prefix + bsText + ' (Ref. $' + usd.toFixed(2) + ')' + suffix
+        : prefix + bsText + suffix;
+      if (el.textContent !== out) el.textContent = out;
     });
 
     // 2. Native Shopify price elements (only converts if store currency is USD / $)
@@ -69,9 +69,10 @@
         var usdVal = parseFloat(raw);
         if (isNaN(usdVal) || usdVal <= 0) return;
         var bsFormatted = formatBs(usdVal * rate);
-        el.textContent = cfg.showUsdRef
+        var nextOut = cfg.showUsdRef
           ? bsFormatted + ' ($' + usdVal.toFixed(2) + ')'
           : bsFormatted;
+        if (el.textContent !== nextOut) el.textContent = nextOut;
       });
   }
 
@@ -373,10 +374,19 @@
     initCookies();
     initCarouselAndGallery();
 
-    // Re-apply Bs. conversion if cart drawer or variant price updates dynamically
-    var observer = new MutationObserver(function () {
-      if (cfg.bcvEnabled) renderAllPrices(currentRate);
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
+    // Re-apply Bs. conversion only on cart/variant updates with safe debounce (zero CPU loop)
+    var debounceTimer = null;
+    var cartDrawer = document.querySelector('cart-drawer');
+    if (cartDrawer && cfg.bcvEnabled) {
+      var observer = new MutationObserver(function () {
+        if (debounceTimer) clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(function () {
+          observer.disconnect();
+          renderAllPrices(currentRate);
+          observer.observe(cartDrawer, { childList: true, subtree: true });
+        }, 200);
+      });
+      observer.observe(cartDrawer, { childList: true, subtree: true });
+    }
   });
 })();
