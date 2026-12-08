@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ELARA — Minimalist USD Packs, Gallery & Mobile Sticky ATC (Zero External Calls)
+   ELARA — Fluid UX: Instant Pack Sync, No-Reload Cart Drawer, Smart Sticky ATC
    ========================================================================== */
 (function () {
   'use strict';
@@ -10,35 +10,81 @@
     return '$' + Math.round(num).toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' USD';
   }
 
+  function formatUsdShort(amountUsd) {
+    var num = Number(amountUsd);
+    if (isNaN(num)) return '';
+    return '$' + Math.round(num).toLocaleString('en-US', { maximumFractionDigits: 0 });
+  }
+
+  function showToast(message) {
+    var toast = document.getElementById('ElaraToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'ElaraToast';
+      toast.className = 'elara-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () {
+      toast.classList.remove('is-visible');
+    }, 2800);
+  }
+
+  function openCartDrawerFromResponse(responseData) {
+    var cartDrawer = document.querySelector('cart-drawer');
+    if (cartDrawer && typeof cartDrawer.renderContents === 'function' && responseData && responseData.sections) {
+      cartDrawer.classList.remove('is-empty');
+      cartDrawer.renderContents(responseData);
+      setTimeout(enforceIntegerPrices, 120);
+      return true;
+    }
+    return false;
+  }
+
   function initBundles() {
     document.querySelectorAll('[data-elara-bundle-widget]').forEach(function (widget) {
       var cards = widget.querySelectorAll('[data-elara-bundle-option]');
       var addBtn = widget.querySelector('[data-elara-bundle-add]');
+      var feedback = widget.querySelector('[data-elara-feedback]');
       var variantId = widget.getAttribute('data-variant-id') || '';
 
       function getSelected() {
         return widget.querySelector('[data-elara-bundle-option].is-selected') || cards[0];
       }
 
+      function setFeedback(text, type) {
+        if (!feedback) return;
+        feedback.textContent = text || '';
+        feedback.className = 'elara-feedback' + (type ? ' elara-feedback--' + type : '');
+      }
+
       function syncSelection(card) {
         cards.forEach(function (c) {
           c.classList.remove('is-selected');
-          c.setAttribute('aria-pressed', 'false');
+          c.setAttribute('aria-checked', 'false');
         });
         card.classList.add('is-selected');
-        card.setAttribute('aria-pressed', 'true');
+        card.setAttribute('aria-checked', 'true');
 
         var qty = parseInt(card.getAttribute('data-qty') || '1', 10);
         var packName = card.getAttribute('data-pack-name') || '1 Unidad';
         var totalUsd = parseFloat(card.getAttribute('data-total-usd') || '0');
 
-        // Sync native Shopify product quantity input on PDP
+        // Sync native Shopify product quantity & main PDP price display
         var pdpContainer = widget.closest('.product__info-container');
         if (pdpContainer) {
           var qtyInput = pdpContainer.querySelector('input[name="quantity"]');
           if (qtyInput) {
             qtyInput.value = String(qty);
             qtyInput.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          var mainPrice = pdpContainer.querySelector('.price .price-item--regular');
+          if (mainPrice && !isNaN(totalUsd) && totalUsd > 0) {
+            mainPrice.textContent = formatUsdShort(totalUsd);
           }
         }
 
@@ -75,6 +121,7 @@
           var origText = addBtn.textContent;
           addBtn.disabled = true;
           addBtn.textContent = 'Añadiendo...';
+          setFeedback('', '');
 
           fetch(
             (window.routes && window.routes.cart_add_url ? window.routes.cart_add_url : '/cart/add') +
@@ -90,15 +137,27 @@
                     properties: { Pack: packName },
                   },
                 ],
+                sections: 'cart-drawer,cart-icon-bubble',
+                sections_url: window.location.pathname,
               }),
             }
           )
             .then(function (res) {
-              if (!res.ok) throw new Error('cart_error');
-              window.location.href = (window.routes && window.routes.cart_url) || '/cart';
+              return res.json().then(function (data) {
+                if (!res.ok) throw new Error(data.description || 'No pudimos añadir el producto.');
+                return data;
+              });
             })
-            .catch(function () {
-              window.location.href = '/collections/all';
+            .then(function (data) {
+              showToast('Añadido al carrito · ' + packName);
+              var opened = openCartDrawerFromResponse(data);
+              if (!opened) {
+                setFeedback('Producto añadido al carrito.', 'ok');
+                window.location.href = (window.routes && window.routes.cart_url) || '/cart';
+              }
+            })
+            .catch(function (err) {
+              setFeedback(err && err.message ? err.message : 'No pudimos añadir el producto. Intenta nuevamente.', 'error');
             })
             .finally(function () {
               addBtn.disabled = false;
@@ -111,18 +170,39 @@
       if (initial) syncSelection(initial);
     });
 
-    // Mobile Sticky ATC reparented directly to document.body for reliable position:fixed
+    // Smart Mobile Sticky ATC: reparent to body and show ONLY when primary Buy button scrolls out of view
     var stickyBar = document.querySelector('.elara-sticky-atc');
     var stickyBtn = document.querySelector('[data-elara-sticky-submit]');
+    var nativeSubmit = document.querySelector('product-form button[type="submit"]');
     if (stickyBar && stickyBtn) {
       if (stickyBar.parentNode !== document.body) {
         document.body.appendChild(stickyBar);
       }
       document.body.classList.add('elara-has-sticky-atc');
+
+      if (nativeSubmit && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(
+          function (entries) {
+            var isVisible = entries[0] && entries[0].isIntersecting;
+            stickyBar.classList.toggle('is-visible', !isVisible);
+          },
+          { threshold: 0.1 }
+        );
+        io.observe(nativeSubmit);
+      } else {
+        stickyBar.classList.add('is-visible');
+      }
+
       stickyBtn.addEventListener('click', function () {
-        var nativeSubmit = document.querySelector('product-form button[type="submit"]');
         if (nativeSubmit && !nativeSubmit.disabled) {
+          var orig = stickyBtn.textContent;
+          stickyBtn.disabled = true;
+          stickyBtn.textContent = 'Añadiendo...';
           nativeSubmit.click();
+          setTimeout(function () {
+            stickyBtn.disabled = false;
+            stickyBtn.textContent = orig;
+          }, 1200);
         } else {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -144,7 +224,9 @@
       function setActiveThumb(n) {
         idx = n;
         thumbs.forEach(function (t, i) {
-          t.classList.toggle('is-active', i === idx);
+          var active = i === idx;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-current', active ? 'true' : 'false');
         });
       }
 
@@ -167,39 +249,45 @@
       if (next) next.addEventListener('click', function () { scrollToSlide(idx + 1); });
 
       var scrollTimer = null;
-      track.addEventListener('scroll', function () {
-        if (scrollTimer) clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(function () {
-          var scrollLeft = track.scrollLeft;
-          var closest = 0;
-          var minDist = Infinity;
-          slides.forEach(function (s, i) {
-            var d = Math.abs(s.offsetLeft - scrollLeft);
-            if (d < minDist) {
-              minDist = d;
-              closest = i;
-            }
-          });
-          setActiveThumb(closest);
-        }, 80);
-      }, { passive: true });
+      track.addEventListener(
+        'scroll',
+        function () {
+          if (scrollTimer) clearTimeout(scrollTimer);
+          scrollTimer = setTimeout(function () {
+            var scrollLeft = track.scrollLeft;
+            var closest = 0;
+            var minDist = Infinity;
+            slides.forEach(function (s, i) {
+              var d = Math.abs(s.offsetLeft - scrollLeft);
+              if (d < minDist) {
+                minDist = d;
+                closest = i;
+              }
+            });
+            setActiveThumb(closest);
+          }, 80);
+        },
+        { passive: true }
+      );
     });
   }
 
   function roundMoneyTextToInteger(text) {
     if (!text) return text;
-    // Matches amounts with decimals in Spanish (1.234,56) or US (1,234.56) format, USD or Bs.
-    return String(text).replace(/(\d[\d.,]*?)([.,])(\d{2})(?=\s*(?:USD|VES|Bs\.?|\$|€)?(?:\s|$|[·)]))/g, function (_, intPart, sep, decPart) {
-      var normalized = intPart.replace(/[.,]/g, '') + '.' + decPart;
-      var rounded = Math.round(parseFloat(normalized));
-      if (isNaN(rounded)) return intPart;
-      var locale = sep === ',' ? 'es-VE' : 'en-US';
-      try {
-        return rounded.toLocaleString(locale, { maximumFractionDigits: 0 });
-      } catch (e) {
-        return String(rounded);
+    return String(text).replace(
+      /(\d[\d.,]*?)([.,])(\d{2})(?=\s*(?:USD|VES|Bs\.?|\$|€)?(?:\s|$|[·)]))/g,
+      function (_, intPart, sep, decPart) {
+        var normalized = intPart.replace(/[.,]/g, '') + '.' + decPart;
+        var rounded = Math.round(parseFloat(normalized));
+        if (isNaN(rounded)) return intPart;
+        var locale = sep === ',' ? 'es-VE' : 'en-US';
+        try {
+          return rounded.toLocaleString(locale, { maximumFractionDigits: 0 });
+        } catch (e) {
+          return String(rounded);
+        }
       }
-    });
+    );
   }
 
   function enforceIntegerPrices() {

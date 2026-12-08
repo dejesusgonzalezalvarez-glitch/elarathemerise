@@ -49,10 +49,11 @@
       </div>
 
       <div>
-        <div class="elara-bundle-cards">
+        <div class="elara-bundle-cards" role="radiogroup" aria-label="Seleccionar pack de unidades">
           <div
             class="elara-bundle-card"
-            role="button"
+            role="radio"
+            aria-checked="false"
             tabindex="0"
             data-elara-bundle-option
             data-qty="1"
@@ -72,7 +73,8 @@
 
           <div
             class="elara-bundle-card is-selected"
-            role="button"
+            role="radio"
+            aria-checked="true"
             tabindex="0"
             data-elara-bundle-option
             data-qty="2"
@@ -95,7 +97,8 @@
 
           <div
             class="elara-bundle-card"
-            role="button"
+            role="radio"
+            aria-checked="false"
             tabindex="0"
             data-elara-bundle-option
             data-qty="3"
@@ -125,6 +128,8 @@
             Agotado temporalmente
           </button>
         {%- endif -%}
+
+        <div class="elara-feedback" data-elara-feedback role="alert" aria-live="polite"></div>
 
         <p style="font-size:1.28rem;color:var(--elara-muted);margin:1.4rem 0 0;text-align:center;">
           Descuentos de pack aplicados automáticamente en el carrito.

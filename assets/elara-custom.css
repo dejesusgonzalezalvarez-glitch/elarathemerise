@@ -17,10 +17,125 @@ body {
   --elara-bg: #FFFFFF;
   --elara-surface: #F7F7F6;
   --elara-ink: #1A1A1A;
-  --elara-muted: #66635E;
+  --elara-muted: #5C5954;
   --elara-accent: #8C7A6B;
-  --elara-border: rgba(26, 26, 26, 0.1);
+  --elara-border: rgba(26, 26, 26, 0.11);
   --elara-radius: 6px;
+  --elara-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --elara-t-fast: 160ms;
+  --elara-t-med: 240ms;
+}
+
+/* Accessible keyboard focus across all interactive elements */
+.elara-btn:focus-visible,
+.elara-bundle-card:focus-visible,
+.elara-pdp-thumb:focus-visible,
+.elara-pdp-gallery__nav:focus-visible,
+.elara-sticky-atc__btn:focus-visible,
+.header__menu-item:focus-visible {
+  outline: 2px solid var(--elara-ink);
+  outline-offset: 3px;
+}
+
+/* Smooth compact header without layout jumps */
+.section-header {
+  transition: box-shadow var(--elara-t-med) var(--elara-ease);
+}
+
+.shopify-section-header-sticky .header-wrapper {
+  box-shadow: 0 2px 14px rgba(26, 26, 26, 0.06);
+}
+
+/* Hide redundant standalone quantity selector when pack selector is active on PDP */
+.product__info-container:has(.elara-pdp-offer) .product-form__quantity {
+  display: none;
+}
+
+/* Cart Drawer cohesive ELARA styling */
+.cart-drawer .drawer__inner {
+  background: #FFFFFF;
+  border-left: 1px solid var(--elara-border);
+}
+
+.cart-drawer .cart__checkout-button {
+  background: var(--elara-ink);
+  color: #FFFFFF;
+  border-radius: var(--elara-radius);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  transition: background-color var(--elara-t-fast) var(--elara-ease), transform var(--elara-t-fast) var(--elara-ease);
+}
+
+.cart-drawer .cart__checkout-button:hover {
+  background: #333333;
+}
+
+.cart-drawer .totals__total-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* Accordions subtle transition */
+.accordion details summary {
+  transition: color var(--elara-t-fast) var(--elara-ease);
+}
+
+.accordion details[open] .accordion__content {
+  animation: elaraReveal var(--elara-t-med) var(--elara-ease);
+}
+
+@keyframes elaraReveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Inline feedback & toast notification */
+.elara-feedback {
+  font-size: 1.3rem;
+  margin: 0.9rem 0 0;
+  min-height: 1.8rem;
+  line-height: 1.45;
+}
+
+.elara-feedback--error {
+  color: #9B1C1C;
+  background: #FEF2F2;
+  border: 1px solid rgba(155, 28, 28, 0.2);
+  padding: 0.9rem 1.2rem;
+  border-radius: var(--elara-radius);
+}
+
+.elara-feedback--ok {
+  color: #165B33;
+  background: #F0FAF4;
+  border: 1px solid rgba(22, 91, 51, 0.2);
+  padding: 0.9rem 1.2rem;
+  border-radius: var(--elara-radius);
+}
+
+.elara-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 120;
+  background: var(--elara-ink);
+  color: #FFFFFF;
+  padding: 1.2rem 1.8rem;
+  border-radius: var(--elara-radius);
+  font-size: 1.35rem;
+  font-weight: 500;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity var(--elara-t-med) var(--elara-ease), transform var(--elara-t-med) var(--elara-ease);
+}
+
+.elara-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 body,
@@ -99,6 +214,7 @@ main,
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.7rem;
   padding: 1.45rem 3rem;
   border-radius: var(--elara-radius);
   font-family: var(--font-body-family);
@@ -109,7 +225,20 @@ main,
   text-decoration: none;
   cursor: pointer;
   border: 1px solid var(--elara-ink);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--elara-t-fast) var(--elara-ease), color var(--elara-t-fast) var(--elara-ease), transform var(--elara-t-fast) var(--elara-ease), opacity var(--elara-t-fast) var(--elara-ease);
+}
+
+.elara-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.elara-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.elara-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .elara-btn--primary {
@@ -642,6 +771,16 @@ main,
     align-items: center;
     justify-content: space-between;
     gap: 1.2rem;
+    transform: translateY(105%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform var(--elara-t-med) var(--elara-ease), opacity var(--elara-t-med) var(--elara-ease);
+  }
+
+  .elara-sticky-atc.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
 
   .elara-sticky-atc__info {
@@ -690,5 +829,19 @@ main,
 
   .elara-wa-float {
     padding: 1.1rem;
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

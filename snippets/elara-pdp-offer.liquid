@@ -22,10 +22,11 @@
     data-product-title="{{ product.title | escape }}"
     data-variant-id="{{ product.selected_or_first_available_variant.id }}"
   >
-    <div class="elara-bundle-cards">
+    <div class="elara-bundle-cards" role="radiogroup" aria-label="Seleccionar pack de unidades">
       <div
         class="elara-bundle-card"
-        role="button"
+        role="radio"
+        aria-checked="false"
         tabindex="0"
         data-elara-bundle-option
         data-qty="1"
@@ -45,7 +46,8 @@
 
       <div
         class="elara-bundle-card is-selected"
-        role="button"
+        role="radio"
+        aria-checked="true"
         tabindex="0"
         data-elara-bundle-option
         data-qty="2"
@@ -68,7 +70,8 @@
 
       <div
         class="elara-bundle-card"
-        role="button"
+        role="radio"
+        aria-checked="false"
         tabindex="0"
         data-elara-bundle-option
         data-qty="3"
