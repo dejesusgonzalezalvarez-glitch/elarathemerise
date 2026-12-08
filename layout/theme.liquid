@@ -10,8 +10,9 @@
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- else -%}
-      <link rel="icon" type="image/svg+xml" href="{{ 'elara-favicon.svg' | asset_url }}">
+      <link rel="shortcut icon" type="image/png" href="{{ 'elara-favicon.png' | asset_url }}">
       <link rel="icon" type="image/png" sizes="64x64" href="{{ 'elara-favicon.png' | asset_url }}">
+      <link rel="icon" type="image/svg+xml" href="{{ 'elara-favicon.svg' | asset_url }}">
       <link rel="apple-touch-icon" href="{{ 'elara-favicon.png' | asset_url }}">
     {%- endif -%}
 
