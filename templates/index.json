@@ -3,9 +3,9 @@
     "elara-hero": {
       "type": "elara-hero",
       "settings": {
-        "eyebrow": "ELARA · RUTINA FACIAL EN CASA",
-        "heading": "Tu rostro descansado y definido en 5 minutos desde casa",
-        "subheading": "No necesitas citas semanales en estética ni rutinas eternas. El cabezal curvo de Elara acompaña tu crema o sérum de siempre para relajar mandíbula, cuello y bajar la hinchazón matutina.",
+        "eyebrow": "ELARA · TECNOLOGÍA Y BELLEZA",
+        "heading": "Tecnología facial portátil para un rostro descansado en 5 minutos",
+        "subheading": "Combinamos diseño ergonómico y cuidado personal sin citas costosas. El cabezal curvo recargable de Elara potencia tu crema o sérum diario para relajar mandíbula y cuello desde casa.",
         "bullet_1": "5 minutos al día con tu sérum o crema habitual",
         "bullet_2": "Pago Móvil a tasa BCV del día · Envíos a toda Venezuela",
         "bullet_3": "30 días de garantía directa y atención por WhatsApp",
@@ -73,9 +73,9 @@
     "elara-about": {
       "type": "elara-about",
       "settings": {
-        "eyebrow": "NUESTRA HISTORIA",
-        "heading": "Cuidado facial honesto para mujeres con agendas reales",
-        "story_p1": "Elara nació con una idea simple: cuidarte el rostro y soltar la tensión del día no debería exigir citas semanales costosas ni rutinas imposibles de sostener.",
+        "eyebrow": "SOBRE ELARA · TECNOLOGÍA Y BELLEZA",
+        "heading": "Tecnología de cuidado facial diseñada para tu rutina real",
+        "story_p1": "Elara nace en la intersección entre tecnología y belleza práctica: dispositivos compactos, recargables y fáciles de usar que elevan tu rutina diaria sin depender de citas costosas.",
         "story_p2": "Seleccionamos herramientas prácticas, duraderas y fáciles de usar en casa, con precios claros en bolívares a tasa BCV, Pago Móvil verificado y atención humana por WhatsApp en toda Venezuela."
       }
     },

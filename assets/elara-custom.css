@@ -188,9 +188,21 @@ html {
   color: var(--elara-ink);
 }
 
-.elara-check {
-  color: var(--elara-accent);
+.elara-dot-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--elara-accent);
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.elara-rating-label {
+  font-size: 1.18rem;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--elara-accent);
 }
 
 .elara-actions {
