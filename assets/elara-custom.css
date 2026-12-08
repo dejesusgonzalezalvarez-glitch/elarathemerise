@@ -585,10 +585,16 @@ main,
 .elara-pdp-gallery__nav--next { right: 10px; }
 
 .elara-pdp-gallery__thumbs {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  display: flex;
   gap: 0.8rem;
   margin-top: 1.2rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.elara-pdp-gallery__thumbs::-webkit-scrollbar {
+  display: none;
 }
 
 .elara-pdp-thumb {
@@ -599,9 +605,10 @@ main,
   background: #FFFFFF;
   cursor: pointer;
   opacity: 0.68;
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
   aspect-ratio: 1 / 1;
-  width: 100%;
-  height: auto;
   display: block;
   transition: opacity 0.15s ease, border-color 0.15s ease;
 }

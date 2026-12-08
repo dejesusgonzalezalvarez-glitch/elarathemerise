@@ -1,32 +1,44 @@
 {%- liquid
   assign img_1 = 'elara-es1081-1.jpg' | asset_url
-  assign img_2 = 'elara-es1081-2.jpg' | asset_url
-  assign img_3 = 'elara-es1081-4.jpg' | asset_url
-  assign img_4 = 'elara-es1081-head.jpg' | asset_url
-  assign img_5 = 'elara-es1081-5.jpg' | asset_url
-  assign img_6 = 'elara-es1081-duo.jpg' | asset_url
+  assign img_2 = 'elara-es1081-info-zones.jpg' | asset_url
+  assign img_3 = 'elara-es1081-info-modes.jpg' | asset_url
+  assign img_4 = 'elara-es1081-info-steps.jpg' | asset_url
+  assign img_5 = 'elara-es1081-2.jpg' | asset_url
+  assign img_6 = 'elara-es1081-4.jpg' | asset_url
+  assign img_7 = 'elara-es1081-head.jpg' | asset_url
+  assign img_8 = 'elara-es1081-5.jpg' | asset_url
+  assign img_9 = 'elara-es1081-duo.jpg' | asset_url
 -%}
 
 <div class="elara-pdp-gallery" data-elara-pdp-gallery>
   <div class="elara-pdp-gallery__stage">
     <div class="elara-pdp-carousel" data-elara-pdp-track>
       <div class="elara-pdp-carousel__slide" data-slide-index="0">
-        <img src="{{ img_1 }}" alt="{{ product.title | escape }} — Vista principal" loading="eager" fetchpriority="high" width="1000" height="1000">
+        <img src="{{ img_1 }}" alt="{{ product.title | escape }} — Vista principal" loading="eager" fetchpriority="high" width="1080" height="1080">
       </div>
       <div class="elara-pdp-carousel__slide" data-slide-index="1">
-        <img src="{{ img_2 }}" alt="{{ product.title | escape }} — Ángulo lateral y luz LED" loading="lazy" width="1000" height="1000">
+        <img src="{{ img_2 }}" alt="Cuidado de cuello y rostro con cabezal curvo ergonómico Elara" loading="lazy" width="1080" height="1080">
       </div>
       <div class="elara-pdp-carousel__slide" data-slide-index="2">
-        <img src="{{ img_3 }}" alt="{{ product.title | escape }} — Uso en cuello y rostro" loading="lazy" width="1000" height="1000">
+        <img src="{{ img_3 }}" alt="4 modos en un solo dispositivo: CLEAN, EMS, HOT y EYE LED" loading="lazy" width="1080" height="1080">
       </div>
       <div class="elara-pdp-carousel__slide" data-slide-index="3">
-        <img src="{{ img_4 }}" alt="{{ product.title | escape }} — Detalle del cabezal curvo" loading="lazy" width="1000" height="1000">
+        <img src="{{ img_4 }}" alt="Cómo usar tu Elara en 4 pasos sencillos" loading="lazy" width="1080" height="1080">
       </div>
       <div class="elara-pdp-carousel__slide" data-slide-index="4">
-        <img src="{{ img_5 }}" alt="{{ product.title | escape }} — Presentación en caja" loading="lazy" width="1000" height="1000">
+        <img src="{{ img_5 }}" alt="Vista lateral con luz LED roja y agarre trasero ergonómico" loading="lazy" width="1080" height="1080">
       </div>
       <div class="elara-pdp-carousel__slide" data-slide-index="5">
-        <img src="{{ img_6 }}" alt="{{ product.title | escape }} — Pack 2 unidades" loading="lazy" width="1000" height="1000">
+        <img src="{{ img_6 }}" alt="Uso diario del masajeador Elara en cuello y rostro" loading="lazy" width="1080" height="1080">
+      </div>
+      <div class="elara-pdp-carousel__slide" data-slide-index="6">
+        <img src="{{ img_7 }}" alt="Detalle del cabezal curvo metálico con luz LED" loading="lazy" width="1080" height="1080">
+      </div>
+      <div class="elara-pdp-carousel__slide" data-slide-index="7">
+        <img src="{{ img_8 }}" alt="Presentación oficial en caja ES-1081" loading="lazy" width="1080" height="1080">
+      </div>
+      <div class="elara-pdp-carousel__slide" data-slide-index="8">
+        <img src="{{ img_9 }}" alt="Pack 2 unidades Elara ES-1081" loading="lazy" width="1080" height="1080">
       </div>
     </div>
 
@@ -35,23 +47,32 @@
   </div>
 
   <div class="elara-pdp-gallery__thumbs" role="group" aria-label="Miniaturas del producto">
-    <button type="button" class="elara-pdp-thumb is-active" data-elara-pdp-thumb="0">
-      <img src="{{ img_1 }}" alt="Vista principal" loading="eager" width="140" height="140">
+    <button type="button" class="elara-pdp-thumb is-active" data-elara-pdp-thumb="0" aria-current="true">
+      <img src="{{ img_1 }}" alt="Vista principal" loading="eager" width="120" height="120">
     </button>
     <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb="1">
-      <img src="{{ img_2 }}" alt="Ángulo lateral" loading="lazy" width="140" height="140">
+      <img src="{{ img_2 }}" alt="Cuidado de cuello y rostro" loading="lazy" width="120" height="120">
     </button>
     <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb="2">
-      <img src="{{ img_3 }}" alt="Uso en cuello y rostro" loading="lazy" width="140" height="140">
+      <img src="{{ img_3 }}" alt="4 modos integrados" loading="lazy" width="120" height="120">
     </button>
     <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb="3">
-      <img src="{{ img_4 }}" alt="Detalle del cabezal" loading="lazy" width="140" height="140">
+      <img src="{{ img_4 }}" alt="Cómo usarlo en 4 pasos" loading="lazy" width="120" height="120">
     </button>
     <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb="4">
-      <img src="{{ img_5 }}" alt="Presentación en caja" loading="lazy" width="140" height="140">
+      <img src="{{ img_5 }}" alt="Doble ángulo LED" loading="lazy" width="120" height="120">
     </button>
     <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb="5">
-      <img src="{{ img_6 }}" alt="Pack 2 unidades" loading="lazy" width="140" height="140">
+      <img src="{{ img_6 }}" alt="Uso en cuello y rostro" loading="lazy" width="120" height="120">
+    </button>
+    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb="6">
+      <img src="{{ img_7 }}" alt="Detalle del cabezal" loading="lazy" width="120" height="120">
+    </button>
+    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb="7">
+      <img src="{{ img_8 }}" alt="Caja oficial ES-1081" loading="lazy" width="120" height="120">
+    </button>
+    <button type="button" class="elara-pdp-thumb" data-elara-pdp-thumb="8">
+      <img src="{{ img_9 }}" alt="Pack 2 unidades" loading="lazy" width="120" height="120">
     </button>
   </div>
 </div>
