@@ -68,9 +68,9 @@
               <span>
                 <s class="price-item price-item--regular variant-item__old-price">
                   {% if settings.currency_code_enabled %}
-                    {{ compare_at_price | money_with_currency }}
+                    {{ compare_at_price | divided_by: 100.0 | round | times: 100 | money_without_trailing_zeros }}
                   {% else %}
-                    {{ compare_at_price | money }}
+                    {{ compare_at_price | divided_by: 100.0 | round | times: 100 | money_without_trailing_zeros }}
                   {% endif %}
                 </s>
               </span>
@@ -96,9 +96,9 @@
           <span>
             <s class="price-item price-item--regular">
               {% if settings.currency_code_enabled %}
-                {{ compare_at_price | money_with_currency }}
+                {{ compare_at_price | divided_by: 100.0 | round | times: 100 | money_without_trailing_zeros }}
               {% else %}
-                {{ compare_at_price | money }}
+                {{ compare_at_price | divided_by: 100.0 | round | times: 100 | money_without_trailing_zeros }}
               {% endif %}
             </s>
           </span>
