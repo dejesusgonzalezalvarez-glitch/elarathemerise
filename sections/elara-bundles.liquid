@@ -47,20 +47,17 @@
           }}
         {%- else -%}
           <img
-            src="{{ 'elara-bundle-pack.jpg' | asset_url }}"
+            src="{{ 'elara-prod-white-1.jpg' | asset_url }}"
             alt="{{ prod_title | escape }}"
             class="elara-bundle-main-img"
             data-elara-gallery-main
             loading="lazy"
             width="1200"
-            height="900"
+            height="1200"
           >
         {%- endif -%}
         <div class="elara-bundle-thumbs" role="group" aria-label="Vistas del producto">
-          <button type="button" class="elara-thumb is-active" data-elara-thumb="{{ 'elara-bundle-pack.jpg' | asset_url }}">
-            <img src="{{ 'elara-bundle-pack.jpg' | asset_url }}" alt="Vista combo dúo" loading="lazy" width="140" height="140">
-          </button>
-          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-prod-white-1.jpg' | asset_url }}">
+          <button type="button" class="elara-thumb is-active" data-elara-thumb="{{ 'elara-prod-white-1.jpg' | asset_url }}">
             <img src="{{ 'elara-prod-white-1.jpg' | asset_url }}" alt="Producto fondo blanco" loading="lazy" width="140" height="140">
           </button>
           <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-tech-anatomy.jpg' | asset_url }}">
@@ -74,6 +71,9 @@
           </button>
           <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-ugc-hand.jpg' | asset_url }}">
             <img src="{{ 'elara-ugc-hand.jpg' | asset_url }}" alt="Tamaño real en mano" loading="lazy" width="140" height="140">
+          </button>
+          <button type="button" class="elara-thumb" data-elara-thumb="{{ 'elara-bundle-pack.jpg' | asset_url }}">
+            <img src="{{ 'elara-bundle-pack.jpg' | asset_url }}" alt="Vista combo dúo" loading="lazy" width="140" height="140">
           </button>
         </div>
         <div style="margin-top:1.4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;">

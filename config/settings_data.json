@@ -4,24 +4,24 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#FAF8F5",
+          "background": "#FFFFFF",
           "background_gradient": "",
-          "text": "#1C1917",
-          "button": "#1C1917",
-          "button_label": "#FAF8F5",
-          "secondary_button_label": "#1C1917",
-          "shadow": "#1C1917"
+          "text": "#121212",
+          "button": "#121212",
+          "button_label": "#FFFFFF",
+          "secondary_button_label": "#121212",
+          "shadow": "#121212"
         }
       },
       "scheme-2": {
         "settings": {
-          "background": "#F1ECE6",
+          "background": "#FFFFFF",
           "background_gradient": "",
-          "text": "#1C1917",
-          "button": "#1C1917",
-          "button_label": "#FAF8F5",
-          "secondary_button_label": "#1C1917",
-          "shadow": "#1C1917"
+          "text": "#121212",
+          "button": "#121212",
+          "button_label": "#FFFFFF",
+          "secondary_button_label": "#121212",
+          "shadow": "#121212"
         }
       },
       "scheme-3": {

@@ -17,16 +17,26 @@ html {
 }
 
 :root {
-  --elara-bg: #FAF8F5;
-  --elara-surface: #F1ECE6;
-  --elara-ink: #1C1917;
-  --elara-muted: #5C554F;
-  --elara-accent: #7C5C4E;
-  --elara-accent-soft: #EFE6E0;
-  --elara-border: rgba(28, 25, 23, 0.12);
+  --elara-bg: #FFFFFF;
+  --elara-surface: #FFFFFF;
+  --elara-ink: #121212;
+  --elara-muted: #525252;
+  --elara-accent: #121212;
+  --elara-accent-soft: #F4F4F5;
+  --elara-border: rgba(18, 18, 18, 0.12);
   --elara-wa: #1E7E45;
   --elara-wa-hover: #176537;
   --elara-radius: 10px;
+}
+
+body,
+.gradient,
+main,
+.content-for-layout,
+.media,
+.card__media,
+.product__media {
+  background-color: #FFFFFF !important;
 }
 
 /* Global BCV Rate Pill */
@@ -141,6 +151,7 @@ html {
   overflow: hidden;
   min-height: 360px;
   max-height: 600px;
+  background: #FFFFFF;
 }
 
 .elara-hero__media img {
@@ -426,8 +437,8 @@ html {
 
 .elara-bundle-card.is-selected {
   border-color: var(--elara-ink);
-  background: #FDFBF8;
-  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(18, 18, 18, 0.08);
 }
 
 .elara-bundle-badge {
@@ -1048,7 +1059,7 @@ html {
 }
 
 .elara-compare-table .is-highlight {
-  background: #F6F1EB;
+  background: #F6F6F7;
   color: var(--elara-ink);
   font-weight: 600;
 }
