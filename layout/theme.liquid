@@ -22,9 +22,9 @@
 
     <title>
       {{ page_title }}
-      {%- if current_tags %} &ndash; etiqueta "{{ current_tags | join: ', ' }}"{% endif -%}
-      {%- if current_page != 1 %} &ndash; Página {{ current_page }}{% endif -%}
-      {%- unless page_title contains 'Elara' %} &ndash; Elara · Tecnología y Belleza{% endunless -%}
+      {%- if current_tags %} · etiqueta "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} · Página {{ current_page }}{% endif -%}
+      {%- unless page_title contains 'Elara' %} · Elara{% endunless -%}
     </title>
 
     {% if page_description %}
