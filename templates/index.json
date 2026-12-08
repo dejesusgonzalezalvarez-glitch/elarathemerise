@@ -4,80 +4,52 @@
       "type": "elara-hero",
       "settings": {
         "eyebrow": "ELARA · TECNOLOGÍA Y BELLEZA",
-        "heading": "Tecnología facial portátil para un rostro descansado en 5 minutos",
-        "subheading": "Combinamos diseño ergonómico y cuidado personal sin citas costosas. El cabezal curvo recargable de Elara potencia tu crema o sérum diario para relajar mandíbula y cuello desde casa.",
-        "bullet_1": "5 minutos al día con tu sérum o crema habitual",
-        "bullet_2": "Pago Móvil a tasa BCV del día · Envíos a toda Venezuela",
-        "bullet_3": "30 días de garantía directa y atención por WhatsApp",
-        "primary_label": "Ver packs con envío gratis",
-        "wa_label": "Pedir por WhatsApp"
+        "heading": "Tu rutina facial de 5 minutos para un rostro más descansado",
+        "subheading": "El masajeador facial portátil Elara ES-1081 combina cabezal curvo ergonómico, luz LED y 4 modos (CLEAN, EMS, HOT y EYE) para acompañar tu crema o sérum diario desde casa.",
+        "bullet_1": "4 modos integrados + terapia de luz LED, recargable por USB",
+        "bullet_2": "Precios claros en dólares y bolívares a tasa oficial BCV",
+        "bullet_3": "Envíos nacionales por MRW y Zoom con 30 días de garantía",
+        "primary_label": "DESCUBRIR EL DISPOSITIVO",
+        "secondary_label": "VER PACKS"
+      }
+    },
+    "elara-product-showcase": {
+      "type": "elara-product-showcase",
+      "settings": {
+        "eyebrow": "MODELO ES-1081 · DISEÑO ERGONÓMICO",
+        "heading": "Qué es el masajeador facial Elara y cómo encaja en tu rutina",
+        "description": "Es un dispositivo cosmético portátil con cabezal curvo metálico diseñado para acompañar la línea del cuello, la mandíbula y los pómulos. Funciona junto a tu crema o sérum habitual en sesiones prácticas de 5 minutos desde casa."
+      }
+    },
+    "elara-benefits": {
+      "type": "elara-benefits",
+      "settings": {
+        "eyebrow": "BENEFICIOS VERIFICABLES",
+        "heading": "Cuidado facial práctico pensado para tu ritmo real",
+        "subheading": "Tecnología cosmética cotidiana para acompañarte en casa sin depender de rutinas extensas."
+      }
+    },
+    "elara-how-to": {
+      "type": "elara-how-to",
+      "settings": {
+        "eyebrow": "RUTINA EN 4 PASOS",
+        "heading": "Cómo utilizar tu masajeador Elara en casa",
+        "subheading": "Sencillo desde el primer día y compatible con los productos que ya forman parte de tu rutina."
+      }
+    },
+    "elara-bundles": {
+      "type": "elara-bundles",
+      "settings": {
+        "eyebrow": "PACKS Y DESCUENTOS AUTOMATICOS",
+        "heading": "Elige la opción que mejor se adapte a ti",
+        "subheading": "Todos los precios se calculan sobre el precio real de tienda con su equivalente en bolívares a tasa oficial BCV.",
+        "use_product_price": true,
+        "unit_price_usd": "30"
       }
     },
     "elara-trust-bar": {
       "type": "elara-trust-bar",
       "settings": {}
-    },
-    "elara-bundles": {
-      "type": "elara-bundles",
-      "settings": {
-        "eyebrow": "OFERTA DE LANZAMIENTO EN VENEZUELA",
-        "heading": "Elige tu Pack Elara y ahorra más por unidad",
-        "subheading": "Los montos se actualizan automáticamente en Bolívares a la tasa oficial del BCV. En packs de 2 o más unidades el envío nacional va por nuestra cuenta.",
-        "use_product_price": true,
-        "unit_price_usd": "29.90"
-      }
-    },
-    "all-products": {
-      "type": "featured-collection",
-      "settings": {
-        "heading_size": "h2",
-        "show_description": false,
-        "description_style": "subtitle",
-        "collection": "all",
-        "products_to_show": 4,
-        "columns_desktop": 2,
-        "full_width": false,
-        "show_view_all": false,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "standard",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 36,
-        "title": "Productos Elara"
-      }
-    },
-    "elara-story-grid": {
-      "type": "elara-story-grid",
-      "settings": {
-        "eyebrow": "PENSADO PARA TU RITMO REAL",
-        "heading": "Sin citas costosas, sin rutinas complicadas",
-        "subheading": "Diseñado para integrarse en los 5 minutos que ya le dedicas a tu piel cada día."
-      }
-    },
-    "elara-reviews": {
-      "type": "elara-reviews",
-      "settings": {
-        "eyebrow": "OPINIONES REALES EN VENEZUELA",
-        "heading": "Lo que dicen quienes ya lo sumaron a su rutina",
-        "subheading": "Entregas verificadas en Caracas, Valencia, Maracaibo, Barquisimeto, Lechería y todo el país."
-      }
-    },
-    "elara-about": {
-      "type": "elara-about",
-      "settings": {
-        "eyebrow": "SOBRE ELARA · TECNOLOGÍA Y BELLEZA",
-        "heading": "Tecnología de cuidado facial diseñada para tu rutina real",
-        "story_p1": "Elara nace en la intersección entre tecnología y belleza práctica: dispositivos compactos, recargables y fáciles de usar que elevan tu rutina diaria sin depender de citas costosas.",
-        "story_p2": "Seleccionamos herramientas prácticas, duraderas y fáciles de usar en casa, con precios claros en bolívares a tasa BCV, Pago Móvil verificado y atención humana por WhatsApp en toda Venezuela."
-      }
     },
     "preguntas": {
       "type": "collapsible-content",
@@ -85,45 +57,54 @@
         "collapsible-row-0": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Cómo se usa y sirve para todo tipo de piel?",
+            "heading": "¿Cómo funciona el masajeador facial ES-1081?",
             "icon": "none",
-            "row_content": "<p>Sí, es apto para todo tipo de piel. Aplica tu sérum o crema hidratante habitual sobre rostro y cuello limpios, enciende tu Elara y deslízalo con movimientos suaves hacia arriba durante 5 minutos en la mañana o en la noche.</p>",
+            "row_content": "<p>Integra 4 modos seleccionables desde el botón frontal: CLEAN (limpieza), EMS (masaje de contorno), HOT (calor suave) y EYE (cuidado de precisión), junto a luz LED en el cabezal curvo metálico y niveles de intensidad ajustables.</p>",
             "page": ""
           }
         },
         "collapsible-row-1": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Cómo pago en Venezuela y a qué tasa se calculan los Bolívares?",
+            "heading": "¿Cómo se usa y sirve para todo tipo de piel?",
             "icon": "none",
-            "row_content": "<p>Todos los precios se actualizan automáticamente en Bolívares tomando la tasa oficial del BCV del día. Puedes pagar por <strong>Pago Móvil</strong> o transferencia bancaria confirmando tu pedido en la tienda o directo por WhatsApp.</p>",
+            "row_content": "<p>Es apto para uso cosmético en todo tipo de piel. Limpia tu rostro, aplica tu sérum o crema hidratante habitual y desliza el cabezal con movimientos suaves hacia arriba por cuello, mandíbula y pómulos durante 5 minutos.</p>",
             "page": ""
           }
         },
         "collapsible-row-2": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Cuánto tarda el envío y por qué agencia envían?",
+            "heading": "¿Qué incluye la caja?",
             "icon": "none",
-            "row_content": "<p>Enviamos a toda Venezuela por <strong>MRW y Zoom</strong>. Una vez verificado tu pago, despachamos de lunes a viernes y te enviamos tu número de guía por WhatsApp. El tiempo estimado es de 24 a 72 horas hábiles según tu ciudad. En packs de 2 o más unidades el envío nacional es <strong>GRATIS</strong>.</p>",
+            "row_content": "<p>Cada unidad incluye: 1 masajeador facial y de cuello modelo ES-1081, 1 cable de carga USB y manual de uso.</p>",
             "page": ""
           }
         },
         "collapsible-row-3": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Es recargable o usa pilas?",
+            "heading": "¿Cómo son los envíos en Venezuela y cuánto tardan?",
             "icon": "none",
-            "row_content": "<p>Es 100% recargable por cable USB (incluido en la caja). Una sola carga te rinde varias semanas de uso diario y puedes llevarlo fácilmente en la cartera o de viaje.</p>",
+            "row_content": "<p>Realizamos envíos a toda Venezuela por <strong>MRW y Zoom</strong> de lunes a viernes tras verificar el pago. El tiempo estimado de entrega es de 24 a 72 horas hábiles y te enviamos tu número de guía para rastreo. En packs de 2 o 3 unidades el envío nacional está incluido.</p>",
             "page": ""
           }
         },
         "collapsible-row-4": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Qué garantía tengo si llega con alguna falla?",
+            "heading": "¿Qué métodos de pago aceptan y a qué tasa en bolívares?",
             "icon": "none",
-            "row_content": "<p>Tienes <strong>30 días de garantía directa</strong> desde que recibes tu paquete. Si presenta cualquier defecto de fábrica o daño en el traslado, escríbenos por WhatsApp o al correo con tu número de pedido y te resolvemos.</p>",
+            "row_content": "<p>Aceptamos <strong>Pago Móvil</strong> y transferencia bancaria en bolívares calculados a la tasa oficial vigente del Banco Central de Venezuela (BCV), verificada antes del despacho.</p>",
+            "page": ""
+          }
+        },
+        "collapsible-row-5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "¿Qué garantía tienen los pedidos y cómo contacto soporte?",
+            "icon": "none",
+            "row_content": "<p>Todos los pedidos cuentan con <strong>30 días de garantía</strong> por defectos de fabricación o daños durante el traslado. Puedes escribirnos desde la página de Contacto con tu número de pedido y te respondemos en menos de 24 horas hábiles.</p>",
             "page": ""
           }
         }
@@ -133,10 +114,11 @@
         "collapsible-row-1",
         "collapsible-row-2",
         "collapsible-row-3",
-        "collapsible-row-4"
+        "collapsible-row-4",
+        "collapsible-row-5"
       ],
       "settings": {
-        "caption": "RESOLVEMOS TUS DUDAS",
+        "caption": "DUDAS FRECUENTES",
         "heading_size": "h2",
         "heading_alignment": "center",
         "layout": "section",
@@ -146,30 +128,18 @@
         "image_ratio": "adapt",
         "desktop_layout": "image_second",
         "padding_top": 48,
-        "padding_bottom": 48,
+        "padding_bottom": 52,
         "heading": "Preguntas frecuentes"
-      }
-    },
-    "contacto": {
-      "type": "contact-form",
-      "settings": {
-        "heading": "¿Prefieres escribirnos por aquí? Contáctanos",
-        "heading_size": "h2",
-        "color_scheme": "scheme-2",
-        "padding_top": 44,
-        "padding_bottom": 48
       }
     }
   },
   "order": [
     "elara-hero",
-    "elara-trust-bar",
+    "elara-product-showcase",
+    "elara-benefits",
+    "elara-how-to",
     "elara-bundles",
-    "all-products",
-    "elara-story-grid",
-    "elara-reviews",
-    "elara-about",
-    "preguntas",
-    "contacto"
+    "elara-trust-bar",
+    "preguntas"
   ]
 }

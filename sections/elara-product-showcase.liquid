@@ -1,0 +1,87 @@
+{%- liquid
+  assign hero_product = collections.all.products.first
+  assign product_url = hero_product.url | default: '/collections/all'
+-%}
+
+<section class="elara-section elara-section--surface" id="elara-producto">
+  <div class="page-width">
+    <div class="elara-showcase-grid">
+      <div class="elara-showcase-media">
+        <img
+          src="{{ 'elara-es1081-2.jpg' | asset_url }}"
+          alt="Masajeador Facial Portátil Elara ES-1081 con luz LED y vista trasera ergonómica"
+          loading="lazy"
+          width="1000"
+          height="1000"
+        >
+      </div>
+
+      <div>
+        <p class="elara-eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="elara-section__title" style="text-align:left;">{{ section.settings.heading }}</h2>
+        <p class="elara-body-copy" style="margin-bottom:0;">
+          {{ section.settings.description }}
+        </p>
+
+        <div class="elara-mode-list">
+          <div class="elara-mode-item">
+            <span class="elara-mode-item__code">Modo CLEAN</span>
+            <p class="elara-mode-item__title">Limpieza facial</p>
+            <p class="elara-mode-item__desc">Acompaña la limpieza diaria para preparar la piel antes de tus cosméticos.</p>
+          </div>
+          <div class="elara-mode-item">
+            <span class="elara-mode-item__code">Modo EMS</span>
+            <p class="elara-mode-item__title">Masaje de contorno</p>
+            <p class="elara-mode-item__desc">Impulsos suaves diseñados para acompañar el contorno de mandíbula y pómulos.</p>
+          </div>
+          <div class="elara-mode-item">
+            <span class="elara-mode-item__code">Modo HOT</span>
+            <p class="elara-mode-item__title">Calor suave</p>
+            <p class="elara-mode-item__desc">Sensación cálida reconfortante que favorece la aplicación de cremas y sérums.</p>
+          </div>
+          <div class="elara-mode-item">
+            <span class="elara-mode-item__code">Modo EYE + LED</span>
+            <p class="elara-mode-item__title">Cuidado de precisión</p>
+            <p class="elara-mode-item__desc">Luz LED integrada en el cabezal curvo con niveles de intensidad ajustables.</p>
+          </div>
+        </div>
+
+        <div class="elara-actions">
+          <a href="{{ product_url }}" class="elara-btn elara-btn--primary">VER FICHA DEL PRODUCTO</a>
+          <a href="#elara-packs" class="elara-btn elara-btn--outline">COMPARAR PACKS</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Elara · Presentación Producto",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etiqueta superior",
+      "default": "MODELO ES-1081 · DISEÑO ERGONÓMICO"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Qué es el masajeador facial Elara y por qué funciona en tu rutina"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Descripción",
+      "default": "Es un dispositivo cosmético portátil con cabezal curvo metálico diseñado para acompañar la línea del cuello, la mandíbula y los pómulos. Funciona junto a tu crema o sérum habitual en sesiones prácticas de 5 minutos desde casa."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Elara · Presentación Producto"
+    }
+  ]
+}
+{% endschema %}

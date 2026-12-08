@@ -409,10 +409,10 @@
 
     <script>
       window.ELARA_CONFIG = {
-        whatsappPhone: {{ settings.elara_whatsapp_phone | default: '584120000000' | json }},
+        whatsappPhone: {{ settings.elara_whatsapp_phone | default: '' | json }},
         bcvEnabled: {{ settings.elara_bcv_enabled | default: true | json }},
-        bcvFallbackRate: {{ settings.elara_bcv_fallback_rate | default: '52.00' | json }},
-        showUsdRef: {{ settings.elara_bcv_show_usd_ref | default: false | json }},
+        bcvFallbackRate: {{ settings.elara_bcv_fallback_rate | default: '' | json }},
+        showUsdRef: {{ settings.elara_bcv_show_usd_ref | default: true | json }},
         shopCurrency: {{ cart.currency.iso_code | default: shop.currency | json }}
       };
     </script>

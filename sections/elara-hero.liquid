@@ -1,176 +1,125 @@
 {%- liquid
-  assign wa_phone = settings.elara_whatsapp_phone | default: '584120000000' | strip
-  assign wa_msg = 'Hola Elara, vi la tienda y quiero información del Masajeador Facial y el envío a mi ciudad.' | url_encode
+  assign hero_product = collections.all.products.first
+  assign product_url = hero_product.url | default: '/collections/all'
+  assign wa_phone = settings.elara_whatsapp_phone | strip
+  assign wa_msg = 'Hola Elara, quiero información sobre el Masajeador Facial ES-1081 y el envío a mi ciudad.' | url_encode
 -%}
 
-<section class="elara-carousel" id="elara-hero-{{ section.id }}" data-elara-carousel aria-label="Carrusel principal Elara">
-  <div class="elara-carousel__track">
-    {%- comment -%} SLIDE 1 {%- endcomment -%}
-    <article class="elara-slide is-active" data-elara-slide="0">
-      <div class="elara-hero__grid">
-        <div class="elara-hero__media">
-          {%- if section.settings.image != blank -%}
-            {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', alt: section.settings.heading }}
-          {%- else -%}
-            <img src="{{ 'elara-es1081-1.jpg' | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="eager" style="object-fit:contain;background:#FFFFFF;" width="1000" height="1000">
+<section class="elara-hero" id="elara-hero-{{ section.id }}">
+  <div class="page-width">
+    <div class="elara-hero__grid">
+      <div class="elara-hero__media">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', alt: section.settings.heading }}
+        {%- else -%}
+          <img
+            src="{{ 'elara-es1081-1.jpg' | asset_url }}"
+            alt="Masajeador Facial y de Cuello Elara ES-1081"
+            loading="eager"
+            fetchpriority="high"
+            width="1000"
+            height="1000"
+          >
+        {%- endif -%}
+      </div>
+
+      <div>
+        <p class="elara-eyebrow">{{ section.settings.eyebrow }}</p>
+        <h1 class="elara-hero__title">{{ section.settings.heading }}</h1>
+        <p class="elara-hero__subtitle">{{ section.settings.subheading }}</p>
+
+        <ul class="elara-hero__bullets">
+          <li><span class="elara-dot-bullet" aria-hidden="true"></span> {{ section.settings.bullet_1 }}</li>
+          <li><span class="elara-dot-bullet" aria-hidden="true"></span> {{ section.settings.bullet_2 }}</li>
+          <li><span class="elara-dot-bullet" aria-hidden="true"></span> {{ section.settings.bullet_3 }}</li>
+        </ul>
+
+        <div class="elara-actions">
+          <a href="{{ product_url }}" class="elara-btn elara-btn--primary">
+            {{ section.settings.primary_label }}
+          </a>
+          <a href="#elara-packs" class="elara-btn elara-btn--outline">
+            {{ section.settings.secondary_label }}
+          </a>
+          {%- if wa_phone != blank -%}
+            <a href="https://wa.me/{{ wa_phone }}?text={{ wa_msg }}" class="elara-btn elara-btn--wa" target="_blank" rel="noopener noreferrer">
+              Consultar por WhatsApp
+            </a>
           {%- endif -%}
         </div>
-        <div class="elara-hero__content">
-          <p class="elara-eyebrow">{{ section.settings.eyebrow }}</p>
-          <h1 class="elara-hero__title">{{ section.settings.heading }}</h1>
-          <p class="elara-hero__subtitle">{{ section.settings.subheading }}</p>
-          <ul class="elara-hero__bullets">
-            <li><span class="elara-dot-bullet" aria-hidden="true"></span> {{ section.settings.bullet_1 }}</li>
-            <li><span class="elara-dot-bullet" aria-hidden="true"></span> {{ section.settings.bullet_2 }}</li>
-            <li><span class="elara-dot-bullet" aria-hidden="true"></span> {{ section.settings.bullet_3 }}</li>
-          </ul>
-          <div class="elara-actions">
-            <a href="#elara-packs" class="elara-btn elara-btn--primary">{{ section.settings.primary_label }}</a>
-            <a href="https://wa.me/{{ wa_phone }}?text={{ wa_msg }}" class="elara-btn elara-btn--wa" target="_blank" rel="noopener noreferrer">{{ section.settings.wa_label }}</a>
-          </div>
-          <div style="margin-top: 1.8rem;">
-            <span class="elara-bcv-pill"><span class="elara-bcv-dot"></span><span data-elara-bcv-display>Precios en Bs. a tasa BCV del día</span></span>
-          </div>
+
+        <div style="margin-top: 2rem;">
+          <span class="elara-bcv-pill">
+            <span class="elara-bcv-dot"></span>
+            <span data-elara-bcv-display>Precios en USD y Bolívares a tasa oficial BCV</span>
+          </span>
         </div>
       </div>
-    </article>
-
-    {%- comment -%} SLIDE 2 — PACKS & BUNDLES {%- endcomment -%}
-    <article class="elara-slide" data-elara-slide="1">
-      <div class="elara-hero__grid">
-        <div class="elara-hero__media">
-          {%- if section.settings.image_2 != blank -%}
-            {{ section.settings.image_2 | image_url: width: 1600 | image_tag: loading: 'lazy', alt: 'Packs Elara con envío gratis' }}
-          {%- else -%}
-            <img src="{{ 'elara-es1081-duo.jpg' | asset_url }}" alt="Combos Elara ES-1081 con envío gratis" loading="lazy" style="object-fit:contain;background:#FFFFFF;" width="1000" height="1000">
-          {%- endif -%}
-        </div>
-        <div class="elara-hero__content">
-          <p class="elara-eyebrow">PACKS DE LANZAMIENTO · VENEZUELA</p>
-          <h2 class="elara-hero__title">Lleva 2 y ahorra 30% en la segunda unidad + Envío GRATIS</h2>
-          <p class="elara-hero__subtitle">Uno para tu mesa de noche y otro para la cartera o para regalar. Incluye bolsita de viaje de terciopelo y despacho gratis por MRW o Zoom.</p>
-          <ul class="elara-hero__bullets">
-            <li><span class="elara-dot-bullet" aria-hidden="true"></span> Combo 2x: 15% de descuento total + Envío GRATIS</li>
-            <li><span class="elara-dot-bullet" aria-hidden="true"></span> Combo 3x: 25% de descuento total + Envío GRATIS</li>
-            <li><span class="elara-dot-bullet" aria-hidden="true"></span> Montos actualizados en Bolívares a tasa oficial BCV</li>
-          </ul>
-          <div class="elara-actions">
-            <a href="#elara-packs" class="elara-btn elara-btn--primary">Elegir mi pack ahora</a>
-            <a href="/collections/all" class="elara-btn elara-btn--outline">Ver catálogo</a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    {%- comment -%} SLIDE 3 — RUTINA & CONFIANZA {%- endcomment -%}
-    <article class="elara-slide" data-elara-slide="2">
-      <div class="elara-hero__grid">
-        <div class="elara-hero__media">
-          {%- if section.settings.image_3 != blank -%}
-            {{ section.settings.image_3 | image_url: width: 1600 | image_tag: loading: 'lazy', alt: 'Rutina facial Elara en 5 minutos' }}
-          {%- else -%}
-            <img src="{{ 'elara-es1081-4.jpg' | asset_url }}" alt="Uso en cuello y rostro Elara ES-1081" loading="lazy" style="object-fit:contain;background:#FFFFFF;" width="1000" height="1000">
-          {%- endif -%}
-        </div>
-        <div class="elara-hero__content">
-          <p class="elara-eyebrow">TECNOLOGÍA FACIAL · COMPRA SEGURA EN VENEZUELA</p>
-          <h2 class="elara-hero__title">Diseño ergonómico recargable, Pago Móvil BCV y garantía 30 días</h2>
-          <p class="elara-hero__subtitle">Dispositivos de belleza portátiles con atención directa por WhatsApp. Verificamos tu pago, despachamos de lunes a viernes y te enviamos la guía MRW o Zoom.</p>
-          <ul class="elara-hero__bullets">
-            <li><span class="elara-dot-bullet" aria-hidden="true"></span> Cabezal curvo ergonómico apto para todo tipo de piel</li>
-            <li><span class="elara-dot-bullet" aria-hidden="true"></span> Recargable por USB-C, ligero y listo para llevar</li>
-            <li><span class="elara-dot-bullet" aria-hidden="true"></span> Entregas en 24 a 72 horas hábiles a nivel nacional</li>
-          </ul>
-          <div class="elara-actions">
-            <a href="#elara-resenas" class="elara-btn elara-btn--primary">Ver opiniones reales</a>
-            <a href="https://wa.me/{{ wa_phone }}?text={{ wa_msg }}" class="elara-btn elara-btn--wa" target="_blank" rel="noopener noreferrer">Consultar mi ciudad</a>
-          </div>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <button type="button" class="elara-carousel__arrow elara-carousel__arrow--prev" data-elara-prev aria-label="Diapositiva anterior">‹</button>
-  <button type="button" class="elara-carousel__arrow elara-carousel__arrow--next" data-elara-next aria-label="Diapositiva siguiente">›</button>
-
-  <div class="elara-carousel__dots" role="tablist" aria-label="Seleccionar diapositiva">
-    <button type="button" class="elara-carousel__dot is-active" data-elara-dot="0" aria-label="Diapositiva 1"></button>
-    <button type="button" class="elara-carousel__dot" data-elara-dot="1" aria-label="Diapositiva 2"></button>
-    <button type="button" class="elara-carousel__dot" data-elara-dot="2" aria-label="Diapositiva 3"></button>
+    </div>
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Elara · Carrusel Hero",
+  "name": "Elara · Hero Principal",
   "settings": [
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Imagen Slide 1 (opcional)"
-    },
-    {
-      "type": "image_picker",
-      "id": "image_2",
-      "label": "Imagen Slide 2 (opcional)"
-    },
-    {
-      "type": "image_picker",
-      "id": "image_3",
-      "label": "Imagen Slide 3 (opcional)"
+      "label": "Imagen principal (opcional, usa foto real ES-1081 por defecto)"
     },
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Etiqueta superior Slide 1",
+      "label": "Etiqueta superior",
       "default": "ELARA · TECNOLOGÍA Y BELLEZA"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Titular principal Slide 1",
-      "default": "Tu rostro descansado y definido en 5 minutos desde casa"
+      "label": "Titular principal",
+      "default": "Tu rutina facial de 5 minutos para un rostro más descansado"
     },
     {
       "type": "textarea",
       "id": "subheading",
-      "label": "Subtítulo Slide 1",
-      "default": "No necesitas citas semanales en estética ni rutinas eternas. El cabezal curvo de Elara acompaña tu crema o sérum de siempre para relajar mandíbula, cuello y bajar la hinchazón matutina."
+      "label": "Subtítulo",
+      "default": "El masajeador facial portátil Elara ES-1081 combina cabezal curvo ergonómico, luz LED y 4 modos (CLEAN, EMS, HOT y EYE) para acompañar tu crema o sérum diario desde casa."
     },
     {
       "type": "text",
       "id": "bullet_1",
-      "label": "Beneficio 1",
-      "default": "5 minutos al día con tu sérum o crema habitual"
+      "label": "Punto 1",
+      "default": "4 modos integrados + terapia de luz LED, recargable por USB"
     },
     {
       "type": "text",
       "id": "bullet_2",
-      "label": "Beneficio 2",
-      "default": "Pago Móvil a tasa BCV del día · Envíos a toda Venezuela"
+      "label": "Punto 2",
+      "default": "Precios claros en dólares y bolívares a tasa oficial BCV"
     },
     {
       "type": "text",
       "id": "bullet_3",
-      "label": "Beneficio 3",
-      "default": "30 días de garantía directa y atención por WhatsApp"
+      "label": "Punto 3",
+      "default": "Envíos nacionales por MRW y Zoom con 30 días de garantía"
     },
     {
       "type": "text",
       "id": "primary_label",
-      "label": "Texto botón principal",
-      "default": "Ver packs con envío gratis"
+      "label": "Botón principal",
+      "default": "DESCUBRIR EL DISPOSITIVO"
     },
     {
       "type": "text",
-      "id": "wa_label",
-      "label": "Texto botón WhatsApp",
-      "default": "Pedir por WhatsApp"
+      "id": "secondary_label",
+      "label": "Botón secundario",
+      "default": "VER PACKS"
     }
   ],
   "presets": [
     {
-      "name": "Elara · Carrusel Hero"
+      "name": "Elara · Hero Principal"
     }
   ]
 }

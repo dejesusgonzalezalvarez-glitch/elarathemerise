@@ -1463,8 +1463,8 @@
         "type": "text",
         "id": "elara_whatsapp_phone",
         "label": "Número de WhatsApp (solo dígitos con código de país)",
-        "info": "Ejemplo Venezuela: 584121234567. Déjalo vacío o actualiza aquí cuando tengas tu línea Business.",
-        "default": "584120000000"
+        "info": "Ejemplo Venezuela: 584121234567. Mientras esté vacío, no se mostrará un número inventado y los botones dirigirán a Contacto.",
+        "default": ""
       },
       {
         "type": "checkbox",
@@ -1492,9 +1492,9 @@
       {
         "type": "text",
         "id": "elara_bcv_fallback_rate",
-        "label": "Tasa BCV de respaldo (Bs. por 1 USD)",
-        "info": "Se usa solo si el servicio en vivo no responde. Actualízala periódicamente.",
-        "default": "52.00"
+        "label": "Tasa BCV manual opcional (solo si deseas fijarla tú mismo)",
+        "info": "Déjalo vacío para usar únicamente la tasa oficial BCV en vivo con su fecha de actualización.",
+        "default": ""
       },
       {
         "type": "checkbox",

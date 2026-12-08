@@ -7,16 +7,16 @@
           "type": "title",
           "settings": {}
         },
-        "price": {
-          "type": "price",
-          "settings": {}
-        },
         "product-intro": {
           "type": "text",
           "settings": {
-            "text": "Libera la tensión de mandíbula y cuello y despierta tu rostro en 5 minutos al día desde casa. Tecnología facial portátil recargable por USB-C que potencia tu crema o sérum de siempre.",
+            "text": "Dispositivo portátil modelo ES-1081 con cabezal curvo ergonómico, luz LED y 4 modos (CLEAN, EMS, HOT, EYE) para tu rutina facial diaria de 5 minutos desde casa.",
             "text_style": "body"
           }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
         },
         "variant-picker": {
           "type": "variant_picker",
@@ -49,7 +49,7 @@
           "settings": {
             "heading": "Especificaciones técnicas y contenido de la caja",
             "icon": "lightning_bolt",
-            "content": "<p><strong>Modelo:</strong> ES-1081 (cabezal curvo metálico ergonómico para rostro y cuello).<br><strong>Modos integrados:</strong> CLEAN (limpieza), EMS (microcorriente), HOT (calor suave) y EYE (contorno), con niveles ajustables y luz LED.<br><strong>Alimentación:</strong> batería recargable por USB.<br><strong>Contenido de la caja:</strong> 1 masajeador facial ES-1081, cable de carga USB y manual.</p>",
+            "content": "<p><strong>Modelo:</strong> ES-1081 con cabezal curvo metálico ergonómico para rostro y cuello.<br><strong>Modos integrados:</strong> CLEAN (limpieza), EMS (masaje de contorno), HOT (calor suave) y EYE (cuidado de precisión), con niveles regulables y luz LED.<br><strong>Alimentación:</strong> batería interna recargable por USB.<br><strong>Contenido de la caja:</strong> 1 masajeador facial ES-1081, 1 cable de carga USB y manual de uso.</p>",
             "page": ""
           }
         },
@@ -58,7 +58,7 @@
           "settings": {
             "heading": "Envíos a toda Venezuela (MRW / Zoom)",
             "icon": "truck",
-            "content": "<p>Despachamos de lunes a viernes por MRW y Zoom con entrega estimada de 24 a 72 horas hábiles y número de guía enviado a tu WhatsApp. En combos de 2 o más unidades el envío nacional es GRATIS.</p>",
+            "content": "<p>Despachamos de lunes a viernes por MRW y Zoom con tiempo estimado de 24 a 72 horas hábiles y número de guía. En packs de 2 o 3 unidades el envío nacional está incluido.</p>",
             "page": ""
           }
         },
@@ -67,24 +67,24 @@
           "settings": {
             "heading": "Pago Móvil a tasa oficial BCV",
             "icon": "price_tag",
-            "content": "<p>Los precios en Bolívares se actualizan automáticamente tomando la tasa oficial del BCV del día. Puedes pagar en tienda o coordinar directo por WhatsApp.</p>",
+            "content": "<p>Aceptamos Pago Móvil y transferencia bancaria en bolívares a la tasa oficial vigente del BCV. El abono se verifica antes del despacho.</p>",
             "page": ""
           }
         },
         "collapsible-garantia": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Garantía directa de 30 días",
+            "heading": "Garantía de 30 días",
             "icon": "check_mark",
-            "content": "<p>Tienes 30 días de garantía directa por defectos de fábrica o daños de traslado. Si ocurre cualquier inconveniente, te respondemos en menos de 24 horas hábiles.</p>",
+            "content": "<p>Todos los pedidos cuentan con 30 días de garantía por defectos de fabricación o daños durante el traslado, conforme a nuestra política de devoluciones.</p>",
             "page": ""
           }
         }
       },
       "block_order": [
         "title",
-        "price",
         "product-intro",
+        "price",
         "variant-picker",
         "elara-offer",
         "quantity-selector",
@@ -115,17 +115,17 @@
       "type": "elara-pdp-tofu",
       "settings": {}
     },
+    "elara-how-to": {
+      "type": "elara-how-to",
+      "settings": {
+        "eyebrow": "MODO DE USO",
+        "heading": "Cómo usarlo en 4 pasos sencillos",
+        "subheading": "Compatible con el sérum o crema hidratante que ya usas cada día."
+      }
+    },
     "elara-pdp-mofu": {
       "type": "elara-pdp-mofu",
       "settings": {}
-    },
-    "elara-reviews": {
-      "type": "elara-reviews",
-      "settings": {
-        "eyebrow": "CLIENTAS VERIFICADAS EN VENEZUELA",
-        "heading": "Resultados y entregas reales en todo el país",
-        "subheading": "Opiniones con foto de quienes ya integraron Elara en su rutina diaria."
-      }
     },
     "elara-pdp-bofu": {
       "type": "elara-pdp-bofu",
@@ -139,43 +139,43 @@
           "settings": {
             "heading": "¿Cómo se usa y sirve para todo tipo de piel?",
             "icon": "none",
-            "row_content": "<p>Es apto para todo tipo de piel. Aplica tu sérum o crema hidratante y desliza el cabezal curvo con movimientos suaves ascendentes en cuello, mandíbula y pómulos durante 5 minutos al día.</p>",
+            "row_content": "<p>Es apto para uso cosmético en todo tipo de piel. Aplica tu sérum o crema hidratante habitual y desliza el cabezal curvo con movimientos suaves ascendentes por cuello, mandíbula y pómulos durante 5 minutos.</p>",
             "page": ""
           }
         },
         "collapsible-row-1": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Cómo funciona el Pago Móvil y la tasa BCV?",
+            "heading": "¿Qué incluye la caja del modelo ES-1081?",
             "icon": "none",
-            "row_content": "<p>Los precios en Bolívares se actualizan automáticamente a la tasa oficial del BCV del día. Puedes pagar por Pago Móvil o transferencia bancaria y te confirmamos por WhatsApp.</p>",
+            "row_content": "<p>Incluye 1 masajeador facial y de cuello modelo ES-1081, 1 cable de carga USB y manual de uso.</p>",
             "page": ""
           }
         },
         "collapsible-row-2": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Cuánto cuesta el envío y cuándo llega?",
+            "heading": "¿Cómo funciona el Pago Móvil y la tasa BCV?",
             "icon": "none",
-            "row_content": "<p>En combos de 2 o más unidades el envío a agencia MRW o Zoom es GRATIS. Para 1 unidad enviamos cobro en destino. Entrega estimada: 24 a 72 horas hábiles.</p>",
+            "row_content": "<p>Los precios se presentan en dólares con su equivalente en bolívares a la tasa oficial vigente del BCV. Puedes pagar por Pago Móvil o transferencia bancaria.</p>",
             "page": ""
           }
         },
         "collapsible-row-3": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Es recargable o necesita pilas?",
+            "heading": "¿Cuánto tarda el envío y por qué agencias envían?",
             "icon": "none",
-            "row_content": "<p>Es 100% recargable mediante cable USB-C incluido en la caja. Una sola carga rinde varias semanas de rutina diaria.</p>",
+            "row_content": "<p>Enviamos a toda Venezuela por MRW y Zoom con tiempo estimado de 24 a 72 horas hábiles tras confirmar el pago. En packs de 2 o 3 unidades el envío nacional está incluido.</p>",
             "page": ""
           }
         },
         "collapsible-row-4": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "¿Qué hago si llega con una falla?",
+            "heading": "¿Qué garantía tengo si llega con una falla?",
             "icon": "none",
-            "row_content": "<p>Tienes 30 días de garantía directa. Escríbenos por WhatsApp o desde la página de contacto con tu número de pedido y te atendemos en menos de 24 horas hábiles.</p>",
+            "row_content": "<p>Tienes 30 días de garantía por defectos de fabricación o daños de traslado. Escríbenos desde la página de Contacto con tu número de pedido y te respondemos en menos de 24 horas hábiles.</p>",
             "page": ""
           }
         }
@@ -206,8 +206,8 @@
   "order": [
     "main",
     "elara-pdp-tofu",
+    "elara-how-to",
     "elara-pdp-mofu",
-    "elara-reviews",
     "elara-pdp-bofu",
     "collapsible-content"
   ]

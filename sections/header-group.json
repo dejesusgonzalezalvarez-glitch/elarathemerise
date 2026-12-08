@@ -9,32 +9,16 @@
           "type": "announcement",
           "settings": {
             "link": "#elara-packs",
-            "text": "OFERTA DE LANZAMIENTO · 2DA UNIDAD CON 30% DE DESCUENTO"
-          }
-        },
-        "announcement-bar-1": {
-          "type": "announcement",
-          "settings": {
-            "link": "#elara-packs",
-            "text": "ENVÍO GRATIS EN COMBOS DE 2 O 3 UNIDADES A TODA VENEZUELA"
-          }
-        },
-        "announcement-bar-2": {
-          "type": "announcement",
-          "settings": {
-            "link": "#elara-packs",
-            "text": "HASTA 25% DE DESCUENTO EN COMBOS · PAGO MÓVIL A TASA BCV"
+            "text": "ENVÍOS A TODA VENEZUELA · PAGO MÓVIL A TASA OFICIAL BCV · HASTA 25% DE DESCUENTO EN PACKS"
           }
         }
       },
       "block_order": [
-        "announcement-bar-0",
-        "announcement-bar-1",
-        "announcement-bar-2"
+        "announcement-bar-0"
       ],
       "settings": {
-        "auto_rotate": true,
-        "change_slides_speed": 4,
+        "auto_rotate": false,
+        "change_slides_speed": 5,
         "color_scheme": "scheme-3",
         "show_line_separator": false,
         "show_social": false,
@@ -56,8 +40,8 @@
         "enable_country_selector": false,
         "enable_language_selector": false,
         "margin_bottom": 0,
-        "padding_top": 16,
-        "padding_bottom": 16
+        "padding_top": 14,
+        "padding_bottom": 14
       }
     }
   },

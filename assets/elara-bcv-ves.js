@@ -1,14 +1,15 @@
 /* ==========================================================================
-   ELARA VENEZUELA — Live BCV Rate (Bs.), Bundles & Cookie Consent
+   ELARA VENEZUELA — Live Official BCV Rate (with Date), Bundles, Gallery & Sticky ATC
    ========================================================================== */
 (function () {
   'use strict';
 
   var cfg = window.ELARA_CONFIG || {};
-  var CACHE_KEY = 'elara_bcv_rate_v1';
+  var CACHE_KEY = 'elara_bcv_rate_v2';
   var CACHE_TTL_MS = 30 * 60 * 1000;
-  var fallbackRate = parseFloat(cfg.bcvFallbackRate) || 52.0;
-  var currentRate = fallbackRate;
+  var manualRate = parseFloat(cfg.bcvFallbackRate);
+  var currentRate = !isNaN(manualRate) && manualRate > 1 ? manualRate : null;
+  var currentDateLabel = '';
 
   function formatUsd(amountUsd) {
     try {
@@ -27,17 +28,27 @@
   }
 
   function formatDualPrice(usd, rate) {
+    if (!rate || rate <= 1) return formatUsd(usd);
     return formatUsd(usd) + ' · ' + formatBs(usd * rate);
+  }
+
+  function formatApiDate(isoStr) {
+    if (!isoStr) return '';
+    try {
+      var d = new Date(isoStr);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleDateString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    } catch (e) {
+      return '';
+    }
   }
 
   function parseShopifyNumber(txt) {
     var clean = String(txt || '').replace(/[^\d.,]/g, '');
     if (!clean) return NaN;
     if (/,\d{2}$/.test(clean)) {
-      // Spanish decimal comma (e.g. 29,90 or 1.299,50)
       clean = clean.replace(/\./g, '').replace(',', '.');
     } else if (/\.\d{2}$/.test(clean)) {
-      // US decimal dot (e.g. 29.90 or 1,299.50)
       clean = clean.replace(/,/g, '');
     } else {
       clean = clean.replace(/[.,]/g, '');
@@ -45,16 +56,20 @@
     return parseFloat(clean);
   }
 
-  function renderAllPrices(rate) {
+  function renderAllPrices(rate, dateLabel) {
     currentRate = rate;
+    if (dateLabel) currentDateLabel = dateLabel;
     window.ELARA_BCV_RATE = rate;
 
-    document.querySelectorAll('[data-elara-bcv-display]').forEach(function (el) {
-      var nextTxt = 'Tasa BCV: Bs. ' + rate.toFixed(2);
-      if (el.textContent !== nextTxt) el.textContent = nextTxt;
-    });
+    var rateText = rate
+      ? 'Tasa oficial BCV: Bs. ' +
+        Math.round(rate).toLocaleString('es-VE', { maximumFractionDigits: 0 }) +
+        (currentDateLabel ? ' · ' + currentDateLabel : '')
+      : 'Precios en USD · Consulta equivalencia en Bs. a tasa BCV del día';
 
-    if (!cfg.bcvEnabled) return;
+    document.querySelectorAll('[data-elara-bcv-display]').forEach(function (el) {
+      if (el.textContent !== rateText) el.textContent = rateText;
+    });
 
     // 1. Explicit USD elements in custom Elara sections & bundles
     document.querySelectorAll('[data-elara-usd]').forEach(function (el) {
@@ -62,13 +77,14 @@
       if (isNaN(usd)) return;
       var prefix = el.getAttribute('data-elara-prefix') || '';
       var suffix = el.getAttribute('data-elara-suffix') || '';
-      var out = prefix + formatDualPrice(usd, rate) + suffix;
+      var out = prefix + formatDualPrice(usd, cfg.bcvEnabled ? rate : null) + suffix;
       if (el.textContent !== out) el.textContent = out;
     });
 
-    // 2. Native Shopify price elements (handles both dot and comma decimals)
+    if (!cfg.bcvEnabled || !rate) return;
     if (cfg.shopCurrency && cfg.shopCurrency.toUpperCase() === 'VES') return;
 
+    // 2. Native Shopify price elements
     document
       .querySelectorAll(
         '.price-item--regular, .price-item--sale, .totals__total-value, .cart-item__price-wrapper .price--end'
@@ -89,20 +105,32 @@
         var nextOut = formatDualPrice(usdVal, rate);
         if (el.textContent !== nextOut) el.textContent = nextOut;
       });
+
+    // Refresh sticky mobile price if present
+    document.querySelectorAll('[data-elara-sticky-price][data-usd]').forEach(function (el) {
+      var u = parseFloat(el.getAttribute('data-usd'));
+      if (!isNaN(u)) {
+        var next = formatDualPrice(u, rate);
+        if (el.textContent !== next) el.textContent = next;
+      }
+    });
   }
 
   function fetchBcvRate() {
-    if (!cfg.bcvEnabled) return;
+    if (!cfg.bcvEnabled) {
+      renderAllPrices(null, '');
+      return;
+    }
 
     try {
       var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
       if (cached && cached.rate && Date.now() - cached.ts < CACHE_TTL_MS) {
-        renderAllPrices(cached.rate);
+        renderAllPrices(cached.rate, cached.dateLabel || '');
         return;
       }
     } catch (e) {}
 
-    renderAllPrices(fallbackRate);
+    if (currentRate) renderAllPrices(currentRate, '');
 
     fetch('https://ve.dolarapi.com/v1/dolares/oficial')
       .then(function (r) {
@@ -110,28 +138,35 @@
       })
       .then(function (data) {
         var live = data && (parseFloat(data.promedio) || parseFloat(data.venta));
+        var dLabel = data ? formatApiDate(data.fechaActualizacion) : '';
         if (live && live > 1) {
           try {
-            sessionStorage.setItem(CACHE_KEY, JSON.stringify({ rate: live, ts: Date.now() }));
+            sessionStorage.setItem(
+              CACHE_KEY,
+              JSON.stringify({ rate: live, dateLabel: dLabel, ts: Date.now() })
+            );
           } catch (e) {}
-          renderAllPrices(live);
+          renderAllPrices(live, dLabel);
+        } else {
+          renderAllPrices(currentRate, '');
         }
       })
       .catch(function () {
-        renderAllPrices(fallbackRate);
+        renderAllPrices(currentRate, '');
       });
+  }
+
+  function hasValidWhatsApp() {
+    var phone = String(cfg.whatsappPhone || '').replace(/[^\d]/g, '');
+    return phone.length >= 10;
   }
 
   function buildWhatsAppUrl(message) {
     var phone = String(cfg.whatsappPhone || '').replace(/[^\d]/g, '');
-    var encoded = encodeURIComponent(message);
-    if (phone.length >= 10) {
-      return 'https://wa.me/' + phone + '?text=' + encoded;
-    }
-    return 'https://wa.me/?text=' + encoded;
+    if (phone.length < 10) return '/pages/contact';
+    return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
   }
 
-  // Interactive Bundle Selectors (Home & PDP)
   function initBundles() {
     document.querySelectorAll('[data-elara-bundle-widget]').forEach(function (widget) {
       var cards = widget.querySelectorAll('[data-elara-bundle-option]');
@@ -154,27 +189,36 @@
         card.setAttribute('aria-pressed', 'true');
 
         var qty = parseInt(card.getAttribute('data-qty') || '1', 10);
-        var packName = card.getAttribute('data-pack-name') || 'Pack';
+        var packName = card.getAttribute('data-pack-name') || '1 Unidad';
         var totalUsd = parseFloat(card.getAttribute('data-total-usd') || '0');
         var freeShip = card.getAttribute('data-free-shipping') === 'true';
 
-        // If inside a Shopify product page, sync native quantity input
-        var pdpForm = widget.closest('.product__info-container');
-        if (pdpForm) {
-          var qtyInput = pdpForm.querySelector('input[name="quantity"]');
+        // Sync native Shopify product quantity input (if on PDP)
+        var pdpContainer = widget.closest('.product__info-container');
+        if (pdpContainer) {
+          var qtyInput = pdpContainer.querySelector('input[name="quantity"]');
           if (qtyInput) {
             qtyInput.value = String(qty);
             qtyInput.dispatchEvent(new Event('change', { bubbles: true }));
           }
         }
 
-        if (callout) {
-          callout.textContent = freeShip
-            ? 'Envío GRATIS incluido a agencia MRW / Zoom.'
-            : 'Sugerencia: elige el combo de 2 o 3 unidades para envío GRATIS y hasta 25% de descuento.';
+        // Sync Mobile Sticky ATC Bar if present
+        var stickyPack = document.querySelector('[data-elara-sticky-pack]');
+        var stickyPrice = document.querySelector('[data-elara-sticky-price]');
+        if (stickyPack) stickyPack.textContent = packName;
+        if (stickyPrice) {
+          stickyPrice.setAttribute('data-usd', String(totalUsd));
+          stickyPrice.textContent = formatDualPrice(totalUsd, currentRate);
         }
 
-        if (waBtn) {
+        if (callout) {
+          callout.textContent = freeShip
+            ? 'Envío nacional incluido por MRW o Zoom al elegir este pack.'
+            : 'Envío nacional por MRW o Zoom (cobro en destino en 1 unidad).';
+        }
+
+        if (waBtn && hasValidWhatsApp()) {
           var totalDual = formatDualPrice(totalUsd, currentRate);
           var msg =
             'Hola Elara, quiero pedir: ' +
@@ -194,6 +238,12 @@
         card.addEventListener('click', function () {
           syncSelection(card);
         });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            syncSelection(card);
+          }
+        });
       });
 
       if (addBtn) {
@@ -209,21 +259,25 @@
 
           var origText = addBtn.textContent;
           addBtn.disabled = true;
-          addBtn.textContent = 'Agregando al carrito...';
+          addBtn.textContent = 'Añadiendo al carrito...';
 
-          fetch((window.routes && window.routes.cart_add_url ? window.routes.cart_add_url : '/cart/add') + '.js', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({
-              items: [
-                {
-                  id: parseInt(variantId, 10),
-                  quantity: qty,
-                  properties: { Pack: packName },
-                },
-              ],
-            }),
-          })
+          fetch(
+            (window.routes && window.routes.cart_add_url ? window.routes.cart_add_url : '/cart/add') +
+              '.js',
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({
+                items: [
+                  {
+                    id: parseInt(variantId, 10),
+                    quantity: qty,
+                    properties: { Pack: packName },
+                  },
+                ],
+              }),
+            }
+          )
             .then(function (res) {
               if (!res.ok) throw new Error('cart_error');
               window.location.href = (window.routes && window.routes.cart_url) || '/cart';
@@ -242,29 +296,21 @@
       if (initial) syncSelection(initial);
     });
 
-    // Standalone WhatsApp product buttons
-    document.querySelectorAll('[data-elara-pdp-wa]').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        var title = btn.getAttribute('data-product-title') || document.title;
-        var form = btn.closest('.product__info-container');
-        var qty = 1;
-        if (form) {
-          var q = form.querySelector('input[name="quantity"]');
-          if (q && parseInt(q.value, 10) > 0) qty = parseInt(q.value, 10);
+    // Mobile Sticky ATC trigger
+    var stickyBtn = document.querySelector('[data-elara-sticky-submit]');
+    if (stickyBtn) {
+      document.body.classList.add('elara-has-sticky-atc');
+      stickyBtn.addEventListener('click', function () {
+        var nativeSubmit = document.querySelector('product-form button[type="submit"]');
+        if (nativeSubmit && !nativeSubmit.disabled) {
+          nativeSubmit.click();
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        var msg =
-          'Hola Elara, quiero comprar por WhatsApp: ' +
-          title +
-          ' (Cantidad: ' +
-          qty +
-          '). ¿Me confirmas el total en Bs. a tasa BCV y datos de Pago Móvil? Mi ciudad es: ';
-        window.open(buildWhatsAppUrl(msg), '_blank', 'noopener');
       });
-    });
+    }
   }
 
-  // Clean non-blocking Cookie Banner
   function initCookies() {
     var banner = document.getElementById('ElaraCookieBanner');
     if (!banner) return;
@@ -286,57 +332,7 @@
     });
   }
 
-  // Hero Carousel + Bundle Mini-Gallery
-  function initCarouselAndGallery() {
-    document.querySelectorAll('[data-elara-carousel]').forEach(function (root) {
-      var slides = root.querySelectorAll('[data-elara-slide]');
-      var dots = root.querySelectorAll('[data-elara-dot]');
-      var prev = root.querySelector('[data-elara-prev]');
-      var next = root.querySelector('[data-elara-next]');
-      if (slides.length < 2) return;
-
-      var idx = 0;
-      var timer = null;
-
-      function goTo(n) {
-        idx = (n + slides.length) % slides.length;
-        slides.forEach(function (s, i) {
-          s.classList.toggle('is-active', i === idx);
-        });
-        dots.forEach(function (d, i) {
-          d.classList.toggle('is-active', i === idx);
-        });
-      }
-
-      function restartAuto() {
-        if (timer) clearInterval(timer);
-        timer = setInterval(function () {
-          goTo(idx + 1);
-        }, 6500);
-      }
-
-      if (prev) {
-        prev.addEventListener('click', function () {
-          goTo(idx - 1);
-          restartAuto();
-        });
-      }
-      if (next) {
-        next.addEventListener('click', function () {
-          goTo(idx + 1);
-          restartAuto();
-        });
-      }
-      dots.forEach(function (d, i) {
-        d.addEventListener('click', function () {
-          goTo(i);
-          restartAuto();
-        });
-      });
-
-      restartAuto();
-    });
-
+  function initGalleries() {
     document.querySelectorAll('[data-elara-thumb]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var wrap = btn.closest('.elara-bundle-media');
@@ -349,6 +345,7 @@
         });
       });
     });
+
     document.querySelectorAll('[data-elara-pdp-gallery]').forEach(function (gallery) {
       var mainImg = gallery.querySelector('[data-elara-pdp-main]');
       var captionEl = gallery.querySelector('[data-elara-pdp-caption]');
@@ -387,9 +384,9 @@
     fetchBcvRate();
     initBundles();
     initCookies();
-    initCarouselAndGallery();
+    initGalleries();
 
-    // Re-apply Bs. conversion only on cart/variant updates with safe debounce (zero CPU loop)
+    // Safe debounced observer only on cart-drawer
     var debounceTimer = null;
     var cartDrawer = document.querySelector('cart-drawer');
     if (cartDrawer && cfg.bcvEnabled) {
@@ -397,9 +394,9 @@
         if (debounceTimer) clearTimeout(debounceTimer);
         debounceTimer = setTimeout(function () {
           observer.disconnect();
-          renderAllPrices(currentRate);
+          renderAllPrices(currentRate, currentDateLabel);
           observer.observe(cartDrawer, { childList: true, subtree: true });
-        }, 200);
+        }, 220);
       });
       observer.observe(cartDrawer, { childList: true, subtree: true });
     }
