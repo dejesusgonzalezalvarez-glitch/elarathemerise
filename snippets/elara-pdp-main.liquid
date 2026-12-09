@@ -374,9 +374,12 @@
     display: block;
   }
 
-  /* Bloque inferior izquierdo en escritorio para equilibrar ambas columnas */
+  /* Resumen técnico y contenido de la caja (visible en móvil tras acordeones y en columna izquierda en escritorio) */
   .elara__left-extras {
-    display: none;
+    display: grid;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
   }
 
   .elara__specs-card {
@@ -896,12 +899,20 @@
 
     .elara__grid {
       grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-      gap: 48px;
+      grid-template-rows: auto 1fr;
+      column-gap: 48px;
+      row-gap: 20px;
     }
 
     .elara__gallery {
-      position: sticky;
-      top: 24px;
+      grid-column: 1;
+      grid-row: 1;
+      position: static;
+    }
+
+    .elara__info {
+      grid-column: 2;
+      grid-row: 1 / span 2;
     }
 
     .elara__thumb {
@@ -911,9 +922,10 @@
     }
 
     .elara__left-extras {
-      display: grid;
-      gap: 14px;
-      margin-top: 12px;
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+      margin-top: 0;
     }
 
     .elara__sticky {
@@ -1016,39 +1028,6 @@
           <button type="button" class="elara__thumb" data-elara-thumb="6" aria-label="Ver imagen 7"><img src="{{ img_7 }}" alt="Doble ángulo" loading="lazy" width="120" height="120"></button>
           <button type="button" class="elara__thumb" data-elara-thumb="7" aria-label="Ver imagen 8"><img src="{{ img_8 }}" alt="Cabezal curvo" loading="lazy" width="120" height="120"></button>
           <button type="button" class="elara__thumb" data-elara-thumb="8" aria-label="Ver imagen 9"><img src="{{ img_9 }}" alt="Pack 2 unidades" loading="lazy" width="120" height="120"></button>
-        </div>
-
-        <div class="elara__left-extras" aria-label="Resumen técnico y contenido de la caja">
-          <div class="elara__specs-card">
-            <p class="elara__specs-eyebrow">Resumen del dispositivo · ES-1081</p>
-            <div class="elara__specs-grid">
-              <div>
-                <span class="elara__spec-val">5 minutos</span>
-                <span class="elara__spec-lbl">Rutina diaria en rostro y cuello</span>
-              </div>
-              <div>
-                <span class="elara__spec-val">4 modos</span>
-                <span class="elara__spec-lbl">CLEAN, EMS, HOT y EYE</span>
-              </div>
-              <div>
-                <span class="elara__spec-val">Cabezal curvo</span>
-                <span class="elara__spec-lbl">Acabado metálico ergonómico</span>
-              </div>
-              <div>
-                <span class="elara__spec-val">Carga USB</span>
-                <span class="elara__spec-lbl">Portátil y listo en casa</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="elara__box-card">
-            <p class="elara__specs-eyebrow">Qué incluye tu pedido</p>
-            <ul class="elara__box-list">
-              <li><span class="elara__box-num">01</span><span>Masajeador facial y de cuello Elara ES-1081</span></li>
-              <li><span class="elara__box-num">02</span><span>Cable de carga USB</span></li>
-              <li><span class="elara__box-num">03</span><span>Manual de uso y caja de presentación oficial</span></li>
-            </ul>
-          </div>
         </div>
       </div>
 
@@ -1225,6 +1204,39 @@
               Incluye 1 masajeador facial portátil modelo ES-1081, 1 cable de carga USB y 1 manual de uso en su caja oficial. Cuenta con cobertura por defectos de fabricación e incidencias durante el traslado conforme a nuestra política vigente.
             </div>
           </details>
+        </div>
+      </div>
+
+      <div class="elara__left-extras" aria-label="Resumen técnico y contenido de la caja">
+        <div class="elara__specs-card">
+          <p class="elara__specs-eyebrow">Resumen del dispositivo · ES-1081</p>
+          <div class="elara__specs-grid">
+            <div>
+              <span class="elara__spec-val">5 minutos</span>
+              <span class="elara__spec-lbl">Rutina diaria en rostro y cuello</span>
+            </div>
+            <div>
+              <span class="elara__spec-val">4 modos</span>
+              <span class="elara__spec-lbl">CLEAN, EMS, HOT y EYE</span>
+            </div>
+            <div>
+              <span class="elara__spec-val">Cabezal curvo</span>
+              <span class="elara__spec-lbl">Acabado metálico ergonómico</span>
+            </div>
+            <div>
+              <span class="elara__spec-val">Carga USB</span>
+              <span class="elara__spec-lbl">Portátil y listo en casa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="elara__box-card">
+          <p class="elara__specs-eyebrow">Qué incluye tu pedido</p>
+          <ul class="elara__box-list">
+            <li><span class="elara__box-num">01</span><span>Masajeador facial y de cuello Elara ES-1081</span></li>
+            <li><span class="elara__box-num">02</span><span>Cable de carga USB</span></li>
+            <li><span class="elara__box-num">03</span><span>Manual de uso y caja de presentación oficial</span></li>
+          </ul>
         </div>
       </div>
     </div>
