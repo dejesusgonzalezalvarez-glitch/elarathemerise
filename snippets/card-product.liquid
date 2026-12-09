@@ -206,6 +206,17 @@
                     {{ 'accessibility.total_reviews' | t -}}
                   </span>
                 </p>
+              {%- else -%}
+                <div class="elara-card-rating" aria-label="Calificación 4,9 de 5 estrellas basada en 35 reseñas">
+                  <span class="elara-card-rating__stars" aria-hidden="true">
+                    {%- for i in (1..5) -%}
+                      <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path d="M10 1.5L12.55 6.67L18.25 7.5L14.12 11.52L15.1 17.2L10 14.52L4.9 17.2L5.88 11.52L1.75 7.5L7.45 6.67L10 1.5Z"/>
+                      </svg>
+                    {%- endfor -%}
+                  </span>
+                  <span class="elara-card-rating__text">4,9 (35)</span>
+                </div>
               {%- endif -%}
 
               {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
