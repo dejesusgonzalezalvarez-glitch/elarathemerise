@@ -80,19 +80,37 @@
     overflow: hidden;
   }
 
-  .elara__panel {
-    position: absolute;
-    inset: 0;
+  .elara__track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    scrollbar-width: none;
+  }
+
+  .elara__track::-webkit-scrollbar {
     display: none;
+  }
+
+  .elara__panel {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 24px;
     background: var(--g1);
     color: var(--ink);
-  }
-
-  .elara__panel.is-active {
-    display: flex;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    overflow: hidden;
   }
 
   .elara__panel--dark {
@@ -109,6 +127,63 @@
     display: block;
     z-index: 2;
     background: var(--white);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  /* Contador estilo Instagram (1 / 9) y puntos en móvil */
+  .elara__counter {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 4;
+    background: rgba(13, 13, 13, 0.72);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  .elara__dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 2px 0;
+  }
+
+  .elara__dot {
+    appearance: none;
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #d4d4d4;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .elara__dot.is-active {
+    background: var(--black);
+    transform: scale(1.25);
+  }
+
+  @media (max-width: 859px) {
+    .elara__nav {
+      display: none !important;
+    }
+  }
+
+  @media (min-width: 860px) {
+    .elara__counter,
+    .elara__dots {
+      display: none;
+    }
   }
 
   .elara__panel-top {
@@ -719,6 +794,8 @@
       <!-- GALERÍA CON FOTOS 1080P Y RESPALDO GRÁFICO DE MARCA -->
       <div class="elara__gallery">
         <div class="elara__stage">
+          <div class="elara__counter" data-elara-counter aria-hidden="true">1 / 9</div>
+          <div class="elara__track" data-elara-track>
           <div class="elara__panel is-active" id="elara-panel-0" role="tabpanel" data-img="{{ img_1 }}" data-alt="Masajeador facial 4 en 1 Elara ES-1081 · Vista principal">
             <div class="elara__panel-top"><span class="elara__wordmark">ELARA</span><span>MODELO ES-1081</span></div>
             <div class="elara__panel-main">
@@ -760,6 +837,7 @@
           <div class="elara__panel" id="elara-panel-6" role="tabpanel" data-img="{{ img_7 }}" data-alt="Vista frontal y trasera del masajeador ES-1081"></div>
           <div class="elara__panel" id="elara-panel-7" role="tabpanel" data-img="{{ img_8 }}" data-alt="Detalle del cabezal curvo metálico"></div>
           <div class="elara__panel" id="elara-panel-8" role="tabpanel" data-img="{{ img_9 }}" data-alt="Pack de 2 unidades Elara ES-1081"></div>
+          </div>
 
           <button type="button" class="elara__nav elara__nav--prev" data-elara-prev aria-label="Imagen anterior">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -771,6 +849,12 @@
               <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
+        </div>
+
+        <div class="elara__dots" role="group" aria-label="Indicadores de imágenes">
+          {%- for d in (0..8) -%}
+            <button type="button" class="elara__dot{% if d == 0 %} is-active{% endif %}" data-elara-dot="{{ d }}" aria-label="Ir a imagen {{ d | plus: 1 }}"></button>
+          {%- endfor -%}
         </div>
 
         <div class="elara__tabs" role="tablist" aria-label="Vistas destacadas del producto">
@@ -972,10 +1056,13 @@
     };
     var USE_QUANTITY_PACKS = true;
 
-    /* 1. Galería: carga de fotos 1080p vía data-img + pestañas + miniaturas + flechas */
+    /* 1. Galería swipeable tipo Instagram: track nativo + puntos + contador + pestañas + miniaturas */
+    var track = root.querySelector('[data-elara-track]');
     var panels = Array.prototype.slice.call(root.querySelectorAll('.elara__panel'));
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-elara-slide]'));
     var thumbs = Array.prototype.slice.call(root.querySelectorAll('[data-elara-thumb]'));
+    var dots = Array.prototype.slice.call(root.querySelectorAll('[data-elara-dot]'));
+    var counterEl = root.querySelector('[data-elara-counter]');
     var prevBtn = root.querySelector('[data-elara-prev]');
     var nextBtn = root.querySelector('[data-elara-next]');
     var currentSlide = 0;
@@ -986,10 +1073,11 @@
       var img = document.createElement('img');
       img.className = 'elara__panel-photo';
       img.alt = panel.getAttribute('data-alt') || 'Masajeador facial 4 en 1 Elara ES-1081';
-      img.loading = idx === 0 ? 'eager' : 'lazy';
+      img.loading = idx <= 1 ? 'eager' : 'lazy';
       if (idx === 0) img.setAttribute('fetchpriority', 'high');
       img.width = 1080;
       img.height = 1080;
+      img.draggable = false;
       img.onerror = function () {
         if (img.parentNode) img.parentNode.removeChild(img);
       };
@@ -997,11 +1085,12 @@
       panel.appendChild(img);
     });
 
-    function goToSlide(index) {
+    function syncSlideUI(index) {
       if (!panels.length) return;
-      currentSlide = (index + panels.length) % panels.length;
-      panels.forEach(function (p, i) {
-        p.classList.toggle('is-active', i === currentSlide);
+      currentSlide = Math.max(0, Math.min(panels.length - 1, index));
+      if (counterEl) counterEl.textContent = (currentSlide + 1) + ' / ' + panels.length;
+      dots.forEach(function (d, i) {
+        d.classList.toggle('is-active', i === currentSlide);
       });
       tabs.forEach(function (t) {
         var target = parseInt(t.getAttribute('data-elara-slide'), 10);
@@ -1016,6 +1105,28 @@
       });
     }
 
+    function goToSlide(index) {
+      if (!panels.length) return;
+      var target = (index + panels.length) % panels.length;
+      syncSlideUI(target);
+      if (track && track.clientWidth > 0) {
+        track.scrollTo({ left: target * track.clientWidth, behavior: 'smooth' });
+      }
+    }
+
+    if (track) {
+      var scrollRaf = null;
+      track.addEventListener('scroll', function () {
+        if (scrollRaf) return;
+        scrollRaf = window.requestAnimationFrame(function () {
+          scrollRaf = null;
+          if (!track.clientWidth) return;
+          var idx = Math.round(track.scrollLeft / track.clientWidth);
+          if (idx !== currentSlide) syncSlideUI(idx);
+        });
+      }, { passive: true });
+    }
+
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         goToSlide(parseInt(tab.getAttribute('data-elara-slide'), 10) || 0);
@@ -1025,6 +1136,12 @@
     thumbs.forEach(function (th) {
       th.addEventListener('click', function () {
         goToSlide(parseInt(th.getAttribute('data-elara-thumb'), 10) || 0);
+      });
+    });
+
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        goToSlide(parseInt(dot.getAttribute('data-elara-dot'), 10) || 0);
       });
     });
 
