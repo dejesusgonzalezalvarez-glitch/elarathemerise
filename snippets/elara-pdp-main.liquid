@@ -385,13 +385,23 @@
   }
 
   .elara__title {
-    margin: 0 0 10px;
+    margin: 0 0 8px;
     font-family: var(--font-heading-family, "DM Sans", sans-serif);
-    font-size: clamp(28px, 4.4vw, 44px);
+    font-size: clamp(24px, 3.4vw, 34px);
     font-weight: 700;
-    line-height: 1.06;
+    line-height: 1.12;
     letter-spacing: -0.025em;
     color: var(--black);
+  }
+
+  .elara__hero-price {
+    margin: 0 0 12px;
+    font-family: var(--font-heading-family, "DM Sans", sans-serif);
+    font-size: clamp(34px, 4.6vw, 44px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: #000000;
   }
 
   .elara__rating-link {
@@ -796,10 +806,10 @@
         <div class="elara__stage">
           <div class="elara__counter" data-elara-counter aria-hidden="true">1 / 9</div>
           <div class="elara__track" data-elara-track>
-          <div class="elara__panel is-active" id="elara-panel-0" role="tabpanel" data-img="{{ img_1 }}" data-alt="Masajeador facial 4 en 1 Elara ES-1081 · Vista principal">
+          <div class="elara__panel is-active" id="elara-panel-0" role="tabpanel" data-img="{{ img_1 }}" data-alt="Masajeador Facial Elara ES-1081 · Vista principal">
             <div class="elara__panel-top"><span class="elara__wordmark">ELARA</span><span>MODELO ES-1081</span></div>
             <div class="elara__panel-main">
-              <p class="elara__panel-big">4 en 1<br>rostro y cuello.</p>
+              <p class="elara__panel-big">Rostro y cuello<br>cada día.</p>
               <p class="elara__panel-sub">Cabezal curvo metálico con intensidad ajustable para tu rutina diaria de 5 minutos en casa.</p>
             </div>
             <div class="elara__panel-foot"><span>CLEAN · EMS · HOT · EYE</span><span>RECARGABLE USB</span></div>
@@ -858,7 +868,7 @@
         </div>
 
         <div class="elara__tabs" role="tablist" aria-label="Vistas destacadas del producto">
-          <button type="button" class="elara__tab" role="tab" aria-selected="true" data-elara-slide="0">4 en 1</button>
+          <button type="button" class="elara__tab" role="tab" aria-selected="true" data-elara-slide="0">Producto</button>
           <button type="button" class="elara__tab" role="tab" aria-selected="false" data-elara-slide="1">Modos</button>
           <button type="button" class="elara__tab" role="tab" aria-selected="false" data-elara-slide="2">Uso</button>
           <button type="button" class="elara__tab" role="tab" aria-selected="false" data-elara-slide="3">Incluye</button>
@@ -880,7 +890,8 @@
       <!-- COMPRA Y DETALLES -->
       <div class="elara__info">
         <p class="elara__brand">ELARA</p>
-        <h1 class="elara__title" id="elara-pdp-title">Masajeador facial 4 en 1 Elara</h1>
+        <h1 class="elara__title" id="elara-pdp-title">Masajeador Facial Elara</h1>
+        <p class="elara__hero-price" data-elara-hero-price>$49</p>
 
         <a class="elara__rating-link" href="#elr-resenas">
           <span class="elara__stars" aria-label="Calificación 4,9 de 5 estrellas">
@@ -1072,7 +1083,7 @@
       if (!imgUrl) return;
       var img = document.createElement('img');
       img.className = 'elara__panel-photo';
-      img.alt = panel.getAttribute('data-alt') || 'Masajeador facial 4 en 1 Elara ES-1081';
+      img.alt = panel.getAttribute('data-alt') || 'Masajeador Facial Elara ES-1081';
       img.loading = idx <= 1 ? 'eager' : 'lazy';
       if (idx === 0) img.setAttribute('fetchpriority', 'high');
       img.width = 1080;
@@ -1150,6 +1161,7 @@
 
     /* 2. Selector de packs y sincronización de precio */
     var packs = root.querySelectorAll('[data-elara-pack]');
+    var heroPriceEl = root.querySelector('[data-elara-hero-price]');
     var buyBtn = root.querySelector('[data-elara-buy]');
     var statusEl = root.querySelector('[data-elara-status]');
     var stickyBar = root.querySelector('[data-elara-sticky]');
@@ -1163,6 +1175,7 @@
 
     function syncBuyUI() {
       var ctaText = 'Comprar ahora · $' + selectedPrice;
+      if (heroPriceEl) heroPriceEl.textContent = '$' + selectedPrice;
       if (buyBtn) buyBtn.textContent = ctaText;
       if (stickyBtn) stickyBtn.textContent = ctaText;
       if (stickyPack) stickyPack.textContent = selectedLabel;
