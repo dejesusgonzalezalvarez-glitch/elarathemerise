@@ -1,23 +1,166 @@
-{%- if settings.elara_cookie_banner_enabled -%}
-  <aside
-    id="ElaraCookieBanner"
-    class="elara-cookie-banner"
-    role="dialog"
-    aria-label="Preferencias de cookies"
-    hidden
-  >
-    <p class="elara-cookie-banner__title">Privacidad y cookies</p>
-    <p class="elara-cookie-banner__text">
-      Usamos cookies esenciales para el funcionamiento del carrito y cookies analíticas básicas para mejorar la tienda. Consulta nuestra
-      <a href="/pages/politica-de-privacidad">Política de Privacidad</a>.
-    </p>
-    <div class="elara-cookie-banner__actions">
-      <button type="button" class="elara-cookie-btn elara-cookie-btn--accept" data-cookie-choice="all">
-        Aceptar todas
-      </button>
-      <button type="button" class="elara-cookie-btn elara-cookie-btn--essential" data-cookie-choice="essential">
-        Solo esenciales
-      </button>
-    </div>
-  </aside>
-{%- endif -%}
+<style>
+  .elara-cookies {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 120;
+    max-width: 460px;
+    background: #FFFFFF;
+    color: #1A1A1A;
+    border: 1px solid rgba(13, 13, 13, 0.12);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 18px 44px rgba(13, 13, 13, 0.16);
+    font-family: var(--font-body-family, "DM Sans", sans-serif);
+    box-sizing: border-box;
+  }
+
+  .elara-cookies[hidden] {
+    display: none !important;
+  }
+
+  .elara-cookies__title {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0D0D0D;
+    line-height: 1.3;
+  }
+
+  .elara-cookies__text {
+    margin: 0 0 16px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #555555;
+  }
+
+  .elara-cookies__link {
+    color: #0D0D0D;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .elara-cookies__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .elara-cookies__btn {
+    appearance: none;
+    flex: 1 1 130px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    text-align: center;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+  }
+
+  .elara-cookies__btn:focus-visible {
+    outline: 2px solid #0D0D0D;
+    outline-offset: 2px;
+  }
+
+  .elara-cookies__btn--accept {
+    background: #9B72CF;
+    color: #FFFFFF;
+    border: 1px solid #9B72CF;
+  }
+
+  .elara-cookies__btn--accept:hover {
+    background: #885EC0;
+    border-color: #885EC0;
+  }
+
+  .elara-cookies__btn--reject {
+    background: #FFFFFF;
+    color: #0D0D0D;
+    border: 1px solid #0D0D0D;
+  }
+
+  .elara-cookies__btn--reject:hover {
+    background: #F5F5F5;
+  }
+
+  @media (min-width: 750px) {
+    .elara-cookies {
+      left: 24px;
+      right: auto;
+      bottom: 24px;
+    }
+  }
+</style>
+
+<aside
+  class="elara-cookies"
+  id="elara-cookie-banner"
+  role="dialog"
+  aria-label="Política de cookies"
+  aria-live="polite"
+  hidden
+>
+  <p class="elara-cookies__title">Política de cookies</p>
+  <p class="elara-cookies__text">
+    Utilizamos cookies esenciales para el funcionamiento del carrito y cookies analíticas para mejorar tu experiencia en Elara. Puedes consultar los detalles en nuestra
+    <a class="elara-cookies__link" href="/pages/politica-de-privacidad#politica-de-cookies">Política de cookies</a>.
+  </p>
+  <div class="elara-cookies__actions">
+    <button type="button" class="elara-cookies__btn elara-cookies__btn--accept" data-elara-cookie-accept>
+      Aceptar
+    </button>
+    <button type="button" class="elara-cookies__btn elara-cookies__btn--reject" data-elara-cookie-reject>
+      Rechazar
+    </button>
+  </div>
+</aside>
+
+<script>
+  (function () {
+    var banner = document.getElementById('elara-cookie-banner');
+    if (!banner || banner.dataset.elaraCookieInit === '1') return;
+    banner.dataset.elaraCookieInit = '1';
+
+    var COOKIE_NAME = 'elara_cookie_consent';
+
+    function getConsent() {
+      var match = document.cookie.match(new RegExp('(?:^|; )' + COOKIE_NAME + '=([^;]*)'));
+      return match ? decodeURIComponent(match[1]) : '';
+    }
+
+    function setConsent(value) {
+      document.cookie = COOKIE_NAME + '=' + encodeURIComponent(value) + '; max-age=15552000; path=/; SameSite=Lax';
+      if (window.Shopify && window.Shopify.customerPrivacy && typeof window.Shopify.customerPrivacy.setTrackingConsent === 'function') {
+        var accepted = value === 'accepted';
+        try {
+          window.Shopify.customerPrivacy.setTrackingConsent({
+            analytics: accepted,
+            marketing: accepted,
+            preferences: accepted
+          }, function () {});
+        } catch (e) {}
+      }
+      banner.hidden = true;
+    }
+
+    if (!getConsent()) {
+      banner.hidden = false;
+    }
+
+    var acceptBtn = banner.querySelector('[data-elara-cookie-accept]');
+    var rejectBtn = banner.querySelector('[data-elara-cookie-reject]');
+    if (acceptBtn) acceptBtn.addEventListener('click', function () { setConsent('accepted'); });
+    if (rejectBtn) rejectBtn.addEventListener('click', function () { setConsent('rejected'); });
+
+    document.addEventListener('click', function (e) {
+      if (e.target && e.target.closest('[data-elara-cookie-reopen]')) {
+        banner.hidden = false;
+      }
+    });
+  })();
+</script>
