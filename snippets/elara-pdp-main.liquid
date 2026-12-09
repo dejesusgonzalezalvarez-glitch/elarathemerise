@@ -374,6 +374,80 @@
     display: block;
   }
 
+  /* Bloque inferior izquierdo en escritorio para equilibrar ambas columnas */
+  .elara__left-extras {
+    display: none;
+  }
+
+  .elara__specs-card {
+    background: var(--g1);
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+  }
+
+  .elara__specs-eyebrow {
+    margin: 0 0 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--g4);
+  }
+
+  .elara__specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+  }
+
+  .elara__spec-val {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.2;
+  }
+
+  .elara__spec-lbl {
+    display: block;
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: var(--g4);
+    line-height: 1.4;
+  }
+
+  .elara__box-card {
+    background: var(--white);
+    border: 1px solid var(--g2);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+  }
+
+  .elara__box-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .elara__box-list li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 10px;
+    align-items: baseline;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  .elara__box-num {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--g4);
+  }
+
   /* Columna de compra */
   .elara__brand {
     margin: 0 0 8px;
@@ -784,6 +858,12 @@
       height: 66px;
     }
 
+    .elara__left-extras {
+      display: grid;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
     .elara__sticky {
       display: none !important;
     }
@@ -884,6 +964,39 @@
           <button type="button" class="elara__thumb" data-elara-thumb="6" aria-label="Ver imagen 7"><img src="{{ img_7 }}" alt="Doble ángulo" loading="lazy" width="120" height="120"></button>
           <button type="button" class="elara__thumb" data-elara-thumb="7" aria-label="Ver imagen 8"><img src="{{ img_8 }}" alt="Cabezal curvo" loading="lazy" width="120" height="120"></button>
           <button type="button" class="elara__thumb" data-elara-thumb="8" aria-label="Ver imagen 9"><img src="{{ img_9 }}" alt="Pack 2 unidades" loading="lazy" width="120" height="120"></button>
+        </div>
+
+        <div class="elara__left-extras" aria-label="Resumen técnico y contenido de la caja">
+          <div class="elara__specs-card">
+            <p class="elara__specs-eyebrow">Resumen del dispositivo · ES-1081</p>
+            <div class="elara__specs-grid">
+              <div>
+                <span class="elara__spec-val">5 minutos</span>
+                <span class="elara__spec-lbl">Rutina diaria en rostro y cuello</span>
+              </div>
+              <div>
+                <span class="elara__spec-val">4 modos</span>
+                <span class="elara__spec-lbl">CLEAN, EMS, HOT y EYE</span>
+              </div>
+              <div>
+                <span class="elara__spec-val">Cabezal curvo</span>
+                <span class="elara__spec-lbl">Acabado metálico ergonómico</span>
+              </div>
+              <div>
+                <span class="elara__spec-val">Carga USB</span>
+                <span class="elara__spec-lbl">Portátil y listo en casa</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="elara__box-card">
+            <p class="elara__specs-eyebrow">Qué incluye tu pedido</p>
+            <ul class="elara__box-list">
+              <li><span class="elara__box-num">01</span><span>Masajeador facial y de cuello Elara ES-1081</span></li>
+              <li><span class="elara__box-num">02</span><span>Cable de carga USB</span></li>
+              <li><span class="elara__box-num">03</span><span>Manual de uso y caja de presentación oficial</span></li>
+            </ul>
+          </div>
         </div>
       </div>
 
