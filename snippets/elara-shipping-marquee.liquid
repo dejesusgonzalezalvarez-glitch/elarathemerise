@@ -1,0 +1,79 @@
+<style>
+  .elara-marquee {
+    width: 100%;
+    background: #0D0D0D;
+    color: #FFFFFF;
+    overflow: hidden;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    font-family: var(--font-body-family, "DM Sans", sans-serif);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .elara-marquee__track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    will-change: transform;
+    animation: elaraMarqueeLTR 42s linear infinite;
+  }
+
+  .elara-marquee__group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .elara-marquee__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding-right: 18px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #FFFFFF;
+  }
+
+  .elara-marquee__sep {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    flex-shrink: 0;
+  }
+
+  @keyframes elaraMarqueeLTR {
+    0% {
+      transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+      transform: translate3d(0%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .elara-marquee__track {
+      animation: none;
+      transform: none;
+    }
+  }
+</style>
+
+<div class="elara-marquee" role="region" aria-label="Información de envíos y entregas">
+  <div class="elara-marquee__track">
+    {%- for copy in (1..2) -%}
+      <div class="elara-marquee__group"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+        {%- for rep in (1..2) -%}
+          <span class="elara-marquee__item">Envíos a nivel nacional en Venezuela con MRW y Zoom<span class="elara-marquee__sep"></span></span>
+          <span class="elara-marquee__item">Entrega estimada hasta 20 días hasta tus manos<span class="elara-marquee__sep"></span></span>
+          <span class="elara-marquee__item">Pago coordinado por WhatsApp a tasa BCV del día<span class="elara-marquee__sep"></span></span>
+          <span class="elara-marquee__item">Garantía por defectos de fabricación y daños en traslado<span class="elara-marquee__sep"></span></span>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>

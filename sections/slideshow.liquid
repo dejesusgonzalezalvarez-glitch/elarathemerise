@@ -36,8 +36,19 @@
 
 <style>
   /* Non-overlapping split layout for Elara hero slideshow (desktop: 2 cols, mobile: stacked) */
+  #Slider-{{ section.id }}.elara-hero-slider {
+    gap: 0 !important;
+    column-gap: 0 !important;
+    row-gap: 0 !important;
+  }
+
   #Slider-{{ section.id }}.elara-hero-slider .slideshow__slide {
     background: #FFFFFF;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    margin: 0 !important;
   }
 
   #Slider-{{ section.id }}.elara-hero-slider .elara-hero-slide-inner {
