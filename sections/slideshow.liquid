@@ -279,7 +279,7 @@
           <div class="slideshow__text banner__box content-container content-container--full-width-mobile color-{{ block.settings.color_scheme }} gradient slideshow__text--{{ block.settings.text_alignment }} slideshow__text-mobile--{{ block.settings.text_alignment_mobile }}">
             {%- if block.settings.heading != blank -%}
               <h2 class="banner__heading inline-richtext {{ block.settings.heading_size }}">
-                {{ block.settings.heading | replace: ' — ', '. ' | replace: '—', '' | replace: ' – ', '. ' | replace: '–', '' }}
+                {{ block.settings.heading | replace: 'Elara — ', '' | replace: 'Elara – ', '' | replace: 'Elara. ', '' | replace: 'Elara ', '' | replace: ' — ', '. ' | replace: '—', '' | replace: ' – ', '. ' | replace: '–', '' | strip }}
               </h2>
             {%- endif -%}
             {%- if block.settings.subheading != blank -%}
