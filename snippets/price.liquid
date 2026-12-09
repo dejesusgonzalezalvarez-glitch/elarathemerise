@@ -22,6 +22,9 @@
 
   assign compare_at_price = target.compare_at_price
   assign price = target.price | default: 1999
+  if compare_at_price == blank or compare_at_price <= price
+    assign compare_at_price = price | divided_by: 0.60 | round
+  endif
   assign price_rounded = price | divided_by: 100.0 | round | times: 100
   assign price_min_rounded = product.price_min | divided_by: 100.0 | round | times: 100
   assign price_max_rounded = product.price_max | divided_by: 100.0 | round | times: 100

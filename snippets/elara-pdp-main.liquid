@@ -468,14 +468,44 @@
     color: var(--black);
   }
 
+  .elara__price-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 14px;
+  }
+
   .elara__hero-price {
-    margin: 0 0 12px;
+    margin: 0;
     font-family: var(--font-heading-family, "DM Sans", sans-serif);
     font-size: clamp(34px, 4.6vw, 44px);
     font-weight: 800;
     line-height: 1.05;
     letter-spacing: -0.03em;
     color: #000000;
+  }
+
+  .elara__hero-compare {
+    font-size: clamp(19px, 2.4vw, 24px);
+    font-weight: 600;
+    color: #8A8A8A;
+    text-decoration: line-through;
+    line-height: 1;
+  }
+
+  .elara__hero-promo {
+    display: inline-flex;
+    align-items: center;
+    background: var(--black);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: var(--pill);
+    align-self: center;
   }
 
   .elara__rating-link {
@@ -643,8 +673,23 @@
     flex-shrink: 0;
   }
 
+  .elara__pack-price-line {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 7px;
+  }
+
+  .elara__pack-compare {
+    font-size: 13px;
+    font-weight: 600;
+    color: #8A8A8A;
+    text-decoration: line-through;
+    line-height: 1.1;
+  }
+
   .elara__pack-price {
-    display: block;
+    display: inline-block;
     font-size: 19px;
     font-weight: 800;
     color: var(--black);
@@ -1004,7 +1049,11 @@
       <div class="elara__info">
         <p class="elara__brand">ELARA</p>
         <h1 class="elara__title" id="elara-pdp-title">Masajeador Facial Elara</h1>
-        <p class="elara__hero-price" data-elara-hero-price>$49</p>
+        <div class="elara__price-row">
+          <p class="elara__hero-price" data-elara-hero-price>$49</p>
+          <s class="elara__hero-compare" data-elara-hero-compare>$96</s>
+          <span class="elara__hero-promo">-40% Diciembre</span>
+        </div>
 
         <a class="elara__rating-link" href="#elr-resenas">
           <span class="elara__stars" aria-label="Calificación 4,9 de 5 estrellas">
@@ -1034,6 +1083,7 @@
             aria-checked="false"
             data-elara-pack="1"
             data-price="29"
+            data-compare="48"
             data-label="1 unidad"
           >
             <span class="elara__pack-left">
@@ -1044,7 +1094,11 @@
               </span>
             </span>
             <span class="elara__pack-right">
-              <span class="elara__pack-price">$29</span>
+              <span class="elara__pack-price-line">
+                <s class="elara__pack-compare">$48</s>
+                <span class="elara__pack-price">$29</span>
+              </span>
+              <span class="elara__pack-save">-40% Diciembre</span>
             </span>
           </button>
 
@@ -1055,6 +1109,7 @@
             aria-checked="true"
             data-elara-pack="2"
             data-price="49"
+            data-compare="96"
             data-label="2 unidades"
           >
             <span class="elara__pack-badge">El más elegido</span>
@@ -1066,8 +1121,11 @@
               </span>
             </span>
             <span class="elara__pack-right">
-              <span class="elara__pack-price">$49</span>
-              <span class="elara__pack-save">Ahorras $9</span>
+              <span class="elara__pack-price-line">
+                <s class="elara__pack-compare">$96</s>
+                <span class="elara__pack-price">$49</span>
+              </span>
+              <span class="elara__pack-save">Ahorras $47</span>
             </span>
           </button>
 
@@ -1078,6 +1136,7 @@
             aria-checked="false"
             data-elara-pack="3"
             data-price="65"
+            data-compare="144"
             data-label="3 unidades"
           >
             <span class="elara__pack-left">
@@ -1088,8 +1147,11 @@
               </span>
             </span>
             <span class="elara__pack-right">
-              <span class="elara__pack-price">$65</span>
-              <span class="elara__pack-save">Ahorras $22</span>
+              <span class="elara__pack-price-line">
+                <s class="elara__pack-compare">$144</s>
+                <span class="elara__pack-price">$65</span>
+              </span>
+              <span class="elara__pack-save">Ahorras $79</span>
             </span>
           </button>
         </div>
@@ -1275,6 +1337,7 @@
     /* 2. Selector de packs y sincronización de precio */
     var packs = root.querySelectorAll('[data-elara-pack]');
     var heroPriceEl = root.querySelector('[data-elara-hero-price]');
+    var heroCompareEl = root.querySelector('[data-elara-hero-compare]');
     var buyBtn = root.querySelector('[data-elara-buy]');
     var statusEl = root.querySelector('[data-elara-status]');
     var stickyBar = root.querySelector('[data-elara-sticky]');
@@ -1284,11 +1347,13 @@
 
     var selectedPack = 2;
     var selectedPrice = '49';
+    var selectedCompare = '96';
     var selectedLabel = '2 unidades';
 
     function syncBuyUI() {
       var ctaText = 'Comprar ahora · $' + selectedPrice;
       if (heroPriceEl) heroPriceEl.textContent = '$' + selectedPrice;
+      if (heroCompareEl) heroCompareEl.textContent = '$' + selectedCompare;
       if (buyBtn) buyBtn.textContent = ctaText;
       if (stickyBtn) stickyBtn.textContent = ctaText;
       if (stickyPack) stickyPack.textContent = selectedLabel;
@@ -1299,6 +1364,7 @@
       btn.addEventListener('click', function () {
         selectedPack = parseInt(btn.getAttribute('data-elara-pack'), 10) || 2;
         selectedPrice = btn.getAttribute('data-price') || '49';
+        selectedCompare = btn.getAttribute('data-compare') || '96';
         selectedLabel = btn.getAttribute('data-label') || '2 unidades';
         packs.forEach(function (item) {
           item.setAttribute('aria-checked', item === btn ? 'true' : 'false');
